@@ -1,0 +1,73 @@
+<section class="section section--values" id="values">
+  <div class="container">
+    <div class="section-header reveal-up">
+      <span class="section-index">02 // OUR VALUES &amp; DELIVERY PROTOCOL</span>
+      <h2 class="section-title">Leave <span class="text-vermilion">Nothing to Chance</span></h2>
+      <p class="section-subtitle">
+        Every engagement follows our proven four-stage documentation workflow—combining diversity-aware consultation, structured planning, early pre-production, and timely delivery.
+      </p>
+    </div>
+
+    <!-- Interactive 4-Pillar Workflow Cards + Animated Signal Conduit -->
+    <div class="values-pipeline reveal-up" id="values-pipeline">
+      <div class="values-pipeline__rail" aria-hidden="true">
+        <div class="values-pipeline__fill" id="values-rail-fill"></div>
+        <div class="values-pipeline__pulse"></div>
+      </div>
+
+      <!-- Animated SVG Signal-Flow Schematic -->
+      <svg class="values-signal-svg" viewBox="0 0 1200 28" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="14" x2="1200" y2="14" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+        <line class="signal-dash-line" x1="0" y1="14" x2="1200" y2="14" stroke="#EA442A" stroke-width="2" stroke-dasharray="18 46"/>
+        <circle cx="150" cy="14" r="4.5" fill="#EA442A"/>
+        <circle cx="450" cy="14" r="4.5" fill="#EA442A"/>
+        <circle cx="750" cy="14" r="4.5" fill="#EA442A"/>
+        <circle cx="1050" cy="14" r="4.5" fill="#EA442A"/>
+      </svg>
+
+      <div class="values-grid">
+        <% site.values.forEach((val, idx) => { %>
+          <article
+            class="value-card <%= idx === 0 ? 'is-active' : '' %>"
+            data-value-card
+            data-step-index="<%= idx %>"
+            tabindex="0"
+          >
+            <div class="value-card__top">
+              <span class="value-card__step"><%= val.step %></span>
+              <div class="value-card__icon" aria-hidden="true">
+                <% if (val.icon === 'ear') { %>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>
+                <% } else if (val.icon === 'shield') { %>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <% } else if (val.icon === 'table') { %>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M8 9h8M8 12h5"/></svg>
+                <% } else { %>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.315 8.685a.98.98 0 0 1 .837-.276c.47.07.802.48.968.925a2.501 2.501 0 1 0 3.214-3.214c-.446-.166-.855-.497-.925-.968a.979.979 0 0 1 .276-.837l1.61-1.61a2.404 2.404 0 0 1 1.705-.707c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+                <% } %>
+              </div>
+            </div>
+
+            <span class="value-card__pill"><%= val.title %></span>
+            <h3 class="value-card__subtitle"><%= val.subtitle %></h3>
+            <p class="value-card__desc"><%= val.description %></p>
+
+            <div class="value-card__output">
+              <span class="value-card__output-label">OUTPUT</span>
+              <span><%= val.deliverable %></span>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+
+    <!-- Early Booking Pro-Tip Banner -->
+    <div class="prep-callout reveal-up">
+      <div class="prep-callout__badge">EARLY BOOKING ADVANTAGE</div>
+      <p class="prep-callout__text">
+        Planning a summit, documentary, or county forum? Booking early unlocks dedicated site reconnaissance, pre-event scripting, and custom multi-camera rigging.
+      </p>
+      <a href="#contact" class="btn btn--outline-vermilion btn--sm">Check Lead-Time Readiness →</a>
+    </div>
+  </div>
+</section>

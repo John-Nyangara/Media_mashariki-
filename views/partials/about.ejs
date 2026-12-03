@@ -1,0 +1,101 @@
+<section class="section section--about" id="about">
+  <div class="container">
+    <div class="section-header reveal-up">
+      <span class="section-index">01 // HERITAGE &amp; TECHNICAL EDGE</span>
+      <h2 class="section-title">Engineered for <span class="text-vermilion">Crisp Picture</span> &amp; Immersive Dolby Sound</h2>
+      <p class="section-subtitle">
+        <%= site.company.aboutSummary %>
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <!-- Left: Narrative, Crew Specialist Pills & Vision/Mission Cards -->
+      <div class="about-narrative reveal-up">
+        <div class="glass-panel about-story-card">
+          <p class="about-story-card__body">
+            <%= site.company.aboutDetail %>
+          </p>
+
+          <h3 class="mini-label">MULTIDISCIPLINARY PRODUCTION CREW</h3>
+          <div class="crew-tags">
+            <% site.crewRoles.forEach((role) => { %>
+              <span class="crew-tag">
+                <span class="crew-tag__dot" aria-hidden="true"></span>
+                <%= role %>
+              </span>
+            <% }) %>
+          </div>
+        </div>
+
+        <!-- Vision & Mission Architectural Twin Cards (Agenda 03) -->
+        <div class="vision-mission-grid">
+          <article class="glass-panel vm-card">
+            <div class="vm-card__header">
+              <span class="vm-card__badge">VISION</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/></svg>
+            </div>
+            <p class="vm-card__quote">“<%= site.company.vision %>”</p>
+          </article>
+
+          <article class="glass-panel vm-card vm-card--accent">
+            <div class="vm-card__header">
+              <span class="vm-card__badge">MISSION</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <p class="vm-card__quote">“<%= site.company.mission %>”</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Right: Post-Production & Dolby Mastering Suite Interactive Console -->
+      <div class="about-console reveal-up" style="--delay: 120ms">
+        <div class="mastering-card">
+          <div class="mastering-card__media">
+            <!-- Dual Counter-Rotating SVG Aperture Rings -->
+            <svg class="aperture-svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+              <circle class="aperture-svg__outer" cx="100" cy="100" r="88" stroke="#EA442A" stroke-width="2.5" stroke-dasharray="22 12 6 12"/>
+              <circle class="aperture-svg__inner" cx="100" cy="100" r="68" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="10 10"/>
+            </svg>
+            <img
+              src="assets/images/mastering-suite.jpg"
+              alt="Media Mashariki Africa digital editing and Dolby audio mastering suite"
+              loading="lazy"
+            />
+            <span class="mastering-card__pill">POST-PRODUCTION &amp; MASTERING SUITE</span>
+          </div>
+
+          <div class="mastering-card__deck">
+            <div class="audio-deck-top">
+              <div>
+                <h3 class="mastering-card__title">Digital &amp; Dolby Audio Mastering</h3>
+                <p class="mastering-card__desc">Experience broadcast-grade sound clarity tailored for cinema, auditoriums, and home sound systems.</p>
+              </div>
+              <button
+                type="button"
+                class="audio-demo-btn"
+                id="audio-tone-toggle"
+                aria-pressed="false"
+                title="Test Web Audio Studio Reference Chord"
+              >
+                <span class="audio-demo-btn__icon" id="audio-btn-icon">▶</span>
+                <span id="audio-btn-label">Test Studio Reference</span>
+              </button>
+            </div>
+
+            <!-- 60fps HTML5 Canvas Dolby Oscilloscope + Spectrum Bars -->
+            <div class="oscilloscope-wrap">
+              <canvas id="dolby-waveform-canvas" class="oscilloscope-canvas" width="520" height="68" aria-hidden="true"></canvas>
+              <span class="oscilloscope-label" aria-hidden="true">24-BIT / 48KHZ · PHASE COHERENT</span>
+            </div>
+
+            <div class="eq-bars" id="eq-visualizer" aria-hidden="true">
+              <% for (let i = 0; i < 28; i++) { %>
+                <span class="eq-bar" style="--bar-idx: <%= i %>"></span>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

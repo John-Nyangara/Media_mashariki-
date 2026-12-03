@@ -1,0 +1,65 @@
+<section class="section section--services" id="services">
+  <div class="container">
+    <div class="section-header reveal-up">
+      <span class="section-index">03 // SERVICES OFFERED</span>
+      <h2 class="section-title">Five Specialist <span class="text-vermilion">Production Divisions</span></h2>
+      <p class="section-subtitle">
+        From multi-camera live event documentation and impact documentaries to strategic press liaison and industry mentorship, select any division below to configure your brief.
+      </p>
+    </div>
+
+    <div class="services-bento">
+      <% site.services.forEach((srv, idx) => { %>
+        <article
+          class="service-card <%= srv.featured ? 'service-card--wide' : '' %> reveal-up"
+          style="--delay: <%= idx * 60 %>ms"
+          data-tilt-card
+        >
+          <div class="service-card__spotlight" aria-hidden="true"></div>
+          <div class="service-card__head">
+            <div class="service-card__icon-wrap" aria-hidden="true">
+              <% if (srv.icon === 'camera') { %>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              <% } else if (srv.icon === 'live') { %>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="8" cy="12" r="2.2" fill="currentColor"/><path d="M13 10v4M16 10l2 4M18 10l-2 4"/></svg>
+              <% } else if (srv.icon === 'film') { %>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="7" r="3"/><circle cx="15" cy="7" r="3"/><rect x="4" y="10" width="14" height="8" rx="2"/><path d="m18 12 4-2v8l-4-2M9 18l-3 4M14 18l3 4"/></svg>
+              <% } else if (srv.icon === 'briefcase') { %>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 12h20"/></svg>
+              <% } else { %>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <% } %>
+            </div>
+            <div class="service-card__badges">
+              <span class="service-card__badge"><%= srv.badge %></span>
+              <span class="service-card__num"><%= srv.number %></span>
+            </div>
+          </div>
+
+          <h3 class="service-card__title"><%= srv.title %></h3>
+          <p class="service-card__summary"><%= srv.summary %></p>
+
+          <ul class="service-card__list">
+            <% srv.capabilities.forEach((cap) => { %>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                <span><%= cap %></span>
+              </li>
+            <% }) %>
+          </ul>
+
+          <div class="service-card__footer">
+            <button
+              type="button"
+              class="service-select-btn"
+              data-select-service="<%= srv.shortTitle %>"
+            >
+              <span>Add to Project Brief</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>

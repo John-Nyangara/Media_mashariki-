@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= site.company.name %> — Cinema, Broadcast, Podcast &amp; Corporate Communications | Eldoret, Kenya</title>
+  <meta name="description" content="<%= site.company.aboutSummary %> <%= site.company.aboutDetail %>" />
+  <meta name="theme-color" content="#140E0B" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="<%= site.company.name %> — <%= site.company.tagline %>" />
+  <meta property="og:description" content="Founded in 2006 in Eldoret, Kenya. Event 4K Video & Photography, Documentary Production, Live & Online Content (I TESTIFY! Podcast), Dolby Audio Mastering, and Media Consultancy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/hero-cinema-rig.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+  <!-- Google Fonts: Anton (Broadcast Display), Caveat Brush (Podcast Script), Plus Jakarta Sans &Montserrat (Editorial UI), JetBrains Mono (Cinema Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=JetBrains+Mono:wght@400;500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Ambient Futuristic Studio Lighting Backdrop -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--vermilion"></div>
+    <div class="ambient-orb ambient-orb--crimson"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <%- include('partials/navbar', { site }) %>
+
+  <main id="main-content">
+    <%- include('partials/hero', { site }) %>
+    <%- include('partials/about', { site }) %>
+    <%- include('partials/values', { site }) %>
+    <%- include('partials/services', { site }) %>
+    <%- include('partials/podcast', { site }) %>
+    <%- include('partials/clients', { site }) %>
+    <%- include('partials/contact', { site }) %>
+  </main>
+
+  <%- include('partials/footer', { site, currentYear }) %>
+
+  <!-- Serverless Action Toast Notification -->
+  <div id="studio-toast" class="studio-toast" role="status" aria-live="polite" hidden>
+    <span class="studio-toast__dot"></span>
+    <span id="studio-toast-text">Brief ready for dispatch.</span>
+  </div>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

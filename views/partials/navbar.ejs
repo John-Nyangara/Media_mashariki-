@@ -1,0 +1,78 @@
+<!-- Studio Telemetry Top Bar -->
+<div class="telemetry-bar">
+  <div class="container telemetry-bar__inner">
+    <div class="telemetry-bar__left">
+      <span class="tally-badge">
+        <span class="tally-badge__dot" aria-hidden="true"></span>
+        ON AIR · STUDIO READY
+      </span>
+      <span class="telemetry-sep" aria-hidden="true">/</span>
+      <span class="telemetry-meta">ELDORET, KENYA · <span id="eat-clock">EAT UTC+3</span></span>
+    </div>
+    <div class="telemetry-bar__right">
+      <a href="tel:+<%= site.company.phoneRaw %>" class="telemetry-link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <%= site.company.phoneDisplay %>
+      </a>
+      <span class="telemetry-sep" aria-hidden="true">·</span>
+      <a href="mailto:<%= site.company.email %>" class="telemetry-link telemetry-link--hide-sm">
+        <%= site.company.email %>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Glassmorphic Navigation -->
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a href="#top" class="brand-logo" aria-label="<%= site.company.name %> Home">
+      <img src="assets/images/logo-mashariki.svg" alt="<%= site.company.name %>" width="198" height="50" />
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary Navigation">
+      <ul class="primary-nav__list">
+        <li><a href="#about" class="primary-nav__link" data-nav-link><span>01</span> About</a></li>
+        <li><a href="#values" class="primary-nav__link" data-nav-link><span>02</span> Process</a></li>
+        <li><a href="#services" class="primary-nav__link" data-nav-link><span>03</span> Services</a></li>
+        <li><a href="#podcast" class="primary-nav__link primary-nav__link--podcast" data-nav-link><span>LIVE</span> Podcast</a></li>
+        <li><a href="#clients" class="primary-nav__link" data-nav-link><span>05</span> Clients</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="#contact" class="btn btn--primary btn--sm">
+        <span>Book Studio Crew</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="mobile-menu-btn__bar"></span>
+        <span class="mobile-menu-btn__bar"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Slide-Down Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="container mobile-drawer__inner" aria-label="Mobile Navigation">
+      <a href="#about" class="mobile-drawer__link" data-mobile-link><span>01</span> About &amp; Dolby Suites</a>
+      <a href="#values" class="mobile-drawer__link" data-mobile-link><span>02</span> Values &amp; Prep Protocol</a>
+      <a href="#services" class="mobile-drawer__link" data-mobile-link><span>03</span> 5 Specialist Divisions</a>
+      <a href="#podcast" class="mobile-drawer__link" data-mobile-link><span>LIVE</span> I TESTIFY! Podcast</a>
+      <a href="#clients" class="mobile-drawer__link" data-mobile-link><span>05</span> Experience &amp; Clients</a>
+      <a href="#contact" class="btn btn--primary btn--full" data-mobile-link>Start a Production Brief →</a>
+    </nav>
+  </div>
+
+  <!-- Scroll-Linked Broadcast Playhead Progress Bar -->
+  <div class="scroll-playhead" aria-hidden="true">
+    <div class="scroll-playhead__bar" id="scroll-playhead-bar"></div>
+  </div>
+</header>

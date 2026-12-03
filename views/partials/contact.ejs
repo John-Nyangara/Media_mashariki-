@@ -1,0 +1,196 @@
+<section class="section section--contact" id="contact">
+  <div class="container">
+    <div class="section-header reveal-up">
+      <span class="section-index">07 // STUDIO BOOKING &amp; PRODUCTION DESK</span>
+      <h2 class="section-title">Start Your <span class="text-vermilion">Production Brief</span></h2>
+      <p class="section-subtitle">
+        Configure your scope, check your pre-production lead-time window, and dispatch your brief directly to CEO <%= site.company.ceo %>’s production desk via WhatsApp or Email.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Left Column: Executive Card & Direct Channels -->
+      <aside class="contact-sidebar reveal-up">
+        <div class="glass-panel ceo-card">
+          <img
+            src="assets/images/logo-mashariki.svg"
+            alt="<%= site.company.name %>"
+            class="ceo-card__logo"
+            width="240"
+            height="60"
+          />
+
+          <div class="ceo-card__badge-row">
+            <span class="ceo-badge">CEO, <%= site.company.ceo %></span>
+            <span class="ceo-loc"><%= site.company.city %></span>
+          </div>
+
+          <div class="contact-list">
+            <a href="tel:+<%= site.company.phoneRaw %>" class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <span class="contact-item__label">Direct Phone &amp; WhatsApp</span>
+                <strong class="contact-item__val"><%= site.company.phoneDisplay %></strong>
+              </div>
+            </a>
+
+            <a href="mailto:<%= site.company.email %>" class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <div>
+                <span class="contact-item__label">Official Email</span>
+                <strong class="contact-item__val"><%= site.company.email %></strong>
+              </div>
+            </a>
+
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <span class="contact-item__label">Headquarters &amp; Postal Address</span>
+                <strong class="contact-item__val"><%= site.company.postalAddress %></strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <% site.company.socials.forEach((soc) => { %>
+              <a
+                href="<%= soc.url %>"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-chip"
+                aria-label="<%= soc.platform %> (<%= soc.handle %>)"
+              >
+                <span class="social-chip__platform"><%= soc.platform %></span>
+                <span class="social-chip__handle"><%= soc.handle %></span>
+              </a>
+            <% }) %>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Serverless Interactive Project Brief Configurator -->
+      <div class="glass-panel brief-console reveal-up" style="--delay: 100ms">
+        <!-- Animated Studio Signal Uplink Header -->
+        <div class="uplink-status" aria-hidden="true">
+          <div class="uplink-status__left">
+            <span class="uplink-ping"></span>
+            <span>DIRECT STUDIO UPLINK · ELDORET HQ</span>
+          </div>
+          <svg class="uplink-wave" width="96" height="18" viewBox="0 0 96 18" fill="none">
+            <path d="M0 9 H18 L24 3 L31 15 L38 5 L44 13 L50 9 H96" stroke="#EA442A" stroke-width="1.6"/>
+          </svg>
+        </div>
+
+        <form
+          id="brief-form"
+          name="media-mashariki-brief"
+          method="POST"
+          data-netlify="true"
+          novalidate
+        >
+          <input type="hidden" name="form-name" value="media-mashariki-brief" />
+
+          <div class="form-section-label">1. SELECT PRODUCTION SERVICES (MULTI-SELECT)</div>
+          <div class="service-chips" id="brief-service-chips" role="group" aria-label="Select Services">
+            <% site.services.forEach((srv, idx) => { %>
+              <button
+                type="button"
+                class="brief-chip <%= idx === 0 ? 'is-selected' : '' %>"
+                data-brief-chip="<%= srv.shortTitle %>"
+                aria-pressed="<%= idx === 0 ? 'true' : 'false' %>"
+              >
+                <%= srv.shortTitle %>
+              </button>
+            <% }) %>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="client-name">Your Full Name *</label>
+              <input type="text" id="client-name" name="name" placeholder="e.g. Dr. Jane Kiprop" required />
+            </div>
+            <div class="form-field">
+              <label for="client-org">Organization / Entity</label>
+              <input type="text" id="client-org" name="organization" placeholder="e.g. NOREB / Corporate / NGO" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="client-email">Work Email *</label>
+              <input type="email" id="client-email" name="email" placeholder="name@organization.org" required />
+            </div>
+            <div class="form-field">
+              <label for="client-phone">Phone / WhatsApp</label>
+              <input type="tel" id="client-phone" name="phone" placeholder="+254 7XX XXX XXX" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="client-sector">Organization Sector</label>
+              <select id="client-sector" name="sector">
+                <option value="Limited Company / Corporate">Limited Company / Corporate</option>
+                <option value="Parliamentary Committee / County Government">Parliamentary Committee / County Govt.</option>
+                <option value="NGO / International Development">NGO / International Development</option>
+                <option value="University / Healthcare / Faith Institution">University / Healthcare / Faith Institution</option>
+                <option value="Private / Individual Production">Private / Individual Production</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="event-date">Target Shoot / Event Date</label>
+              <input type="date" id="event-date" name="eventDate" />
+            </div>
+          </div>
+
+          <!-- Interactive Early-Booking Prep Readiness Meter -->
+          <div class="prep-meter" id="prep-meter" aria-live="polite">
+            <div class="prep-meter__header">
+              <span class="prep-meter__title">PRE-PRODUCTION LEAD-TIME READINESS</span>
+              <span class="prep-meter__badge" id="prep-meter-status">Select a target date</span>
+            </div>
+            <div class="prep-meter__bar">
+              <div class="prep-meter__fill" id="prep-meter-fill" style="width: 35%"></div>
+            </div>
+            <p class="prep-meter__hint" id="prep-meter-hint">
+              Early booking gives our DoPs, Producers, and Audio Engineers maximum time for site recce and documentation planning.
+            </p>
+          </div>
+
+          <div class="form-field">
+            <label for="project-brief">Project Objectives, Venue &amp; Deliverables</label>
+            <textarea
+              id="project-brief"
+              name="message"
+              rows="3"
+              placeholder="Tell us about your event, documentary vision, livestream requirements, or communications goals..."
+            ></textarea>
+          </div>
+
+          <!-- Serverless Multi-Channel Instant Dispatch -->
+          <div class="dispatch-actions">
+            <button type="submit" class="btn btn--primary btn--lg dispatch-actions__main" data-dispatch="whatsapp">
+              <span>Send Brief via WhatsApp</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" class="btn btn--glass" id="dispatch-email-btn">
+              Send via Email
+            </button>
+
+            <button type="button" class="btn btn--glass" id="copy-brief-btn">
+              Copy Brief
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
