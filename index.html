@@ -43,8 +43,9 @@
       </nav>
 
       <div class="site-header__actions">
-        <a href="#podcast" class="header-feature-btn">
-          <span>I TESTIFY! Podcast</span>
+        <a href="#podcast" class="header-feature-btn" aria-label="I TESTIFY! Podcast">
+          <span class="header-feature-btn__full" aria-hidden="true">I TESTIFY! Podcast</span>
+          <span class="header-feature-btn__compact" aria-hidden="true">Podcast</span>
         </a>
 
         <button
@@ -405,7 +406,7 @@
       </p>
     </div>
 
-    <div class="services-directory">
+    <div class="services-directory" role="region" aria-label="Our five services" tabindex="0">
       
         <article class="service-row reveal-up" style="--delay: 0ms">
           <div class="service-row__num">01</div>
@@ -606,151 +607,78 @@
     <!-- 3 Experience Sectors (Booklet Slide 07) -->
     <div class="experience-grid reveal-up">
       
-        <button
-          type="button"
-          class="exp-card"
-          data-sector-trigger="corporate"
-        >
+        <article class="exp-card">
           <span class="exp-card__chevron">01</span>
           <div class="exp-card__body">
             <h3 class="exp-card__title">Limited Companies</h3>
             <p class="exp-card__desc">Commercial enterprises, energy leaders, aviation institutes, and private sector brands seeking high-impact corporate visibility.</p>
           </div>
-        </button>
+        </article>
       
-        <button
-          type="button"
-          class="exp-card"
-          data-sector-trigger="government"
-        >
+        <article class="exp-card">
           <span class="exp-card__chevron">02</span>
           <div class="exp-card__body">
             <h3 class="exp-card__title">Parliamentary Select Committees &amp; County Governments</h3>
             <p class="exp-card__desc">Official legislative proceedings, regional economic blocs, and devolved county administrations requiring authoritative documentation.</p>
           </div>
-        </button>
+        </article>
       
-        <button
-          type="button"
-          class="exp-card"
-          data-sector-trigger="ngo"
-        >
+        <article class="exp-card">
           <span class="exp-card__chevron">03</span>
           <div class="exp-card__body">
             <h3 class="exp-card__title">NGOs &amp; Private Entities</h3>
             <p class="exp-card__desc">International development agencies, peacebuilding networks, healthcare consortia, universities, and faith-based institutions.</p>
           </div>
-        </button>
+        </article>
       
     </div>
 
-    <!-- Clean Filter Tabs -->
-    <div class="client-filters reveal-up" role="tablist" aria-label="Filter Corporate Clients">
-      <button type="button" role="tab" aria-selected="true" class="filter-pill is-active" data-client-filter="all">
-        All Clients (14)
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="filter-pill" data-client-filter="ngo">
-        NGOs &amp; Development
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="filter-pill" data-client-filter="government">
-        County &amp; Regional Blocs
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="filter-pill" data-client-filter="corporate">
-        Corporate &amp; Aviation
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="filter-pill" data-client-filter="institutions">
-        Healthcare, Law &amp; Education
-      </button>
+    <!-- Selected Client & Partner Logos -->
+    <div class="client-logo-marquee reveal-up" role="region" aria-label="Selected client and partner logos" tabindex="0">
+      <div class="client-logo-track">
+        <ul class="client-logo-strip">
+          <li class="client-logo-card"><img src="assets/images/client-logos/tharaka-nithi-county.jpeg" alt="Tharaka Nithi County" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/tullow-oil.jpeg" alt="Tullow Oil plc" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/rural-women-peace-link-full.jpeg" alt="Rural Women Peace Link" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/mercy-corps.jpeg" alt="Mercy Corps" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/usaid.jpeg" alt="USAID" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/ampath.jpeg" alt="AMPATH" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/law-society-of-kenya.jpeg" alt="Law Society of Kenya" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/noreb.jpeg" alt="North Rift Economic Bloc" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/peace-tree-network.jpeg" alt="Peace Tree Network" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/rural-women-peace-link.jpeg" alt="Rural Women Peace Link" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/house-of-grace-church.jpeg" alt="House of Grace Church HQ" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/citam.jpeg" alt="Christ Is The Answer Ministries (CITAM)" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/international-vision-centre.jpeg" alt="International Vision Centre" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/eati-kenya.jpeg" alt="Eldoret Aviation Training Institute Kenya" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/moi-university.jpeg" alt="Moi University" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/east-africa-dairy-development.jpeg" alt="East Africa Dairy Development with ILRI and ABS" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/npi-africa.jpeg" alt="Nairobi Peace Initiative Africa" loading="eager" decoding="async" /></li>
+        </ul>
+
+        <ul class="client-logo-strip client-logo-strip--duplicate" aria-hidden="true">
+          <li class="client-logo-card"><img src="assets/images/client-logos/tharaka-nithi-county.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/tullow-oil.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/rural-women-peace-link-full.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/mercy-corps.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/usaid.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/ampath.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/law-society-of-kenya.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/noreb.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/peace-tree-network.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/rural-women-peace-link.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/house-of-grace-church.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/citam.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/international-vision-centre.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/eati-kenya.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/moi-university.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/east-africa-dairy-development.jpeg" alt="" loading="eager" decoding="async" /></li>
+          <li class="client-logo-card"><img src="assets/images/client-logos/npi-africa.jpeg" alt="" loading="eager" decoding="async" /></li>
+        </ul>
+      </div>
     </div>
 
-    <!-- Architectural Hairline Client Grid -->
-    <div class="clients-ledger" id="clients-grid">
-      
-        <article class="client-cell" data-client-category="ngo">
-          <span class="client-cell__sector">International Development</span>
-          <h3 class="client-cell__name">USAID</h3>
-          <p class="client-cell__fullname">United States Agency for International Development</p>
-        </article>
-      
-        <article class="client-cell" data-client-category="institutions">
-          <span class="client-cell__sector">Healthcare &amp; Research</span>
-          <h3 class="client-cell__name">AMPATH</h3>
-          <p class="client-cell__fullname">Academic Model Providing Access to Healthcare</p>
-        </article>
-      
-        <article class="client-cell" data-client-category="corporate">
-          <span class="client-cell__sector">Limited Company</span>
-          <h3 class="client-cell__name">Tullow Oil plc</h3>
-          <p class="client-cell__fullname">Tullow Oil plc</p>
-        </article>
-      
-        <article class="client-cell" data-client-category="institutions">
-          <span class="client-cell__sector">Professional Statutory Body</span>
-          <h3 class="client-cell__name">Law Society of Kenya</h3>
-          <p class="client-cell__fullname">Law Society of Kenya (LSK)</p>
-        </article>
-      
-        <article class="client-cell" data-client-category="government">
-          <span class="client-cell__sector">Regional Economic Bloc</span>
-          <h3 class="client-cell__name">NOREB</h3>
-          <p class="client-cell__fullname">North Rift Economic Bloc</p>
-        </article>
-      
-        <article class="client-cell" data-client-category="government">
-          <span class="client-cell__sector">County Government</span>
-          <h3 class="client-cell__name">County Govt. of Nandi</h3>
-          <p class="client-cell__fullname">County Government of Nandi</p>
-        </article>
-      
-        <article class="client-cell" data-client-category="ngo">
-          <span class="client-cell__sector">International NGO</span>
-          <h3 class="client-cell__name">Mercy Corps</h3>
-          <p class="client-cell__fullname">Mercy Corps</p>
-        </article>
-      
-        <article class="client-cell" data-client-category="institutions">
-          <span class="client-cell__sector">Higher Education</span>
-          <h3 class="client-cell__name">Moi University</h3>
-          <p class="client-cell__fullname">Moi University</p>
-        </article>
-      
-        <article class="client-cell" data-client-category="ngo">
-          <span class="client-cell__sector">Development &amp; Research</span>
-          <h3 class="client-cell__name">EADD · ILRI &amp; ABS</h3>
-          <p class="client-cell__fullname">East Africa Dairy Development (with ILRI &amp; ABS)</p>
-        </article>
-      
-        <article class="client-cell" data-client-category="ngo">
-          <span class="client-cell__sector">Peacebuilding NGO</span>
-          <h3 class="client-cell__name">NPI-Africa</h3>
-          <p class="client-cell__fullname">Nairobi Peace Initiative – Africa</p>
-        </article>
-      
-        <article class="client-cell" data-client-category="ngo">
-          <span class="client-cell__sector">Civil Society Organization</span>
-          <h3 class="client-cell__name">RWPL</h3>
-          <p class="client-cell__fullname">Rural Women Peace Link</p>
-        </article>
-      
-        <article class="client-cell" data-client-category="corporate">
-          <span class="client-cell__sector">Aviation &amp; Technical Training</span>
-          <h3 class="client-cell__name">EATI Kenya</h3>
-          <p class="client-cell__fullname">Eldoret Aviation Training Institute</p>
-        </article>
-      
-        <article class="client-cell" data-client-category="institutions">
-          <span class="client-cell__sector">Faith &amp; Community</span>
-          <h3 class="client-cell__name">CITAM</h3>
-          <p class="client-cell__fullname">Christ Is The Answer Ministries</p>
-        </article>
-      
-        <article class="client-cell" data-client-category="institutions">
-          <span class="client-cell__sector">Faith &amp; Community</span>
-          <h3 class="client-cell__name">International Vision Centre</h3>
-          <p class="client-cell__fullname">International Vision Centre</p>
-        </article>
-      
-    </div>
+
   </div>
 </section>
 
