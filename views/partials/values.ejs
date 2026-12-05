@@ -1,11 +1,38 @@
-<section class="section section--values" id="values">
+<!-- RED BAND: 02 & 03 · Vision, Mission & Values Delivery Protocol -->
+<section class="section band--red section--values" id="values">
+  <svg class="red-band-wave" viewBox="0 0 1440 180" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 95 C 320 20, 620 170, 960 85 C 1180 30, 1320 130, 1440 75" stroke="#140E0B" stroke-opacity="0.12" stroke-width="2.5"/>
+  </svg>
+
   <div class="container">
     <div class="section-header reveal-up">
-      <span class="section-index">02 // OUR VALUES &amp; DELIVERY PROTOCOL</span>
-      <h2 class="section-title">Leave <span class="text-vermilion">Nothing to Chance</span></h2>
+      <span class="section-index">02 &amp; 03 · VISION, MISSION &amp; VALUES</span>
+      <h2 class="section-title">
+        Prepared to leave<br />
+        <span class="text-accent-contrast">nothing to chance.</span>
+      </h2>
       <p class="section-subtitle">
-        Every engagement follows our proven four-stage documentation workflow—combining diversity-aware consultation, structured planning, early pre-production, and timely delivery.
+        Guided by a clear corporate vision and our four-stage client engagement protocol—combining diversity-aware consultation, structured planning, early pre-production, and timely delivery.
       </p>
+    </div>
+
+    <!-- Twin Obsidian Vision & Mission Quote Monoliths -->
+    <div class="vision-mission-grid reveal-up" style="margin-bottom: 34px">
+      <article class="glass-panel vm-card">
+        <div class="vm-card__header">
+          <span class="vm-card__badge">OUR VISION</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/></svg>
+        </div>
+        <p class="vm-card__quote">“<%= site.company.vision %>”</p>
+      </article>
+
+      <article class="glass-panel vm-card vm-card--accent">
+        <div class="vm-card__header">
+          <span class="vm-card__badge">OUR MISSION</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <p class="vm-card__quote">“<%= site.company.mission %>”</p>
+      </article>
     </div>
 
     <!-- Interactive 4-Pillar Workflow Cards + Animated Signal Conduit -->
@@ -17,12 +44,12 @@
 
       <!-- Animated SVG Signal-Flow Schematic -->
       <svg class="values-signal-svg" viewBox="0 0 1200 28" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="0" y1="14" x2="1200" y2="14" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
-        <line class="signal-dash-line" x1="0" y1="14" x2="1200" y2="14" stroke="#EA442A" stroke-width="2" stroke-dasharray="18 46"/>
-        <circle cx="150" cy="14" r="4.5" fill="#EA442A"/>
-        <circle cx="450" cy="14" r="4.5" fill="#EA442A"/>
-        <circle cx="750" cy="14" r="4.5" fill="#EA442A"/>
-        <circle cx="1050" cy="14" r="4.5" fill="#EA442A"/>
+        <line x1="0" y1="14" x2="1200" y2="14" stroke="#140E0B" stroke-opacity="0.24" stroke-width="1"/>
+        <line class="signal-dash-line" x1="0" y1="14" x2="1200" y2="14" stroke="#140E0B" stroke-width="2" stroke-dasharray="18 46"/>
+        <circle cx="150" cy="14" r="4.5" fill="#140E0B"/>
+        <circle cx="450" cy="14" r="4.5" fill="#140E0B"/>
+        <circle cx="750" cy="14" r="4.5" fill="#140E0B"/>
+        <circle cx="1050" cy="14" r="4.5" fill="#140E0B"/>
       </svg>
 
       <div class="values-grid">
@@ -67,7 +94,24 @@
       <p class="prep-callout__text">
         Planning a summit, documentary, or county forum? Booking early unlocks dedicated site reconnaissance, pre-event scripting, and custom multi-camera rigging.
       </p>
-      <a href="#contact" class="btn btn--outline-vermilion btn--sm">Check Lead-Time Readiness →</a>
+      <a href="#contact" class="btn btn--primary btn--sm">Check Lead-Time Readiness →</a>
+    </div>
+
+    <!-- Obsidian Studio Capabilities Ticker -->
+    <div class="kinetic-ticker kinetic-ticker--embedded reveal-up" aria-label="Studio Production Capabilities">
+      <div class="kinetic-ticker__track">
+        <% for (let loop = 0; loop < 2; loop++) { %>
+          <div class="kinetic-ticker__group" <%- loop === 1 ? 'aria-hidden="true"' : '' %>>
+            <span>4K MULTI-CAM CINEMA</span><i aria-hidden="true">✦</i>
+            <span>DOLBY &amp; DIGITAL AUDIO MASTERING</span><i aria-hidden="true">✦</i>
+            <span>I TESTIFY! PODCAST</span><i aria-hidden="true">✦</i>
+            <span>IMPACT DOCUMENTARIES</span><i aria-hidden="true">✦</i>
+            <span>LIVE STREAMING &amp; GRAPHICS</span><i aria-hidden="true">✦</i>
+            <span>MEDIA LIAISON &amp; CONSULTANCY</span><i aria-hidden="true">✦</i>
+            <span>ELDORET, KENYA</span><i aria-hidden="true">✦</i>
+          </div>
+        <% } %>
+      </div>
     </div>
   </div>
 </section>

@@ -48,6 +48,41 @@ module.exports = {
     ]
   },
 
+  corePillars: [
+    {
+      number: '01',
+      kicker: 'INSIGHT & MESSAGING',
+      title: 'Research',
+      icon: 'research',
+      description:
+        'Identify information needs, attitudes, and perceptions on issues affecting society, followed by a systematic production of promotional messages.'
+    },
+    {
+      number: '02',
+      kicker: 'SMS & PUBLIC OPINION',
+      title: 'Mobile Phones for Development',
+      icon: 'mobile',
+      description:
+        'Utilize SMS campaigns to inform citizens on emerging issues and gauge public opinion on specific topics.'
+    },
+    {
+      number: '03',
+      kicker: 'MOBILE CINEMA & FGDS',
+      title: 'Community Outreach',
+      icon: 'outreach',
+      description:
+        'Conduct mobile film screenings followed by focus group discussions through audio-visual equipment among urban poor and rural locations.'
+    },
+    {
+      number: '04',
+      kicker: 'CAPACITY BUILDING',
+      title: 'Training',
+      icon: 'training',
+      description:
+        'Building the capacity of key actors in order to improve professionalism and effectiveness.'
+    }
+  ],
+
   metrics: [
     { value: '2006', label: 'Year Established', detail: 'Registered 4 June 2009' },
     { value: 'Dolby', label: 'Digital Audio Suites', detail: 'Cinema picture & sound mastering' },

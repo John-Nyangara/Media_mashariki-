@@ -170,8 +170,9 @@
   const feedBtns = Array.from(document.querySelectorAll('[data-feed-target]'));
   const feedImgs = Array.from(document.querySelectorAll('[data-feed-img]'));
   const camCodeEl = document.getElementById('vf-cam-code');
-  const vfCaptionEl = document.getElementById('vf-caption');
-  const viewfinderEl = document.getElementById('hero-viewfinder');
+  const vfHeadlineEl = document.getElementById('vf-headline');
+  const vfSubEl = document.getElementById('vf-sub');
+  const viewfinderEl = document.querySelector('.hero-stage');
   const shutterFlashEl = document.getElementById('vf-shutter-flash');
 
   let activeFeedIndex = 0;
@@ -203,7 +204,8 @@
     });
 
     if (camCodeEl) camCodeEl.textContent = btn.getAttribute('data-feed-code') || '';
-    if (vfCaptionEl) vfCaptionEl.innerHTML = btn.getAttribute('data-feed-caption') || '';
+    if (vfHeadlineEl) vfHeadlineEl.innerHTML = btn.getAttribute('data-feed-headline') || '';
+    if (vfSubEl) vfSubEl.textContent = btn.getAttribute('data-feed-sub') || '';
   }
 
   function startFeedAutoCycle() {

@@ -57,6 +57,15 @@
 
 ---
 
+## Core Strategic Pillars
+
+1. **Research:** Identify information needs, attitudes, and perceptions on issues affecting society, followed by a systematic production of promotional messages.
+2. **Mobile Phones for Development:** Utilize SMS campaigns to inform citizens on emerging issues and gauge public opinion on specific topics.
+3. **Community Outreach:** Conduct mobile film screenings followed by focus group discussions by use of audio-visual equipment among urban poor and rural locations.
+4. **Training:** Building the capacity of key actors in order to improve professionalism and effectiveness.
+
+---
+
 ## 02. Our Values & Client Engagement Process
 
 *Reference: [`04-our-values.jpg`](../assets/reference-profile/04-our-values.jpg)*

@@ -48,9 +48,9 @@ Sampled directly from the **I TESTIFY! podcast** banner (`#EA442A` background, `
 
 ## 2. Brand Lockups & Sub-Brands
 
-### A. Corporate Emblem — *Media Mashariki Africa*
-*Reference: [`01-cover.jpg`](../assets/reference-profile/01-cover.jpg), [`09-contact-us.jpg`](../assets/reference-profile/09-contact-us.jpg)*
-- **Structure:** Horizontal 35mm cinema filmstrip with sprocket perforations framing three tiers of type: *Zemirah Harrup* (script) / **MEDIA MASHARIKI** (bold uppercase sans) / *Africa* (script).
+### A. Official Corporate Logo — *Media Mashariki Africa*
+*Official File: [`../assets/brand/media-mashariki-logo.jpg`](../assets/brand/media-mashariki-logo.jpg) · Web Asset: [`../assets/images/logo-mashariki.png`](../assets/images/logo-mashariki.png)*
+- **Structure:** Horizontal silver-white 35mm cinema filmstrip with rounded white sprocket perforations along the top and bottom edges, framing a two-tier jet-black lockup: **MEDIA MASHARIKI** (bold geometric sans-serif) above *Africa* (calligraphic script).
 - **Rebrand Treatment:**
   - **On Light Backgrounds:** Obsidian Black (`#140E0B`) wordmark with Broadcast Vermilion (`#EA442A`) filmstrip accent or warm monochrome frame.
   - **On Vermilion (`#EA442A`) or Dark (`#140E0B`) Backgrounds:** Crisp White (`#FFFFFF`) wordmark with Obsidian Black (`#140E0B`) accent details.
@@ -68,15 +68,15 @@ Sampled directly from the **I TESTIFY! podcast** banner (`#EA442A` background, `
 
 ## 3. Typography System
 
-Combines high-energy broadcast display lettering (from *I TESTIFY! podcast*) with clean corporate editorial structure (from the company profile):
+Combines luxury high-contrast editorial serif headlines with clean modern sans-serif UI controls and the signature *I TESTIFY! podcast* show lockup:
 
-| Element | Visual Character | Recommended Web / Google Fonts | Weight & Styling |
+| Element | Visual Character | Google Fonts Used | Weight & Styling |
 | :--- | :--- | :--- | :--- |
-| **Broadcast / Hero Display** | Tall, condensed, high-impact grotesque uppercase (`I TESTIFY!`) | **Anton** or **Oswald** | Bold (`700`) / Regular (`400` for Anton), tight tracking, uppercase |
-| **Expressive Sub-Brand Accent** | Casual slanted brush/marker script (`podcast`) | **Caveat Brush**, **Kalam**, or **Yellowtail** | Regular / Bold (`700`), used sparingly for show badges & callouts |
-| **Corporate Section Headings** | Clean geometric sans-serif (`Agenda`, `About Us`, `Vision`) | **Montserrat** | Bold (`700`) / ExtraBold (`800`) |
-| **Pill Badges & UI Labels** | Crisp medium-bold geometric sans (`Listen`, `Plan`, `LIVE`) | **Montserrat** | SemiBold (`600`) |
-| **Body Copy & Descriptions** | Open counters, comfortable reading rhythm | **Inter** or **Montserrat** | Regular (`400`) / Medium (`500`), `1.6` line-height |
+| **Hero & Section Display Titles** | High-contrast editorial serif (`Stories built to resonate.`) | **Playfair Display** | Bold (`700`) / SemiBold Italic (`600i`), `-0.02em` tracking, two-tone White + `#EA442A` |
+| **Card Titles & Vision/Mission Quotes** | Refined editorial serif headings & italic pull-quotes | **Playfair Display** | Bold (`700`) for titles; SemiBold Italic (`600i`) for Vision/Mission & taglines |
+| **Eyebrows, Buttons & Body Copy** | Clean humanist-geometric sans with wide-tracked uppercase eyebrows | **Plus Jakarta Sans** | Regular (`400`)–ExtraBold (`800`), `0.22em` eyebrow tracking, `1.72` body line-height |
+| **Podcast Wordmark Lockup** | Tall condensed uppercase + slanted brush script (`I TESTIFY! podcast`) | **Anton** + **Caveat Brush** | Reserved strictly for the *I TESTIFY! podcast* brand lockup |
+| **Studio Telemetry & Badges** | Technical timecodes, audio specs & step indices | **JetBrains Mono** | Medium (`500`) / Bold (`700`) |
 
 ---
 
