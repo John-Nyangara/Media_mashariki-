@@ -147,7 +147,10 @@ module.exports = {
       badge: 'MULTI-CAM 4K',
       featured: true,
       icon: 'camera',
-      summary:
+      image: 'assets/images/work/service-event-coverage.jpg',
+      imageAlt: 'A camera crew records a community event under a tent',
+      summary: 'Photo and video coverage for events, forums and public gatherings.',
+      details:
         'End-to-end multi-camera cinema video coverage and high-resolution editorial still photography for corporate summits, parliamentary sittings, county forums, and milestone institutional events.',
       capabilities: [
         'Multi-camera switched cinema coverage',
@@ -164,7 +167,10 @@ module.exports = {
       badge: 'LIVE & DIGITAL',
       featured: true,
       icon: 'live',
-      summary:
+      image: 'assets/images/work/service-content-production.jpg',
+      imageAlt: 'A presenter speaks on camera during a media production',
+      summary: 'Livestreams, podcasts, graphics and print content for your brand.',
+      details:
         'Broadcast livestreaming, flagship video podcasting (home of I TESTIFY! podcast), social-first digital campaigns, corporate brand design, and precision print packaging.',
       capabilities: [
         'Multi-platform HD/4K livestream production',
@@ -181,7 +187,10 @@ module.exports = {
       badge: 'CINEMA STORYTELLING',
       featured: false,
       icon: 'film',
-      summary:
+      image: 'assets/images/work/service-documentary.jpg',
+      imageAlt: 'A field video crew films a student interview outdoors',
+      summary: 'Documentary films from research through final edit and mastering.',
+      details:
         'Research-driven institutional, humanitarian, and corporate documentaries crafted from field story development through color grading and theatrical/broadcast sound mastering.',
       capabilities: [
         'Field research, scripting & storyboarding',
@@ -198,7 +207,10 @@ module.exports = {
       badge: 'STRATEGIC COMMS',
       featured: false,
       icon: 'briefcase',
-      summary:
+      image: 'assets/images/work/service-media-consultancy.jpg',
+      imageAlt: 'A community discussion is recorded during field outreach',
+      summary: 'Communications advice, press liaison and public messaging for organizations.',
+      details:
         'Trusted corporate communications consulting since 2006—guiding leadership teams on press relations, media mobilization, public messaging, and stakeholder visibility.',
       capabilities: [
         'National & regional press liaison',
@@ -215,7 +227,10 @@ module.exports = {
       badge: 'CAPACITY BUILDING',
       featured: false,
       icon: 'mentorship',
-      summary:
+      image: 'assets/images/work/service-mentorship.jpg',
+      imageAlt: 'A mentor guides a young trainee operating a video camera',
+      summary: 'Practical media training for emerging creators and in-house teams.',
+      details:
         'Hands-on industry mentorship and technical capacity building equipping emerging filmmakers, editors, camera operators, and institutional comms teams across Africa.',
       capabilities: [
         'Practical camera & lighting intensives',
@@ -239,7 +254,48 @@ module.exports = {
       'Mastered in Media Mashariki Dolby/digital suites',
       'Streaming on YouTube (@mediamashariki) & social channels'
     ],
-    youtubeUrl: 'https://www.youtube.com/@mediamashariki'
+    youtubeUrl: 'https://www.youtube.com/@mediamashariki',
+    episodes: [
+      { number: 1, guest: 'Ian Sigei', image: 'assets/images/podcast/episode-01-ian-sigei.jpeg' },
+      { number: 3, guest: 'Ibra and Christabel', image: 'assets/images/podcast/episode-03-ibra-and-christabel.jpeg' },
+      { number: 4, guest: 'Cleophas Myelele', image: 'assets/images/podcast/episode-04-cleophas-myelele.jpeg' },
+      { number: 6, guest: 'Owino Oloo', image: 'assets/images/podcast/episode-06-owino-oloo.jpeg' },
+      { number: 7, guest: 'Ethel Tanecia Harrup', image: 'assets/images/podcast/episode-07-ethel-tanecia-harrup.jpeg' },
+      { number: 8, guest: 'Mycall Amani', image: 'assets/images/podcast/episode-08-mycall-amani.jpeg' },
+      { number: 9, guest: 'Ochi Praize', image: 'assets/images/podcast/episode-09-ochi-praize.jpeg' },
+      { number: 10, guest: 'Pancras Ngira', image: 'assets/images/podcast/episode-10-pancras-ngira.jpeg' },
+      { number: 11, guest: 'Olero Jebet', image: 'assets/images/podcast/episode-11-olero-jebet.jpeg' },
+      { number: 12, guest: 'Irene Sambuli', image: 'assets/images/podcast/episode-12-irene-sambuli.jpeg' },
+      { number: 14, guest: 'Heart Mukele', image: 'assets/images/podcast/episode-14-heart-mukele.jpeg' },
+      { number: 15, guest: 'Sera Muindi', image: 'assets/images/podcast/episode-15-sera-muindi.jpeg' },
+      { number: 16, guest: 'Jane Wafula', image: 'assets/images/podcast/episode-16-jane-wafula.jpeg' },
+      { number: 17, guest: 'Jane Wafula', image: 'assets/images/podcast/episode-17-jane-wafula.jpeg' },
+      { number: 18, guest: 'Tom Okusi', image: 'assets/images/podcast/episode-18-tom-okusi.jpeg' },
+      { number: 19, guest: 'Calvin Obura', image: 'assets/images/podcast/episode-19-calvin-obura.jpeg' },
+      { number: 20, guest: 'Christabel Aduma', image: 'assets/images/podcast/episode-20-christabel-aduma.jpeg' },
+      { number: 21, guest: 'Jesse Oliver', image: 'assets/images/podcast/episode-21-jesse-oliver.jpeg' },
+      { number: 22, guest: 'Christabel Aduma', image: 'assets/images/podcast/episode-22-christabel-aduma.jpeg' },
+      { number: 23, guest: 'Enock Kirui', image: 'assets/images/podcast/episode-23-enock-kirui.jpeg' },
+      { number: 24, guest: 'Dorcas NN', image: 'assets/images/podcast/episode-24-dorcas-nn.jpg' },
+      { number: 25, guest: 'Alex Fernandes', image: 'assets/images/podcast/episode-25-alex-fernandes.jpeg' },
+      { number: 27, guest: 'Jorim Okello', image: 'assets/images/podcast/episode-27-jorim-okello.jpeg' },
+      { number: 28, guest: 'Bozvel', image: 'assets/images/podcast/episode-28-bozvel.jpeg' },
+      { number: 29, guest: 'Jecinta Omondi', image: 'assets/images/podcast/episode-29-jecinta-omondi.jpeg' },
+      { number: 30, guest: 'Alex Precious', image: 'assets/images/podcast/episode-30-alex-precious.jpeg' },
+      { number: 31, guest: 'Elphas Imosi', image: 'assets/images/podcast/episode-31-elphas-imosi.jpeg' },
+      { number: 32, guest: 'Nancy Karanja', image: 'assets/images/podcast/episode-32-nancy-karanja.jpeg' },
+      { number: 33, guest: 'Gramford Mutuka', image: 'assets/images/podcast/episode-33-gramford-mutuka.jpg' },
+      { number: 34, guest: 'Zak Kariuki', image: 'assets/images/podcast/episode-34-zak-kariuki.jpeg' },
+      { number: 35, guest: 'Mercy Omondi', image: 'assets/images/podcast/episode-35-mercy-omondi.jpeg' },
+      { number: 36, guest: 'Sube Yuri', image: 'assets/images/podcast/episode-36-sube-yuri.jpeg' },
+      { number: 37, guest: 'Sharon Mwaniki', image: 'assets/images/podcast/episode-37-sharon-mwaniki.jpeg' },
+      { number: 38, guest: 'Gloria Anai', image: 'assets/images/podcast/episode-38-gloria-anai.jpeg' },
+      { number: 39, guest: 'Dad Enosh', image: 'assets/images/podcast/episode-39-dad-enosh.jpeg' },
+      { number: 40, guest: 'Dad Enosh', image: 'assets/images/podcast/episode-40-dad-enosh.jpeg' },
+      { number: 41, guest: 'Simon Rose', image: 'assets/images/podcast/episode-41-simon-rose.jpeg' },
+      { number: 42, guest: 'Linder Aluoch', image: 'assets/images/podcast/episode-42-linder-aluoch.jpeg' },
+      { number: 43, guest: 'Scott G', image: 'assets/images/podcast/episode-43-scott-g.jpeg' }
+    ]
   },
 
   experienceSectors: [

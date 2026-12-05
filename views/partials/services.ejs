@@ -7,7 +7,7 @@
         <span class="text-vermilion">production divisions.</span>
       </h2>
       <p class="section-subtitle">
-        From multi-camera live event documentation and impact documentaries to strategic press liaison and industry mentorship, select any division below to configure your brief.
+        Explore our five services. Open a card for details or add it to your project brief.
       </p>
     </div>
 
@@ -39,17 +39,29 @@
             </div>
           </div>
 
+          <img
+            class="service-card__image"
+            src="<%= srv.image %>"
+            alt="<%= srv.imageAlt %>"
+            loading="lazy"
+            decoding="async"
+          />
+
           <h3 class="service-card__title"><%= srv.title %></h3>
           <p class="service-card__summary"><%= srv.summary %></p>
 
-          <ul class="service-card__list">
-            <% srv.capabilities.forEach((cap) => { %>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span><%= cap %></span>
-              </li>
-            <% }) %>
-          </ul>
+          <details class="service-card__details">
+            <summary>More info</summary>
+            <p class="service-card__detail-copy"><%= srv.details %></p>
+            <ul class="service-card__list">
+              <% srv.capabilities.forEach((cap) => { %>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                  <span><%= cap %></span>
+                </li>
+              <% }) %>
+            </ul>
+          </details>
 
           <div class="service-card__footer">
             <button

@@ -1,25 +1,52 @@
 <section class="hero-stage" id="top">
   <!-- Full-Bleed Edge-to-Edge Cinema Backdrop Slider -->
-  <div class="hero-stage__backdrop" id="hero-viewfinder" aria-hidden="true">
+  <div class="hero-stage__backdrop" id="hero-viewfinder" aria-hidden="true" style="--hero-backdrop-image: url('assets/images/work/hero-camera-training.jpg')">
     <img
-      src="assets/images/hero-cinema-rig.jpg"
+      src="assets/images/work/hero-camera-training.jpg"
       alt=""
       class="hero-stage__bg is-active"
       data-feed-img="cam-a"
+      fetchpriority="high"
     />
     <img
-      src="assets/images/mastering-suite.jpg"
+      src="assets/images/work/hero-school-event.jpg"
       alt=""
       class="hero-stage__bg"
       data-feed-img="cam-b"
-      loading="lazy"
+      loading="eager"
+      decoding="async"
     />
     <img
-      src="assets/images/podcast-studio.jpg"
+      src="assets/images/work/hero-field-crew.jpg"
       alt=""
       class="hero-stage__bg"
       data-feed-img="cam-c"
-      loading="lazy"
+      loading="eager"
+      decoding="async"
+    />
+    <img
+      src="assets/images/hero-cinema-rig.jpg"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="cam-d"
+      loading="eager"
+      decoding="async"
+    />
+    <img
+      src="assets/images/work/service-media-consultancy.jpg"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="cam-e"
+      loading="eager"
+      decoding="async"
+    />
+    <img
+      src="assets/images/work/hero-camera-mentorship.jpg"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="cam-f"
+      loading="eager"
+      decoding="async"
     />
 
     <!-- Shutter Flash on Scene Switch -->
@@ -68,10 +95,10 @@
             aria-selected="true"
             class="hero-scene-dot is-active"
             data-feed-target="cam-a"
-            data-feed-code="THE CRAFT CONTINUES"
-            data-feed-headline="4K Cinema &amp; Dolby Audio"
-            data-feed-sub="Eldoret · North Rift, Kenya"
-            title="Cinema Rig Stage"
+            data-feed-code="FIELD TRAINING"
+            data-feed-headline="Hands-on camera training"
+            data-feed-sub="Building practical media skills"
+            title="Field camera training"
           >01</button>
           <button
             type="button"
@@ -79,10 +106,10 @@
             aria-selected="false"
             class="hero-scene-dot"
             data-feed-target="cam-b"
-            data-feed-code="MASTERING EXCELLENCE"
-            data-feed-headline="Digital &amp; Dolby Suites"
-            data-feed-sub="Crisp Picture &amp; Sound Mastering"
-            title="Dolby Mastering Suite"
+            data-feed-code="COMMUNITY EVENT COVERAGE"
+            data-feed-headline="Every gathering has a story"
+            data-feed-sub="Field video &amp; photography"
+            title="Community event filming"
           >02</button>
           <button
             type="button"
@@ -90,18 +117,51 @@
             aria-selected="false"
             class="hero-scene-dot"
             data-feed-target="cam-c"
-            data-feed-code="NOW BROADCASTING"
-            data-feed-headline="I TESTIFY! Podcast"
-            data-feed-sub="Streaming on @mediamashariki"
-            title="Podcast Broadcast Stage"
+            data-feed-code="ONLINE CONTENT &amp; BROADCAST"
+            data-feed-headline="Stories made for every screen"
+            data-feed-sub="Interviews · livestreams · digital"
+            title="Online content production"
           >03</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            data-feed-target="cam-d"
+            data-feed-code="DOCUMENTARY STORYTELLING"
+            data-feed-headline="Real voices. Real impact."
+            data-feed-sub="Field research · filming · edit"
+            title="Documentary production"
+          >04</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            data-feed-target="cam-e"
+            data-feed-code="COMMUNITY OUTREACH"
+            data-feed-headline="Media that brings people in"
+            data-feed-sub="Listening · dialogue · engagement"
+            title="Community outreach"
+          >05</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            data-feed-target="cam-f"
+            data-feed-code="MEDIA MENTORSHIP"
+            data-feed-headline="Passing the camera forward"
+            data-feed-sub="Practical training for new storytellers"
+            title="Media mentorship"
+          >06</button>
         </div>
       </div>
 
-      <p class="hero-spotlight-card__kicker" id="vf-cam-code">THE CRAFT CONTINUES</p>
-      <h2 class="hero-spotlight-card__headline" id="vf-headline">4K Cinema &amp; Dolby Audio</h2>
+      <p class="hero-spotlight-card__kicker" id="vf-cam-code">FIELD TRAINING</p>
+      <h2 class="hero-spotlight-card__headline" id="vf-headline">Hands-on camera training</h2>
       <p class="hero-spotlight-card__meta" id="vf-sub">
-        <%= site.company.city %> · <span id="eat-clock">EAT UTC+3</span>
+        Building practical media skills
       </p>
     </aside>
   </div>

@@ -61,8 +61,8 @@
         <div class="podcast-stage-card">
           <div class="podcast-stage-card__img-wrap">
             <img
-              src="assets/images/podcast-studio.jpg"
-              alt="I TESTIFY! multi-camera broadcast podcast studio stage"
+              src="assets/images/podcast/i-testify-couch-set.jpg"
+              alt="The real I TESTIFY! podcast set with its branded couch and colorful studio backdrop"
               loading="lazy"
             />
             <div class="podcast-stage-card__overlay">
@@ -84,6 +84,40 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="podcast-episodes">
+      <div class="podcast-episodes__header">
+        <div>
+          <span class="podcast-episodes__eyebrow">REAL PEOPLE. REAL STORIES.</span>
+          <h3 class="podcast-episodes__title">I TESTIFY! episodes</h3>
+        </div>
+        <a class="podcast-episodes__browse" href="<%= site.podcast.youtubeUrl %>" target="_blank" rel="noopener noreferrer">
+          Browse the YouTube channel <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+      <div class="podcast-episodes__rail" role="region" aria-roledescription="carousel" aria-label="I TESTIFY! episode thumbnails">
+        <% site.podcast.episodes.forEach((episode) => { %>
+          <a
+            class="podcast-episode-card"
+            href="<%= site.podcast.youtubeUrl %>"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode <%= episode.number %>, featuring <%= episode.guest %>"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="<%= episode.image %>" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. <%= String(episode.number).padStart(2, '0') %></span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode <%= episode.number %></span>
+              <span class="podcast-episode-card__guest"><%= episode.guest %></span>
+            </span>
+          </a>
+        <% }) %>
+      </div>
+      <p class="podcast-episodes__note">Play opens the Media Mashariki YouTube channel, where you can find episodes by number or guest.</p>
     </div>
   </div>
 </section>

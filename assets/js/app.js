@@ -203,6 +203,13 @@
       img.classList.toggle('is-active', img.getAttribute('data-feed-img') === targetKey);
     });
 
+    const activeImage = feedImgs.find((img) => img.getAttribute('data-feed-img') === targetKey);
+    const backdropEl = viewfinderEl && viewfinderEl.querySelector('.hero-stage__backdrop');
+    if (activeImage && backdropEl) {
+      backdropEl.style.setProperty('--hero-backdrop-image', `url("${activeImage.currentSrc || activeImage.src}")`);
+      backdropEl.classList.toggle('has-backdrop-fill', targetKey !== 'cam-a' && targetKey !== 'cam-f');
+    }
+
     if (camCodeEl) camCodeEl.textContent = btn.getAttribute('data-feed-code') || '';
     if (vfHeadlineEl) vfHeadlineEl.innerHTML = btn.getAttribute('data-feed-headline') || '';
     if (vfSubEl) vfSubEl.textContent = btn.getAttribute('data-feed-sub') || '';
@@ -228,6 +235,134 @@
     viewfinderEl.addEventListener('mouseleave', startFeedAutoCycle);
   }
   startFeedAutoCycle();
+
+  /* --------------------------------------------------------------------------
+     4a. I TESTIFY! Episode Thumbnail Carousel
+     -------------------------------------------------------------------------- */
+  const podcastRails = Array.from(document.querySelectorAll('.podcast-episodes__rail'));
+
+  podcastRails.forEach((rail) => {
+    const cards = Array.from(rail.querySelectorAll('.podcast-episode-card'));
+    if (cards.length < 2) return;
+
+    let activeIndex = 0;
+    let isVisible = !('IntersectionObserver' in window);
+    let isHovered = false;
+    let isFocused = false;
+    let isInteracting = false;
+    let isAutoScrolling = false;
+    let autoTimer = null;
+    let scrollEndTimer = null;
+    let interactionTimer = null;
+    let autoScrollTimer = null;
+
+    function setActiveCard(index) {
+      activeIndex = index;
+      cards.forEach((card, cardIndex) => {
+        card.classList.toggle('is-active', cardIndex === index);
+      });
+    }
+
+    function scrollToCard(index) {
+      const card = cards[index];
+      if (!card) return;
+      const railRect = rail.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      const left = rail.scrollLeft + cardRect.left - railRect.left - (rail.clientWidth - cardRect.width) / 2;
+
+      isAutoScrolling = true;
+      clearTimeout(autoScrollTimer);
+      rail.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      autoScrollTimer = setTimeout(() => {
+        isAutoScrolling = false;
+      }, 900);
+    }
+
+    function nearestCardIndex() {
+      const center = rail.getBoundingClientRect().left + rail.clientWidth / 2;
+      let nearestIndex = 0;
+      let nearestDistance = Infinity;
+
+      cards.forEach((card, index) => {
+        const cardRect = card.getBoundingClientRect();
+        const distance = Math.abs(cardRect.left + cardRect.width / 2 - center);
+        if (distance < nearestDistance) {
+          nearestIndex = index;
+          nearestDistance = distance;
+        }
+      });
+
+      return nearestIndex;
+    }
+
+    function canAutoAdvance() {
+      return !prefersReducedMotion && isVisible && !isHovered && !isFocused && !isInteracting && !document.hidden;
+    }
+
+    function scheduleNextCard() {
+      clearTimeout(autoTimer);
+      if (!canAutoAdvance()) return;
+
+      autoTimer = setTimeout(() => {
+        const nextIndex = (activeIndex + 1) % cards.length;
+        setActiveCard(nextIndex);
+        scrollToCard(nextIndex);
+        scheduleNextCard();
+      }, 4600);
+    }
+
+    setActiveCard(0);
+
+    rail.addEventListener('mouseenter', () => {
+      isHovered = true;
+      clearTimeout(autoTimer);
+    });
+    rail.addEventListener('mouseleave', () => {
+      isHovered = false;
+      scheduleNextCard();
+    });
+    rail.addEventListener('focusin', () => {
+      isFocused = true;
+      clearTimeout(autoTimer);
+    });
+    rail.addEventListener('focusout', () => {
+      window.setTimeout(() => {
+        isFocused = rail.contains(document.activeElement);
+        scheduleNextCard();
+      }, 0);
+    });
+    rail.addEventListener('pointerdown', () => {
+      isInteracting = true;
+      clearTimeout(autoTimer);
+      clearTimeout(interactionTimer);
+    });
+    window.addEventListener('pointerup', () => {
+      if (!isInteracting) return;
+      interactionTimer = setTimeout(() => {
+        isInteracting = false;
+        scheduleNextCard();
+      }, 900);
+    });
+    rail.addEventListener('scroll', () => {
+      if (isAutoScrolling) return;
+      clearTimeout(scrollEndTimer);
+      scrollEndTimer = setTimeout(() => {
+        setActiveCard(nearestCardIndex());
+        scheduleNextCard();
+      }, 160);
+    }, { passive: true });
+    document.addEventListener('visibilitychange', scheduleNextCard);
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        isVisible = entries.some((entry) => entry.isIntersecting);
+        scheduleNextCard();
+      }, { threshold: 0.15 });
+      observer.observe(rail);
+    } else {
+      scheduleNextCard();
+    }
+  });
 
   /* --------------------------------------------------------------------------
      5. 60fps HTML5 Canvas Dolby Oscilloscope + Web Audio Reference Pad
