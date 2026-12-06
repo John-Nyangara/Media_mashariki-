@@ -427,14 +427,15 @@
 
     setActiveCard(0);
 
-    const wrapper = rail.closest('.podcast-episodes');
-    const prevBtn = wrapper && wrapper.querySelector('[data-podcast-prev]');
-    const nextBtn = wrapper && wrapper.querySelector('[data-podcast-next]');
+    const sectionRoot = rail.closest('.podcast-band') || document;
+    const prevBtn = sectionRoot.querySelector('[data-podcast-prev]');
+    const nextBtn = sectionRoot.querySelector('[data-podcast-next]');
 
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
         clearTimeout(autoTimer);
-        const prevIndex = (activeIndex - 1 + cards.length) % cards.length;
+        const step = rail.clientWidth >= 900 ? 2 : 1;
+        const prevIndex = (activeIndex - step + cards.length) % cards.length;
         setActiveCard(prevIndex);
         scrollToCard(prevIndex);
         scheduleNextCard();
@@ -443,7 +444,8 @@
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
         clearTimeout(autoTimer);
-        const nextIndex = (activeIndex + 1) % cards.length;
+        const step = rail.clientWidth >= 900 ? 2 : 1;
+        const nextIndex = (activeIndex + step) % cards.length;
         setActiveCard(nextIndex);
         scrollToCard(nextIndex);
         scheduleNextCard();

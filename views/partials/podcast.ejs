@@ -2,8 +2,12 @@
 <section class="section band--red podcast-band" id="podcast">
   <!-- Animated SVG Broadcast Acoustic Wave Horizon -->
   <svg class="podcast-wave-bg" viewBox="0 0 1440 220" fill="none" preserveAspectRatio="none" aria-hidden="true">
-    <path class="podcast-wave-path podcast-wave-path--1" d="M0 120 C 240 30, 480 210, 720 110 C 960 10, 1200 190, 1440 100" stroke="#140E0B" stroke-opacity="0.16" stroke-width="3"/>
-    <path class="podcast-wave-path podcast-wave-path--2" d="M0 150 C 300 220, 560 20, 860 140 C 1120 230, 1290 50, 1440 130" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="14 10"/>
+    <path class="podcast-wave-path podcast-wave-path--1"
+      d="M0 120 C 240 30, 480 210, 720 110 C 960 10, 1200 190, 1440 100" stroke="#140E0B" stroke-opacity="0.16"
+      stroke-width="3" />
+    <path class="podcast-wave-path podcast-wave-path--2"
+      d="M0 150 C 300 220, 560 20, 860 140 C 1120 230, 1290 50, 1440 130" stroke="#FFFFFF" stroke-opacity="0.22"
+      stroke-width="2" stroke-dasharray="14 10" />
   </svg>
 
   <div class="container">
@@ -23,34 +27,35 @@
           <span class="podcast-lockup__script">podcast</span>
         </h2>
 
-        <p class="podcast-band__tagline"><%= site.podcast.tagline %></p>
-        <p class="podcast-band__desc"><%= site.podcast.description %></p>
+        <p class="podcast-band__tagline">
+          <%= site.podcast.tagline %>
+        </p>
+        <p class="podcast-band__desc">
+          <%= site.podcast.description %>
+        </p>
 
         <ul class="podcast-highlights">
-          <% site.podcast.highlights.forEach((item) => { %>
+          <% site.podcast.highlights.forEach((item)=> { %>
             <li>
               <span class="podcast-highlights__bullet" aria-hidden="true">✦</span>
-              <span><%= item %></span>
+              <span>
+                <%= item %>
+              </span>
             </li>
-          <% }) %>
+            <% }) %>
         </ul>
 
         <div class="podcast-band__actions">
-          <a
-            href="<%= site.podcast.youtubeUrl %>"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--obsidian btn--lg"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <a href="<%= site.podcast.youtubeUrl %>" target="_blank" rel="noopener noreferrer"
+            class="btn btn--obsidian btn--lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+            </svg>
             <span>Watch on YouTube (@mediamashariki)</span>
           </a>
 
-          <button
-            type="button"
-            class="btn btn--white-outline btn--lg"
-            data-select-service="Digital, Live & Print"
-          >
+          <button type="button" class="btn btn--white-outline btn--lg" data-select-service="Digital, Live & Print">
             Produce Your Own Podcast →
           </button>
         </div>
@@ -60,11 +65,8 @@
       <div class="podcast-band__visual reveal-up" style="--delay: 120ms">
         <div class="podcast-stage-card">
           <div class="podcast-stage-card__img-wrap">
-            <img
-              src="assets/images/podcast/i-testify-couch-set.jpg"
-              alt="The real I TESTIFY! podcast set with its branded couch and colorful studio backdrop"
-              loading="lazy"
-            />
+            <img src="assets/images/podcast-studio.jpg" alt="I TESTIFY! multi-camera broadcast podcast studio stage"
+              loading="lazy" />
             <div class="podcast-stage-card__overlay">
               <div class="broadcast-lower-third">
                 <span class="broadcast-lower-third__live">ON AIR</span>
@@ -76,11 +78,8 @@
 
           <!-- Panoramic Guest Banner Reference -->
           <div class="podcast-guests-strip">
-            <img
-              src="assets/brand/i-testify-podcast-full-reference.jpg"
-              alt="Featured guests and voices on the I TESTIFY! podcast by Media Mashariki Africa"
-              loading="lazy"
-            />
+            <img src="assets/brand/i-testify-podcast-full-reference.jpg"
+              alt="Featured guests and voices on the I TESTIFY! podcast by Media Mashariki Africa" loading="lazy" />
           </div>
         </div>
       </div>
@@ -94,10 +93,10 @@
         </div>
         <div class="podcast-episodes__controls">
           <div class="podcast-episodes__nav" aria-label="Episode slider controls">
-            <button type="button" class="podcast-nav-btn" data-podcast-prev aria-label="Previous episode">
+            <button type="button" class="podcast-nav-btn" data-podcast-prev aria-label="Previous episodes">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
             </button>
-            <button type="button" class="podcast-nav-btn" data-podcast-next aria-label="Next episode">
+            <button type="button" class="podcast-nav-btn" data-podcast-next aria-label="Next episodes">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
@@ -106,28 +105,35 @@
           </a>
         </div>
       </div>
-      <div class="podcast-episodes__rail" role="region" aria-roledescription="carousel" aria-label="I TESTIFY! episode thumbnails">
-        <% site.podcast.episodes.forEach((episode) => { %>
-          <a
-            class="podcast-episode-card"
-            href="<%= site.podcast.youtubeUrl %>"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Browse the I TESTIFY! YouTube channel for episode <%= episode.number %>, featuring <%= episode.guest %>"
-          >
-            <span class="podcast-episode-card__art">
-              <img src="<%= episode.image %>" alt="" loading="lazy" decoding="async" />
-              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-              <span class="podcast-episode-card__number">EP. <%= String(episode.number).padStart(2, '0') %></span>
-            </span>
-            <span class="podcast-episode-card__caption">
-              <span class="podcast-episode-card__name">Episode <%= episode.number %></span>
-              <span class="podcast-episode-card__guest"><%= episode.guest %></span>
-            </span>
-          </a>
-        <% }) %>
-      </div>
-      <p class="podcast-episodes__note">Play opens the Media Mashariki YouTube channel, where you can find episodes by number or guest.</p>
     </div>
+  </div>
+
+  <!-- Full-Viewport Field-of-View YouTube Episode Showcase (Outside .container to prevent narrow clipping) -->
+  <div class="podcast-episodes__stage">
+    <div class="podcast-episodes__rail" id="podcast-episodes-rail" role="region" aria-roledescription="carousel" aria-label="I TESTIFY! episode thumbnails">
+      <% site.podcast.episodes.forEach((episode) => { %>
+        <a
+          class="podcast-episode-card"
+          href="<%= site.podcast.youtubeUrl %>"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Browse the I TESTIFY! YouTube channel for episode <%= episode.number %>, featuring <%= episode.guest %>"
+        >
+          <span class="podcast-episode-card__art">
+            <img src="<%= episode.image %>" alt="" loading="lazy" decoding="async" />
+            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+            <span class="podcast-episode-card__number">EP. <%= String(episode.number).padStart(2, '0') %></span>
+          </span>
+          <span class="podcast-episode-card__caption">
+            <span class="podcast-episode-card__name">Episode <%= episode.number %></span>
+            <span class="podcast-episode-card__guest"><%= episode.guest %></span>
+          </span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="container">
+    <p class="podcast-episodes__note">Play opens the Media Mashariki YouTube channel, where you can find episodes by number or guest.</p>
   </div>
 </section>
