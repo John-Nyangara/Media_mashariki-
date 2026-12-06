@@ -427,6 +427,29 @@
 
     setActiveCard(0);
 
+    const wrapper = rail.closest('.podcast-episodes');
+    const prevBtn = wrapper && wrapper.querySelector('[data-podcast-prev]');
+    const nextBtn = wrapper && wrapper.querySelector('[data-podcast-next]');
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        clearTimeout(autoTimer);
+        const prevIndex = (activeIndex - 1 + cards.length) % cards.length;
+        setActiveCard(prevIndex);
+        scrollToCard(prevIndex);
+        scheduleNextCard();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        clearTimeout(autoTimer);
+        const nextIndex = (activeIndex + 1) % cards.length;
+        setActiveCard(nextIndex);
+        scrollToCard(nextIndex);
+        scheduleNextCard();
+      });
+    }
+
     rail.addEventListener('mouseenter', () => {
       isHovered = true;
       clearTimeout(autoTimer);
