@@ -23,7 +23,7 @@ module.exports = {
     vision: 'To be the preferred corporate communications expert of choice.',
     mission: 'To provide unmatched services to all our clients.',
     aboutSummary:
-      'Started in 2006 as a communications consulting firm and officially registered on 4 June 2009, Media Mashariki Africa unites Directors of Photography, Producers, Film Editors, Camera Operators, and Graphics Designers under one roof.',
+      'Media Mashariki Africa Foundation (MMAF) is a Kenya based not-for-profit foundation established in 2008 as the social arm of Media Mashariki Africa. It seeks to transform the lives and livelihoods of the people of Africa by advancing information literacy through journalism (ICT) to promote an alert and responsive society.',
     aboutDetail:
       'Our edge lies in blending bold creativity, precision cinematography, editorial storytelling, and broadcast-grade packaging—engineered inside digital editing and mastering suites delivering crisp picture quality and immersive digital & Dolby audio.',
     socials: [
