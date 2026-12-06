@@ -15,10 +15,10 @@
 
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
 
-  <!-- Google Fonts: Anton (Broadcast Display), Caveat Brush (Podcast Script), Plus Jakarta Sans &Montserrat (Editorial UI), JetBrains Mono (Cinema Telemetry) -->
+  <!-- Google Fonts: Playfair Display (Editorial Stage Serif + Italic), Plus Jakarta Sans (Clean Editorial Sans), Anton & Caveat Brush (Podcast Lockup), JetBrains Mono (Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=JetBrains+Mono:wght@400;500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
@@ -32,76 +32,59 @@
     <div class="ambient-grid"></div>
   </div>
 
-  <!-- Studio Telemetry Top Bar -->
-<div class="telemetry-bar">
-  <div class="container telemetry-bar__inner">
-    <div class="telemetry-bar__left">
-      <span class="tally-badge">
-        <span class="tally-badge__dot" aria-hidden="true"></span>
-        ON AIR · STUDIO READY
-      </span>
-      <span class="telemetry-sep" aria-hidden="true">/</span>
-      <span class="telemetry-meta">ELDORET, KENYA · <span id="eat-clock">EAT UTC+3</span></span>
-    </div>
-    <div class="telemetry-bar__right">
-      <a href="tel:+254723340413" class="telemetry-link">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        +254 723 340 413
-      </a>
-      <span class="telemetry-sep" aria-hidden="true">·</span>
-      <a href="mailto:hzemirah@gmail.com" class="telemetry-link telemetry-link--hide-sm">
-        hzemirah@gmail.com
-      </a>
-    </div>
-  </div>
-</div>
-
-<!-- Sticky Glassmorphic Navigation -->
+  <!-- Sleek Pitch-Black Editorial Header -->
 <header class="site-header" id="site-header">
   <div class="container site-header__inner">
     <a href="#top" class="brand-logo" aria-label="Media Mashariki Africa Home">
-      <img src="assets/images/logo-mashariki.svg" alt="Media Mashariki Africa" width="198" height="50" />
+      <img src="assets/images/logo-mashariki.png" alt="Media Mashariki Africa" width="162" height="54" />
     </a>
 
-    <nav class="primary-nav" aria-label="Primary Navigation">
-      <ul class="primary-nav__list">
-        <li><a href="#about" class="primary-nav__link" data-nav-link><span>01</span> About</a></li>
-        <li><a href="#values" class="primary-nav__link" data-nav-link><span>02</span> Process</a></li>
-        <li><a href="#services" class="primary-nav__link" data-nav-link><span>03</span> Services</a></li>
-        <li><a href="#podcast" class="primary-nav__link primary-nav__link--podcast" data-nav-link><span>LIVE</span> Podcast</a></li>
-        <li><a href="#clients" class="primary-nav__link" data-nav-link><span>05</span> Clients</a></li>
-      </ul>
-    </nav>
+    <div class="site-header__nav-group">
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="primary-nav__list">
+          <li><a href="#top" class="primary-nav__link is-active" data-nav-link aria-current="location">Home</a></li>
+          <li><a href="#pillars" class="primary-nav__link" data-nav-link>Expertise</a></li>
+          <li><a href="#about" class="primary-nav__link" data-nav-link>About</a></li>
+          <li><a href="#values" class="primary-nav__link" data-nav-link>Our approach</a></li>
+          <li><a href="#services" class="primary-nav__link" data-nav-link>Services <span class="nav-caret" aria-hidden="true">▾</span></a></li>
+          <li><a href="#clients" class="primary-nav__link" data-nav-link>Clients</a></li>
+          <li><a href="#contact" class="primary-nav__link" data-nav-link>Contact</a></li>
+        </ul>
+      </nav>
 
-    <div class="site-header__actions">
-      <a href="#contact" class="btn btn--primary btn--sm">
-        <span>Book Studio Crew</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
+      <div class="site-header__actions">
+        <a href="#podcast" class="header-feature-btn" aria-label="I TESTIFY! Podcast">
+          <span class="header-feature-btn__full" aria-hidden="true">I TESTIFY! Podcast</span>
+          <span class="header-feature-btn__compact" aria-hidden="true">Podcast</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg>
+        </a>
 
-      <button
-        type="button"
-        class="mobile-menu-btn"
-        id="mobile-menu-toggle"
-        aria-expanded="false"
-        aria-controls="mobile-drawer"
-        aria-label="Toggle navigation menu"
-      >
-        <span class="mobile-menu-btn__bar"></span>
-        <span class="mobile-menu-btn__bar"></span>
-      </button>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <span class="mobile-menu-btn__bar"></span>
+          <span class="mobile-menu-btn__bar"></span>
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- Mobile Slide-Down Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <nav class="container mobile-drawer__inner" aria-label="Mobile Navigation">
-      <a href="#about" class="mobile-drawer__link" data-mobile-link><span>01</span> About &amp; Dolby Suites</a>
-      <a href="#values" class="mobile-drawer__link" data-mobile-link><span>02</span> Values &amp; Prep Protocol</a>
-      <a href="#services" class="mobile-drawer__link" data-mobile-link><span>03</span> 5 Specialist Divisions</a>
-      <a href="#podcast" class="mobile-drawer__link" data-mobile-link><span>LIVE</span> I TESTIFY! Podcast</a>
-      <a href="#clients" class="mobile-drawer__link" data-mobile-link><span>05</span> Experience &amp; Clients</a>
-      <a href="#contact" class="btn btn--primary btn--full" data-mobile-link>Start a Production Brief →</a>
+      <a href="#top" class="mobile-drawer__link" data-mobile-link>Home</a>
+      <a href="#pillars" class="mobile-drawer__link" data-mobile-link>Expertise</a>
+      <a href="#about" class="mobile-drawer__link" data-mobile-link>About</a>
+      <a href="#values" class="mobile-drawer__link" data-mobile-link>Our approach</a>
+      <a href="#services" class="mobile-drawer__link" data-mobile-link>Services</a>
+      <a href="#podcast" class="mobile-drawer__link" data-mobile-link>I TESTIFY! Podcast</a>
+      <a href="#clients" class="mobile-drawer__link" data-mobile-link>Clients</a>
+      <a href="#contact" class="btn btn--primary btn--full" data-mobile-link>Book Studio Crew →</a>
     </nav>
   </div>
 
@@ -113,306 +96,331 @@
 
 
   <main id="main-content">
-    <section class="hero" id="top">
-  <!-- Futuristic Clip-Path Chevron Blades (Rebranded Evolution of Booklet Corner Motifs) -->
-  <div class="clip-wing clip-wing--tl" aria-hidden="true"></div>
-  <div class="clip-wing clip-wing--tr" aria-hidden="true"></div>
-  <div class="hero__diagonal-edge" aria-hidden="true"></div>
+    <section class="hero-stage" id="top">
+  <!-- Full-Bleed Edge-to-Edge Cinema Backdrop Slider -->
+  <div class="hero-stage__backdrop" id="hero-viewfinder" aria-hidden="true">
+    <img src="assets/images/hero-cinema-rig.jpg" alt="" class="hero-stage__bg is-active" data-feed-img="cam-a" />
+    <img src="assets/images/mastering-suite.jpg" alt="" class="hero-stage__bg" data-feed-img="cam-b" loading="lazy" />
+    <img src="assets/images/podcast-studio.jpg" alt="" class="hero-stage__bg" data-feed-img="cam-c" loading="lazy" />
 
-  <div class="container hero__grid">
-    <!-- Left Column: Brand Narrative & CTAs -->
-    <div class="hero__content reveal-up">
-      <div class="eyebrow-pill">
-        <span class="eyebrow-pill__tag">EST. 2006</span>
-        <span class="eyebrow-pill__text">Registered 4 June 2009 · Eldoret, Kenya</span>
+    <!-- Shutter Flash on Scene Switch -->
+    <div class="vf-shutter-flash" id="vf-shutter-flash"></div>
+
+    <!-- Dramatic Left-to-Right Obsidian Cinema Gradient Mask + Vignette -->
+    <div class="hero-stage__scrim"></div>
+  </div>
+
+  <!-- Main Stage Content Container -->
+  <div class="container hero-stage__container">
+    <!-- Left Editorial Narrative Column -->
+    <div class="hero-stage__narrative reveal-up">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow__line" aria-hidden="true"></span>
+        <span class="hero-eyebrow__label">MEDIA MASHARIKI AFRICA · EST. 2006</span>
       </div>
 
-      <h1 class="hero__title">
-        CINEMA CRAFT.<br />
-        <span class="text-vermilion">BROADCAST</span> POWER.<br />
-        CORPORATE CLARITY.
+      <h1 class="hero-editorial-title">
+        <span class="hero-editorial-title__white">Stories built to</span>
+        <span class="hero-editorial-title__accent">resonate.</span>
       </h1>
 
-      <p class="hero__lead">
-        <strong>Media Mashariki Africa</strong> unites Directors of Photography, Producers, Film Editors, Camera Operators, and Graphics Designers—delivering 4K cinematography, <strong>Dolby &amp; digital audio mastering</strong>, live streaming, and strategic media consultancy across East Africa.
+      <p class="hero-stage__lead">
+        From multi-camera 4K event coverage and impact documentaries to crisp digital &amp; Dolby audio mastering in
+        Eldoret—experience corporate communications crafted with passion and precision.
       </p>
 
-      <div class="hero__cta-row">
-        <a href="#contact" class="btn btn--primary btn--lg">
-          <span>Configure Project Brief</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      <div class="hero-stage__ctas">
+        <a href="#pillars" class="hero-btn hero-btn--solid">
+          <span>Core Pillars</span>
         </a>
-        <a href="#services" class="btn btn--glass btn--lg">
-          <span>Explore 5 Divisions</span>
+        <a href="#contact" class="hero-btn hero-btn--outline">
+          <span>Support Mission</span>
         </a>
-      </div>
-
-      <!-- Key Credibility Telemetry Strip -->
-      <div class="hero__metrics" role="list" aria-label="Studio Highlights">
-        
-          <div class="metric-chip" role="listitem">
-            <span class="metric-chip__value">2006</span>
-            <span class="metric-chip__label">Year Established</span>
-            <span class="metric-chip__detail">Registered 4 June 2009</span>
-          </div>
-        
-          <div class="metric-chip" role="listitem">
-            <span class="metric-chip__value">Dolby</span>
-            <span class="metric-chip__label">Digital Audio Suites</span>
-            <span class="metric-chip__detail">Cinema picture &amp; sound mastering</span>
-          </div>
-        
-          <div class="metric-chip" role="listitem">
-            <span class="metric-chip__value">5</span>
-            <span class="metric-chip__label">Specialist Divisions</span>
-            <span class="metric-chip__detail">Film, Live, Docs, PR &amp; Mentorship</span>
-          </div>
-        
-          <div class="metric-chip" role="listitem">
-            <span class="metric-chip__value">15+</span>
-            <span class="metric-chip__label">Institutional Clients</span>
-            <span class="metric-chip__detail">Global NGOs, Counties &amp; Corporates</span>
-          </div>
-        
       </div>
     </div>
 
-    <!-- Right Column: Interactive Broadcast Switcher Viewfinder -->
-    <div class="hero__stage reveal-up" style="--delay: 120ms">
-      <div class="viewfinder" id="hero-viewfinder">
-        <!-- Viewfinder Corner Brackets -->
-        <span class="vf-corner vf-corner--tl" aria-hidden="true"></span>
-        <span class="vf-corner vf-corner--tr" aria-hidden="true"></span>
-        <span class="vf-corner vf-corner--bl" aria-hidden="true"></span>
-        <span class="vf-corner vf-corner--br" aria-hidden="true"></span>
-
-        <!-- Top Viewfinder Telemetry HUD -->
-        <div class="viewfinder__hud-top">
-          <div class="vf-rec">
-            <span class="vf-rec__dot"></span>
-            <span id="vf-cam-code">CAM A · CINEMA RIG</span>
-          </div>
-          <div class="vf-specs">
-            <span class="vf-pill">4K DCI</span>
-            <span class="vf-pill vf-pill--accent">DOLBY AUDIO</span>
-            <span class="vf-timecode" id="vf-timecode">00:20:06:09</span>
-          </div>
-        </div>
-
-        <!-- Multi-Feed Viewport -->
-        <div class="viewfinder__viewport">
-          <img
-            src="assets/images/hero-cinema-rig.jpg"
-            alt="Media Mashariki Africa digital cinema camera rig with ON AIR field monitor"
-            class="viewfinder__img is-active"
-            data-feed-img="cam-a"
-          />
-          <img
-            src="assets/images/mastering-suite.jpg"
-            alt="Media Mashariki Africa 4K color grading and Dolby digital audio mastering suite"
-            class="viewfinder__img"
-            data-feed-img="cam-b"
-            loading="lazy"
-          />
-          <img
-            src="assets/images/podcast-studio.jpg"
-            alt="Media Mashariki Africa multi-camera video podcast studio stage"
-            class="viewfinder__img"
-            data-feed-img="cam-c"
-            loading="lazy"
-          />
-          <!-- Center Reticle & Motion Broadcast Telemetry Overlay -->
-          <div class="viewfinder__reticle" aria-hidden="true"></div>
-          <div class="vf-scanline" aria-hidden="true"></div>
-          <div class="vf-shutter-flash" id="vf-shutter-flash" aria-hidden="true"></div>
-
-          <!-- Animated SVG Live RGB Scope & Audio VU Overlay -->
-          <svg class="vf-scope-svg" viewBox="0 0 180 48" fill="none" aria-hidden="true">
-            <rect x="0.5" y="0.5" width="179" height="47" fill="#0B0807" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.14"/>
-            <path class="vf-scope-wave vf-scope-wave--a" d="M4 34 Q 22 8, 40 28 T 76 22 T 112 30 T 148 16 T 176 26" stroke="#EA442A" stroke-width="1.6"/>
-            <path class="vf-scope-wave vf-scope-wave--b" d="M4 28 Q 26 40, 46 18 T 86 32 T 126 14 T 176 30" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.1"/>
-            <text x="8" y="12" fill="#BFB2AC" font-family="JetBrains Mono, monospace" font-size="7.5">LUMA / CHROMA PARADE</text>
-          </svg>
-        </div>
-
-        <!-- Bottom Live Camera Switcher Deck -->
-        <div class="viewfinder__hud-bottom">
-          <div class="vf-caption" id="vf-caption">
-            <strong>Field &amp; Soundstage Rig</strong> · Anamorphic Optics &amp; External OLED Monitoring
-          </div>
-          <div class="vf-switcher" role="tablist" aria-label="Preview Studio Camera Feeds">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="true"
-              class="vf-switch-btn is-active"
-              data-feed-target="cam-a"
-              data-feed-code="CAM A · CINEMA RIG"
-              data-feed-caption="<strong>Field &amp; Soundstage Rig</strong> · Anamorphic Optics &amp; External OLED Monitoring"
-            >
-              CAM A
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              class="vf-switch-btn"
-              data-feed-target="cam-b"
-              data-feed-code="CAM B · DOLBY SUITE"
-              data-feed-caption="<strong>Digital Editing &amp; Mastering</strong> · Crisp 4K Picture &amp; Dolby Audio Suites"
-            >
-              CAM B
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              class="vf-switch-btn"
-              data-feed-target="cam-c"
-              data-feed-code="CAM C · PODCAST STAGE"
-              data-feed-caption="<strong>I TESTIFY! Broadcast Set</strong> · Multi-Cam Studio &amp; Dynamic Broadcast Audio"
-            >
-              CAM C
-            </button>
-          </div>
+    <!-- Bottom-Right Floating Smoked-Glass Spotlight Card -->
+    <aside class="hero-spotlight-card reveal-up" style="--delay: 140ms" aria-label="Studio Spotlight & Scene Switcher">
+      <div class="hero-spotlight-card__top">
+        <span class="hero-spotlight-card__sparkle" aria-hidden="true">✦</span>
+        <div class="hero-scene-tabs" role="tablist" aria-label="Switch Hero Studio Backdrop">
+          <button type="button" role="tab" aria-selected="true" class="hero-scene-dot is-active"
+            data-feed-target="cam-a" data-feed-code="THE CRAFT CONTINUES"
+            data-feed-headline="4K Cinema &amp; Dolby Audio" data-feed-sub="Eldoret · North Rift, Kenya"
+            title="Cinema Rig Stage">01</button>
+          <button type="button" role="tab" aria-selected="false" class="hero-scene-dot" data-feed-target="cam-b"
+            data-feed-code="MASTERING EXCELLENCE" data-feed-headline="Digital &amp; Dolby Suites"
+            data-feed-sub="Crisp Picture &amp; Sound Mastering" title="Dolby Mastering Suite">02</button>
+          <button type="button" role="tab" aria-selected="false" class="hero-scene-dot" data-feed-target="cam-c"
+            data-feed-code="NOW BROADCASTING" data-feed-headline="I TESTIFY! Podcast"
+            data-feed-sub="Streaming on @mediamashariki" title="Podcast Broadcast Stage">03</button>
         </div>
       </div>
 
-      <!-- Floating Leadership & Studio Badge -->
-      <div class="studio-float-card">
-        <div class="studio-float-card__avatar" aria-hidden="true">ZH</div>
-        <div>
-          <p class="studio-float-card__title">Led by Zemirah Harrup, CEO</p>
-          <p class="studio-float-card__sub">Preferred Corporate Communications Partner Since 2006</p>
-        </div>
-      </div>
+      <p class="hero-spotlight-card__kicker" id="vf-cam-code">THE CRAFT CONTINUES</p>
+      <h2 class="hero-spotlight-card__headline" id="vf-headline">4K Cinema &amp; Dolby Audio</h2>
+      <p class="hero-spotlight-card__meta" id="vf-sub">
+        Eldoret, Kenya · <span id="eat-clock">EAT UTC+3</span>
+      </p>
+    </aside>
+  </div>
+
+  <!-- Signature Angled Bottom Clip-Path Laser Edge -->
+  <div class="hero__diagonal-edge" aria-hidden="true"></div>
+</section>
+    <!-- RED BAND: Core Strategic Pillars (Directly Below Hero) -->
+<section class="section band--red section--pillars" id="pillars">
+  <svg class="red-band-wave" viewBox="0 0 1440 180" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 105 C 320 25, 640 175, 980 85 C 1210 25, 1340 130, 1440 80" stroke="#140E0B" stroke-opacity="0.12" stroke-width="2.5"/>
+  </svg>
+
+  <div class="container">
+    <div class="section-header reveal-up">
+      <span class="section-index">CORE STRATEGIC PILLARS</span>
+      <h2 class="section-title">
+        Insight, outreach &amp;<br />
+        <span class="text-accent-contrast">measurable impact.</span>
+      </h2>
+      <p class="section-subtitle">
+        Four foundational pillars driving Media Mashariki Africa’s evidence-led messaging, citizen engagement, grassroots cinema outreach, and institutional capacity building.
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+
+        <article
+          class="pillar-card reveal-up"
+          style="--delay: 0ms"
+          data-tilt-card
+        >
+          <div class="service-card__spotlight" aria-hidden="true"></div>
+
+          <div class="pillar-card__head">
+            <div class="pillar-card__icon" aria-hidden="true">
+
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M8 11h6M11 8v6"/></svg>
+
+            </div>
+            <span class="pillar-card__num">01</span>
+          </div>
+
+          <span class="pillar-card__kicker">INSIGHT &amp; MESSAGING</span>
+          <h3 class="pillar-card__title">Research</h3>
+          <p class="pillar-card__desc">Identify information needs, attitudes, and perceptions on issues affecting society, followed by a systematic production of promotional messages.</p>
+
+          <div class="pillar-card__bar" aria-hidden="true"></div>
+        </article>
+
+        <article
+          class="pillar-card reveal-up"
+          style="--delay: 70ms"
+          data-tilt-card
+        >
+          <div class="service-card__spotlight" aria-hidden="true"></div>
+
+          <div class="pillar-card__head">
+            <div class="pillar-card__icon" aria-hidden="true">
+
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/><path d="M9 7h6M9 11h4"/></svg>
+
+            </div>
+            <span class="pillar-card__num">02</span>
+          </div>
+
+          <span class="pillar-card__kicker">SMS &amp; PUBLIC OPINION</span>
+          <h3 class="pillar-card__title">Mobile Phones for Development</h3>
+          <p class="pillar-card__desc">Utilize SMS campaigns to inform citizens on emerging issues and gauge public opinion on specific topics.</p>
+
+          <div class="pillar-card__bar" aria-hidden="true"></div>
+        </article>
+
+        <article
+          class="pillar-card reveal-up"
+          style="--delay: 140ms"
+          data-tilt-card
+        >
+          <div class="service-card__spotlight" aria-hidden="true"></div>
+
+          <div class="pillar-card__head">
+            <div class="pillar-card__icon" aria-hidden="true">
+
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M8 21h8M12 15v6"/><polygon points="10 7.5 15 9.5 10 11.5 10 7.5" fill="currentColor"/></svg>
+
+            </div>
+            <span class="pillar-card__num">03</span>
+          </div>
+
+          <span class="pillar-card__kicker">MOBILE CINEMA &amp; FGDS</span>
+          <h3 class="pillar-card__title">Community Outreach</h3>
+          <p class="pillar-card__desc">Conduct mobile film screenings followed by focus group discussions through audio-visual equipment among urban poor and rural locations.</p>
+
+          <div class="pillar-card__bar" aria-hidden="true"></div>
+        </article>
+
+        <article
+          class="pillar-card reveal-up"
+          style="--delay: 210ms"
+          data-tilt-card
+        >
+          <div class="service-card__spotlight" aria-hidden="true"></div>
+
+          <div class="pillar-card__head">
+            <div class="pillar-card__icon" aria-hidden="true">
+
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+
+            </div>
+            <span class="pillar-card__num">04</span>
+          </div>
+
+          <span class="pillar-card__kicker">CAPACITY BUILDING</span>
+          <h3 class="pillar-card__title">Training</h3>
+          <p class="pillar-card__desc">Building the capacity of key actors in order to improve professionalism and effectiveness.</p>
+
+          <div class="pillar-card__bar" aria-hidden="true"></div>
+        </article>
+
     </div>
   </div>
 </section>
 
-<!-- Infinite Kinetic Broadcast Capabilities Marquee -->
-<div class="kinetic-ticker" aria-label="Studio Production Capabilities">
-  <div class="kinetic-ticker__track">
-    
-      <div class="kinetic-ticker__group" >
-        <span>4K MULTI-CAM CINEMA</span><i aria-hidden="true">✦</i>
-        <span>DOLBY &amp; DIGITAL AUDIO MASTERING</span><i aria-hidden="true">✦</i>
-        <span>I TESTIFY! PODCAST</span><i aria-hidden="true">✦</i>
-        <span>IMPACT DOCUMENTARIES</span><i aria-hidden="true">✦</i>
-        <span>LIVE STREAMING &amp; GRAPHICS</span><i aria-hidden="true">✦</i>
-        <span>MEDIA LIAISON &amp; CONSULTANCY</span><i aria-hidden="true">✦</i>
-        <span>INDUSTRY MENTORSHIP · ELDORET, KENYA</span><i aria-hidden="true">✦</i>
-      </div>
-    
-      <div class="kinetic-ticker__group" aria-hidden="true">
-        <span>4K MULTI-CAM CINEMA</span><i aria-hidden="true">✦</i>
-        <span>DOLBY &amp; DIGITAL AUDIO MASTERING</span><i aria-hidden="true">✦</i>
-        <span>I TESTIFY! PODCAST</span><i aria-hidden="true">✦</i>
-        <span>IMPACT DOCUMENTARIES</span><i aria-hidden="true">✦</i>
-        <span>LIVE STREAMING &amp; GRAPHICS</span><i aria-hidden="true">✦</i>
-        <span>MEDIA LIAISON &amp; CONSULTANCY</span><i aria-hidden="true">✦</i>
-        <span>INDUSTRY MENTORSHIP · ELDORET, KENYA</span><i aria-hidden="true">✦</i>
-      </div>
-    
-  </div>
-</div>
-
-    <section class="section section--about" id="about">
+    <!-- BLACK BAND: 01 · Heritage, Crew & Dolby Mastering Suite -->
+<section class="section band--black section--about" id="about">
   <div class="container">
     <div class="section-header reveal-up">
-      <span class="section-index">01 // HERITAGE &amp; TECHNICAL EDGE</span>
-      <h2 class="section-title">Engineered for <span class="text-vermilion">Crisp Picture</span> &amp; Immersive Dolby Sound</h2>
+      <span class="section-index">01 · HERITAGE &amp; TECHNICAL EDGE</span>
+      <h2 class="section-title">
+        Crisp cinema picture.<br />
+        <span class="text-vermilion">Immersive Dolby sound.</span>
+      </h2>
       <p class="section-subtitle">
         Started in 2006 as a communications consulting firm and officially registered on 4 June 2009, Media Mashariki Africa unites Directors of Photography, Producers, Film Editors, Camera Operators, and Graphics Designers under one roof.
       </p>
     </div>
 
     <div class="about-grid">
-      <!-- Left: Narrative, Crew Specialist Pills & Vision/Mission Cards -->
+      <!-- Left: Editorial Story Card + 2x2 Architectural Stat Monoliths -->
       <div class="about-narrative reveal-up">
-        <div class="glass-panel about-story-card">
+        <article class="glass-panel about-story-card">
+          <div class="about-story-card__kicker">
+            <span class="about-story-card__sparkle" aria-hidden="true">✦</span>
+            <span>CRAFT &amp; CREW · REGISTERED 4 JUNE 2009</span>
+          </div>
+
           <p class="about-story-card__body">
             Our edge lies in blending bold creativity, precision cinematography, editorial storytelling, and broadcast-grade packaging—engineered inside digital editing and mastering suites delivering crisp picture quality and immersive digital &amp; Dolby audio.
           </p>
 
+          <div class="about-story-card__divider" aria-hidden="true"></div>
+
           <h3 class="mini-label">MULTIDISCIPLINARY PRODUCTION CREW</h3>
           <div class="crew-tags">
-            
+
               <span class="crew-tag">
                 <span class="crew-tag__dot" aria-hidden="true"></span>
-                Directors of Photography (DoPs)
+                <span>Directors of Photography (DoPs)</span>
               </span>
-            
+
               <span class="crew-tag">
                 <span class="crew-tag__dot" aria-hidden="true"></span>
-                Executive &amp; Field Producers
+                <span>Executive &amp; Field Producers</span>
               </span>
-            
+
               <span class="crew-tag">
                 <span class="crew-tag__dot" aria-hidden="true"></span>
-                Non-Linear Film Editors
+                <span>Non-Linear Film Editors</span>
               </span>
-            
+
               <span class="crew-tag">
                 <span class="crew-tag__dot" aria-hidden="true"></span>
-                Multi-Cam Operators
+                <span>Multi-Cam Operators</span>
               </span>
-            
+
               <span class="crew-tag">
                 <span class="crew-tag__dot" aria-hidden="true"></span>
-                Motion &amp; Print Graphics Designers
+                <span>Motion &amp; Print Graphics Designers</span>
               </span>
-            
+
               <span class="crew-tag">
                 <span class="crew-tag__dot" aria-hidden="true"></span>
-                Dolby &amp; Digital Audio Engineers
+                <span>Dolby &amp; Digital Audio Engineers</span>
               </span>
-            
+
           </div>
-        </div>
+        </article>
 
-        <!-- Vision & Mission Architectural Twin Cards (Agenda 03) -->
-        <div class="vision-mission-grid">
-          <article class="glass-panel vm-card">
-            <div class="vm-card__header">
-              <span class="vm-card__badge">VISION</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/></svg>
-            </div>
-            <p class="vm-card__quote">“To be the preferred corporate communications expert of choice.”</p>
-          </article>
+        <!-- 4 Architectural Studio Highlight Cards -->
+        <div class="about-metrics-grid" role="list" aria-label="Studio Highlights">
 
-          <article class="glass-panel vm-card vm-card--accent">
-            <div class="vm-card__header">
-              <span class="vm-card__badge">MISSION</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-            </div>
-            <p class="vm-card__quote">“To provide unmatched services to all our clients.”</p>
-          </article>
+            <article class="metric-chip" role="listitem">
+              <div class="metric-chip__top">
+                <span class="metric-chip__value">2006</span>
+                <span class="metric-chip__idx">01</span>
+              </div>
+              <div class="metric-chip__bottom">
+                <h3 class="metric-chip__label">Year Established</h3>
+                <p class="metric-chip__detail">Registered 4 June 2009</p>
+              </div>
+            </article>
+
+            <article class="metric-chip" role="listitem">
+              <div class="metric-chip__top">
+                <span class="metric-chip__value">Dolby</span>
+                <span class="metric-chip__idx">02</span>
+              </div>
+              <div class="metric-chip__bottom">
+                <h3 class="metric-chip__label">Digital Audio Suites</h3>
+                <p class="metric-chip__detail">Cinema picture &amp; sound mastering</p>
+              </div>
+            </article>
+
+            <article class="metric-chip" role="listitem">
+              <div class="metric-chip__top">
+                <span class="metric-chip__value">5</span>
+                <span class="metric-chip__idx">03</span>
+              </div>
+              <div class="metric-chip__bottom">
+                <h3 class="metric-chip__label">Specialist Divisions</h3>
+                <p class="metric-chip__detail">Film, Live, Docs, PR &amp; Mentorship</p>
+              </div>
+            </article>
+
+            <article class="metric-chip" role="listitem">
+              <div class="metric-chip__top">
+                <span class="metric-chip__value">15+</span>
+                <span class="metric-chip__idx">04</span>
+              </div>
+              <div class="metric-chip__bottom">
+                <h3 class="metric-chip__label">Institutional Clients</h3>
+                <p class="metric-chip__detail">Global NGOs, Counties &amp; Corporates</p>
+              </div>
+            </article>
+
         </div>
       </div>
 
       <!-- Right: Post-Production & Dolby Mastering Suite Interactive Console -->
       <div class="about-console reveal-up" style="--delay: 120ms">
-        <div class="mastering-card">
+        <article class="mastering-card">
           <div class="mastering-card__media">
-            <!-- Dual Counter-Rotating SVG Aperture Rings -->
             <svg class="aperture-svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
               <circle class="aperture-svg__outer" cx="100" cy="100" r="88" stroke="#EA442A" stroke-width="2.5" stroke-dasharray="22 12 6 12"/>
               <circle class="aperture-svg__inner" cx="100" cy="100" r="68" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="10 10"/>
             </svg>
             <img
-              src="assets/images/mastering-suite.jpg"
-              alt="Media Mashariki Africa digital editing and Dolby audio mastering suite"
+              src="assets/images/work/hero-camera-training.jpg"
+              alt="A camera mentor demonstrates a DSLR to two trainees during an outdoor production session"
               loading="lazy"
             />
-            <span class="mastering-card__pill">POST-PRODUCTION &amp; MASTERING SUITE</span>
+            <span class="mastering-card__pill">FIELD PRODUCTION &amp; CAMERA TRAINING</span>
           </div>
 
           <div class="mastering-card__deck">
             <div class="audio-deck-top">
               <div>
-                <h3 class="mastering-card__title">Digital &amp; Dolby Audio Mastering</h3>
-                <p class="mastering-card__desc">Experience broadcast-grade sound clarity tailored for cinema, auditoriums, and home sound systems.</p>
+                <span class="mastering-card__eyebrow">FIELD TO FINAL CUT</span>
+                <h3 class="mastering-card__title">A crew for every production</h3>
+                <p class="mastering-card__desc">Our team takes stories from location filming through editorial finishing and immersive sound for broadcast and screen.</p>
               </div>
               <button
                 type="button"
@@ -426,86 +434,53 @@
               </button>
             </div>
 
-            <!-- 60fps HTML5 Canvas Dolby Oscilloscope + Spectrum Bars -->
-            <div class="oscilloscope-wrap">
-              <canvas id="dolby-waveform-canvas" class="oscilloscope-canvas" width="520" height="68" aria-hidden="true"></canvas>
+            <!-- 60fps HTML5 Canvas Dolby Oscilloscope -->
+            <div class="oscilloscope-wrap" id="eq-visualizer">
+              <canvas id="dolby-waveform-canvas" class="oscilloscope-canvas" width="560" height="84" aria-hidden="true"></canvas>
               <span class="oscilloscope-label" aria-hidden="true">24-BIT / 48KHZ · PHASE COHERENT</span>
             </div>
-
-            <div class="eq-bars" id="eq-visualizer" aria-hidden="true">
-              
-                <span class="eq-bar" style="--bar-idx: 0"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 1"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 2"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 3"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 4"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 5"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 6"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 7"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 8"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 9"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 10"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 11"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 12"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 13"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 14"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 15"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 16"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 17"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 18"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 19"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 20"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 21"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 22"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 23"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 24"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 25"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 26"></span>
-              
-                <span class="eq-bar" style="--bar-idx: 27"></span>
-              
-            </div>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </div>
 </section>
 
-    <section class="section section--values" id="values">
+    <!-- RED BAND: 02 & 03 · Vision, Mission & Values Delivery Protocol -->
+<section class="section band--red section--values" id="values">
+  <svg class="red-band-wave" viewBox="0 0 1440 180" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 95 C 320 20, 620 170, 960 85 C 1180 30, 1320 130, 1440 75" stroke="#140E0B" stroke-opacity="0.12" stroke-width="2.5"/>
+  </svg>
+
   <div class="container">
     <div class="section-header reveal-up">
-      <span class="section-index">02 // OUR VALUES &amp; DELIVERY PROTOCOL</span>
-      <h2 class="section-title">Leave <span class="text-vermilion">Nothing to Chance</span></h2>
+      <span class="section-index">02 &amp; 03 · VISION, MISSION &amp; VALUES</span>
+      <h2 class="section-title">
+        Prepared to leave<br />
+        <span class="text-accent-contrast">nothing to chance.</span>
+      </h2>
       <p class="section-subtitle">
-        Every engagement follows our proven four-stage documentation workflow—combining diversity-aware consultation, structured planning, early pre-production, and timely delivery.
+        Guided by a clear corporate vision and our four-stage client engagement protocol—combining diversity-aware consultation, structured planning, early pre-production, and timely delivery.
       </p>
+    </div>
+
+    <!-- Twin Obsidian Vision & Mission Quote Monoliths -->
+    <div class="vision-mission-grid reveal-up" style="margin-bottom: 34px">
+      <article class="glass-panel vm-card">
+        <div class="vm-card__header">
+          <span class="vm-card__badge">OUR VISION</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/></svg>
+        </div>
+        <p class="vm-card__quote">“To be the preferred corporate communications expert of choice.”</p>
+      </article>
+
+      <article class="glass-panel vm-card vm-card--accent">
+        <div class="vm-card__header">
+          <span class="vm-card__badge">OUR MISSION</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <p class="vm-card__quote">“To provide unmatched services to all our clients.”</p>
+      </article>
     </div>
 
     <!-- Interactive 4-Pillar Workflow Cards + Animated Signal Conduit -->
@@ -517,16 +492,16 @@
 
       <!-- Animated SVG Signal-Flow Schematic -->
       <svg class="values-signal-svg" viewBox="0 0 1200 28" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="0" y1="14" x2="1200" y2="14" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
-        <line class="signal-dash-line" x1="0" y1="14" x2="1200" y2="14" stroke="#EA442A" stroke-width="2" stroke-dasharray="18 46"/>
-        <circle cx="150" cy="14" r="4.5" fill="#EA442A"/>
-        <circle cx="450" cy="14" r="4.5" fill="#EA442A"/>
-        <circle cx="750" cy="14" r="4.5" fill="#EA442A"/>
-        <circle cx="1050" cy="14" r="4.5" fill="#EA442A"/>
+        <line x1="0" y1="14" x2="1200" y2="14" stroke="#140E0B" stroke-opacity="0.24" stroke-width="1"/>
+        <line class="signal-dash-line" x1="0" y1="14" x2="1200" y2="14" stroke="#140E0B" stroke-width="2" stroke-dasharray="18 46"/>
+        <circle cx="150" cy="14" r="4.5" fill="#140E0B"/>
+        <circle cx="450" cy="14" r="4.5" fill="#140E0B"/>
+        <circle cx="750" cy="14" r="4.5" fill="#140E0B"/>
+        <circle cx="1050" cy="14" r="4.5" fill="#140E0B"/>
       </svg>
 
       <div class="values-grid">
-        
+
           <article
             class="value-card is-active"
             data-value-card
@@ -536,9 +511,9 @@
             <div class="value-card__top">
               <span class="value-card__step">01</span>
               <div class="value-card__icon" aria-hidden="true">
-                
+
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>
-                
+
               </div>
             </div>
 
@@ -551,7 +526,7 @@
               <span>Client Brief &amp; Strategic Alignment</span>
             </div>
           </article>
-        
+
           <article
             class="value-card "
             data-value-card
@@ -561,9 +536,9 @@
             <div class="value-card__top">
               <span class="value-card__step">02</span>
               <div class="value-card__icon" aria-hidden="true">
-                
+
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                
+
               </div>
             </div>
 
@@ -576,7 +551,7 @@
               <span>Production Script, Run-of-Show &amp; Milestones</span>
             </div>
           </article>
-        
+
           <article
             class="value-card "
             data-value-card
@@ -586,9 +561,9 @@
             <div class="value-card__top">
               <span class="value-card__step">03</span>
               <div class="value-card__icon" aria-hidden="true">
-                
+
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M8 9h8M8 12h5"/></svg>
-                
+
               </div>
             </div>
 
@@ -601,7 +576,7 @@
               <span>Crew Call Sheets, Gear Rigging &amp; Site Recce</span>
             </div>
           </article>
-        
+
           <article
             class="value-card "
             data-value-card
@@ -611,9 +586,9 @@
             <div class="value-card__top">
               <span class="value-card__step">04</span>
               <div class="value-card__icon" aria-hidden="true">
-                
+
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.315 8.685a.98.98 0 0 1 .837-.276c.47.07.802.48.968.925a2.501 2.501 0 1 0 3.214-3.214c-.446-.166-.855-.497-.925-.968a.979.979 0 0 1 .276-.837l1.61-1.61a2.404 2.404 0 0 1 1.705-.707c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
-                
+
               </div>
             </div>
 
@@ -626,7 +601,7 @@
               <span>Mastered Broadcast, Dolby Audio &amp; Print Delivery</span>
             </div>
           </article>
-        
+
       </div>
     </div>
 
@@ -636,34 +611,66 @@
       <p class="prep-callout__text">
         Planning a summit, documentary, or county forum? Booking early unlocks dedicated site reconnaissance, pre-event scripting, and custom multi-camera rigging.
       </p>
-      <a href="#contact" class="btn btn--outline-vermilion btn--sm">Check Lead-Time Readiness →</a>
+      <a href="#contact" class="btn btn--primary btn--sm">Check Lead-Time Readiness →</a>
+    </div>
+
+    <!-- Obsidian Studio Capabilities Ticker -->
+    <div class="kinetic-ticker kinetic-ticker--embedded reveal-up" aria-label="Studio Production Capabilities">
+      <div class="kinetic-ticker__track">
+
+          <div class="kinetic-ticker__group" >
+            <span>4K MULTI-CAM CINEMA</span><i aria-hidden="true">✦</i>
+            <span>DOLBY &amp; DIGITAL AUDIO MASTERING</span><i aria-hidden="true">✦</i>
+            <span>I TESTIFY! PODCAST</span><i aria-hidden="true">✦</i>
+            <span>IMPACT DOCUMENTARIES</span><i aria-hidden="true">✦</i>
+            <span>LIVE STREAMING &amp; GRAPHICS</span><i aria-hidden="true">✦</i>
+            <span>MEDIA LIAISON &amp; CONSULTANCY</span><i aria-hidden="true">✦</i>
+            <span>ELDORET, KENYA</span><i aria-hidden="true">✦</i>
+          </div>
+
+          <div class="kinetic-ticker__group" aria-hidden="true">
+            <span>4K MULTI-CAM CINEMA</span><i aria-hidden="true">✦</i>
+            <span>DOLBY &amp; DIGITAL AUDIO MASTERING</span><i aria-hidden="true">✦</i>
+            <span>I TESTIFY! PODCAST</span><i aria-hidden="true">✦</i>
+            <span>IMPACT DOCUMENTARIES</span><i aria-hidden="true">✦</i>
+            <span>LIVE STREAMING &amp; GRAPHICS</span><i aria-hidden="true">✦</i>
+            <span>MEDIA LIAISON &amp; CONSULTANCY</span><i aria-hidden="true">✦</i>
+            <span>ELDORET, KENYA</span><i aria-hidden="true">✦</i>
+          </div>
+
+      </div>
     </div>
   </div>
 </section>
 
-    <section class="section section--services" id="services">
+    <section class="section band--black section--services" id="services">
   <div class="container">
     <div class="section-header reveal-up">
-      <span class="section-index">03 // SERVICES OFFERED</span>
-      <h2 class="section-title">Five Specialist <span class="text-vermilion">Production Divisions</span></h2>
+      <span class="section-index">03 · SERVICES OFFERED</span>
+      <h2 class="section-title">
+        Five specialist<br />
+        <span class="text-vermilion">production divisions.</span>
+      </h2>
       <p class="section-subtitle">
-        From multi-camera live event documentation and impact documentaries to strategic press liaison and industry mentorship, select any division below to configure your brief.
+        Explore our five services. Open any card for full capabilities or add it directly to your project brief.
       </p>
     </div>
 
     <div class="services-bento">
-      
+
         <article
           class="service-card service-card--wide reveal-up"
           style="--delay: 0ms"
           data-tilt-card
+          data-service-card
         >
           <div class="service-card__spotlight" aria-hidden="true"></div>
+
           <div class="service-card__head">
             <div class="service-card__icon-wrap" aria-hidden="true">
-              
+
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg>
-              
+
             </div>
             <div class="service-card__badges">
               <span class="service-card__badge">MULTI-CAM 4K</span>
@@ -671,56 +678,115 @@
             </div>
           </div>
 
-          <h3 class="service-card__title">Event Video Coverage &amp; Photography</h3>
-          <p class="service-card__summary">End-to-end multi-camera cinema video coverage and high-resolution editorial still photography for corporate summits, parliamentary sittings, county forums, and milestone institutional events.</p>
+          <img
+            class="service-card__image"
+            src="assets/images/work/service-event-coverage.jpg"
+            alt="A camera crew records a community event under a tent"
+            loading="lazy"
+            decoding="async"
+          />
 
-          <ul class="service-card__list">
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Multi-camera switched cinema coverage</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Executive portraits &amp; press photography</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Same-day highlight reels &amp; media kits</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Crisp digital &amp; Dolby audio capture</span>
-              </li>
-            
-          </ul>
+          <h3 class="service-card__title">Event Video Coverage &amp; Photography</h3>
+          <p class="service-card__summary">Photo and video coverage for events, forums and public gatherings.</p>
 
           <div class="service-card__footer">
+            <button
+              type="button"
+              class="service-info-btn"
+              data-service-drawer-open
+              aria-expanded="false"
+              aria-controls="service-drawer-event-coverage"
+            >
+              <span>More details</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+
             <button
               type="button"
               class="service-select-btn"
               data-select-service="Events &amp; Photography"
             >
               <span>Add to Project Brief</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </button>
           </div>
+
+          <!-- Zero-Layout-Shift In-Card Glassmorphic Detail Sheet -->
+          <div
+            class="service-card__drawer"
+            id="service-drawer-event-coverage"
+            role="region"
+            aria-label="Event Video Coverage &amp; Photography details"
+            aria-hidden="true"
+          >
+            <div class="service-card__drawer-head">
+              <span class="service-card__badge">MULTI-CAM 4K · 01</span>
+              <button
+                type="button"
+                class="service-drawer-close"
+                data-service-drawer-close
+                aria-label="Close Event Video Coverage &amp; Photography details"
+                tabindex="-1"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <div class="service-card__drawer-body">
+              <h4 class="service-card__drawer-title">Event Video Coverage &amp; Photography</h4>
+              <p class="service-card__detail-copy">End-to-end multi-camera cinema video coverage and high-resolution editorial still photography for corporate summits, parliamentary sittings, county forums, and milestone institutional events.</p>
+              <ul class="service-card__list">
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Multi-camera switched cinema coverage</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Executive portraits &amp; press photography</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Same-day highlight reels &amp; media kits</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Crisp digital &amp; Dolby audio capture</span>
+                  </li>
+
+              </ul>
+            </div>
+
+            <div class="service-card__drawer-foot">
+              <button
+                type="button"
+                class="service-select-btn"
+                data-select-service="Events &amp; Photography"
+                tabindex="-1"
+              >
+                <span>Add to Project Brief</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
         </article>
-      
+
         <article
           class="service-card service-card--wide reveal-up"
           style="--delay: 60ms"
           data-tilt-card
+          data-service-card
         >
           <div class="service-card__spotlight" aria-hidden="true"></div>
+
           <div class="service-card__head">
             <div class="service-card__icon-wrap" aria-hidden="true">
-              
+
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="8" cy="12" r="2.2" fill="currentColor"/><path d="M13 10v4M16 10l2 4M18 10l-2 4"/></svg>
-              
+
             </div>
             <div class="service-card__badges">
               <span class="service-card__badge">LIVE &amp; DIGITAL</span>
@@ -728,56 +794,115 @@
             </div>
           </div>
 
-          <h3 class="service-card__title">Online Content Production, Graphics &amp; Print</h3>
-          <p class="service-card__summary">Broadcast livestreaming, flagship video podcasting (home of I TESTIFY! podcast), social-first digital campaigns, corporate brand design, and precision print packaging.</p>
+          <img
+            class="service-card__image"
+            src="assets/images/work/service-content-production.jpg"
+            alt="A presenter speaks on camera during a media production"
+            loading="lazy"
+            decoding="async"
+          />
 
-          <ul class="service-card__list">
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Multi-platform HD/4K livestream production</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Turnkey video &amp; audio podcast production</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Corporate reports, brochures &amp; brand identity</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Motion graphics, lower-thirds &amp; broadcast packaging</span>
-              </li>
-            
-          </ul>
+          <h3 class="service-card__title">Online Content Production, Graphics &amp; Print</h3>
+          <p class="service-card__summary">Livestreams, podcasts, graphics and print content for your brand.</p>
 
           <div class="service-card__footer">
+            <button
+              type="button"
+              class="service-info-btn"
+              data-service-drawer-open
+              aria-expanded="false"
+              aria-controls="service-drawer-online-content-graphics"
+            >
+              <span>More details</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+
             <button
               type="button"
               class="service-select-btn"
               data-select-service="Digital, Live &amp; Print"
             >
               <span>Add to Project Brief</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </button>
           </div>
+
+          <!-- Zero-Layout-Shift In-Card Glassmorphic Detail Sheet -->
+          <div
+            class="service-card__drawer"
+            id="service-drawer-online-content-graphics"
+            role="region"
+            aria-label="Online Content Production, Graphics &amp; Print details"
+            aria-hidden="true"
+          >
+            <div class="service-card__drawer-head">
+              <span class="service-card__badge">LIVE &amp; DIGITAL · 02</span>
+              <button
+                type="button"
+                class="service-drawer-close"
+                data-service-drawer-close
+                aria-label="Close Online Content Production, Graphics &amp; Print details"
+                tabindex="-1"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <div class="service-card__drawer-body">
+              <h4 class="service-card__drawer-title">Online Content Production, Graphics &amp; Print</h4>
+              <p class="service-card__detail-copy">Broadcast livestreaming, flagship video podcasting (home of I TESTIFY! podcast), social-first digital campaigns, corporate brand design, and precision print packaging.</p>
+              <ul class="service-card__list">
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Multi-platform HD/4K livestream production</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Turnkey video &amp; audio podcast production</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Corporate reports, brochures &amp; brand identity</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Motion graphics, lower-thirds &amp; broadcast packaging</span>
+                  </li>
+
+              </ul>
+            </div>
+
+            <div class="service-card__drawer-foot">
+              <button
+                type="button"
+                class="service-select-btn"
+                data-select-service="Digital, Live &amp; Print"
+                tabindex="-1"
+              >
+                <span>Add to Project Brief</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
         </article>
-      
+
         <article
           class="service-card  reveal-up"
           style="--delay: 120ms"
           data-tilt-card
+          data-service-card
         >
           <div class="service-card__spotlight" aria-hidden="true"></div>
+
           <div class="service-card__head">
             <div class="service-card__icon-wrap" aria-hidden="true">
-              
+
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="7" r="3"/><circle cx="15" cy="7" r="3"/><rect x="4" y="10" width="14" height="8" rx="2"/><path d="m18 12 4-2v8l-4-2M9 18l-3 4M14 18l3 4"/></svg>
-              
+
             </div>
             <div class="service-card__badges">
               <span class="service-card__badge">CINEMA STORYTELLING</span>
@@ -785,56 +910,115 @@
             </div>
           </div>
 
-          <h3 class="service-card__title">Documentary Production</h3>
-          <p class="service-card__summary">Research-driven institutional, humanitarian, and corporate documentaries crafted from field story development through color grading and theatrical/broadcast sound mastering.</p>
+          <img
+            class="service-card__image"
+            src="assets/images/work/service-documentary.jpg"
+            alt="A field video crew films a student interview outdoors"
+            loading="lazy"
+            decoding="async"
+          />
 
-          <ul class="service-card__list">
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Field research, scripting &amp; storyboarding</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Cinema camera &amp; aerial field cinematography</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Multilingual subtitling &amp; voiceover mastering</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Donor impact &amp; legacy archive films</span>
-              </li>
-            
-          </ul>
+          <h3 class="service-card__title">Documentary Production</h3>
+          <p class="service-card__summary">Documentary films from research through final edit and mastering.</p>
 
           <div class="service-card__footer">
+            <button
+              type="button"
+              class="service-info-btn"
+              data-service-drawer-open
+              aria-expanded="false"
+              aria-controls="service-drawer-documentary-production"
+            >
+              <span>More details</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+
             <button
               type="button"
               class="service-select-btn"
               data-select-service="Impact Documentaries"
             >
               <span>Add to Project Brief</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </button>
           </div>
+
+          <!-- Zero-Layout-Shift In-Card Glassmorphic Detail Sheet -->
+          <div
+            class="service-card__drawer"
+            id="service-drawer-documentary-production"
+            role="region"
+            aria-label="Documentary Production details"
+            aria-hidden="true"
+          >
+            <div class="service-card__drawer-head">
+              <span class="service-card__badge">CINEMA STORYTELLING · 03</span>
+              <button
+                type="button"
+                class="service-drawer-close"
+                data-service-drawer-close
+                aria-label="Close Documentary Production details"
+                tabindex="-1"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <div class="service-card__drawer-body">
+              <h4 class="service-card__drawer-title">Documentary Production</h4>
+              <p class="service-card__detail-copy">Research-driven institutional, humanitarian, and corporate documentaries crafted from field story development through color grading and theatrical/broadcast sound mastering.</p>
+              <ul class="service-card__list">
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Field research, scripting &amp; storyboarding</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Cinema camera &amp; aerial field cinematography</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Multilingual subtitling &amp; voiceover mastering</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Donor impact &amp; legacy archive films</span>
+                  </li>
+
+              </ul>
+            </div>
+
+            <div class="service-card__drawer-foot">
+              <button
+                type="button"
+                class="service-select-btn"
+                data-select-service="Impact Documentaries"
+                tabindex="-1"
+              >
+                <span>Add to Project Brief</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
         </article>
-      
+
         <article
           class="service-card  reveal-up"
           style="--delay: 180ms"
           data-tilt-card
+          data-service-card
         >
           <div class="service-card__spotlight" aria-hidden="true"></div>
+
           <div class="service-card__head">
             <div class="service-card__icon-wrap" aria-hidden="true">
-              
+
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 12h20"/></svg>
-              
+
             </div>
             <div class="service-card__badges">
               <span class="service-card__badge">STRATEGIC COMMS</span>
@@ -842,56 +1026,115 @@
             </div>
           </div>
 
-          <h3 class="service-card__title">Media Liaison &amp; Consultancy Services</h3>
-          <p class="service-card__summary">Trusted corporate communications consulting since 2006—guiding leadership teams on press relations, media mobilization, public messaging, and stakeholder visibility.</p>
+          <img
+            class="service-card__image"
+            src="assets/images/work/service-media-consultancy.jpg"
+            alt="A community discussion is recorded during field outreach"
+            loading="lazy"
+            decoding="async"
+          />
 
-          <ul class="service-card__list">
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>National &amp; regional press liaison</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Corporate communications strategy</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Press conferences &amp; media briefings</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Institutional visibility &amp; crisis advisory</span>
-              </li>
-            
-          </ul>
+          <h3 class="service-card__title">Media Liaison &amp; Consultancy Services</h3>
+          <p class="service-card__summary">Communications advice, press liaison and public messaging for organizations.</p>
 
           <div class="service-card__footer">
+            <button
+              type="button"
+              class="service-info-btn"
+              data-service-drawer-open
+              aria-expanded="false"
+              aria-controls="service-drawer-media-liaison-consultancy"
+            >
+              <span>More details</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+
             <button
               type="button"
               class="service-select-btn"
               data-select-service="Media Liaison &amp; PR"
             >
               <span>Add to Project Brief</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </button>
           </div>
+
+          <!-- Zero-Layout-Shift In-Card Glassmorphic Detail Sheet -->
+          <div
+            class="service-card__drawer"
+            id="service-drawer-media-liaison-consultancy"
+            role="region"
+            aria-label="Media Liaison &amp; Consultancy Services details"
+            aria-hidden="true"
+          >
+            <div class="service-card__drawer-head">
+              <span class="service-card__badge">STRATEGIC COMMS · 04</span>
+              <button
+                type="button"
+                class="service-drawer-close"
+                data-service-drawer-close
+                aria-label="Close Media Liaison &amp; Consultancy Services details"
+                tabindex="-1"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <div class="service-card__drawer-body">
+              <h4 class="service-card__drawer-title">Media Liaison &amp; Consultancy Services</h4>
+              <p class="service-card__detail-copy">Trusted corporate communications consulting since 2006—guiding leadership teams on press relations, media mobilization, public messaging, and stakeholder visibility.</p>
+              <ul class="service-card__list">
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>National &amp; regional press liaison</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Corporate communications strategy</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Press conferences &amp; media briefings</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Institutional visibility &amp; crisis advisory</span>
+                  </li>
+
+              </ul>
+            </div>
+
+            <div class="service-card__drawer-foot">
+              <button
+                type="button"
+                class="service-select-btn"
+                data-select-service="Media Liaison &amp; PR"
+                tabindex="-1"
+              >
+                <span>Add to Project Brief</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
         </article>
-      
+
         <article
           class="service-card  reveal-up"
           style="--delay: 240ms"
           data-tilt-card
+          data-service-card
         >
           <div class="service-card__spotlight" aria-hidden="true"></div>
+
           <div class="service-card__head">
             <div class="service-card__icon-wrap" aria-hidden="true">
-              
+
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              
+
             </div>
             <div class="service-card__badges">
               <span class="service-card__badge">CAPACITY BUILDING</span>
@@ -899,53 +1142,108 @@
             </div>
           </div>
 
-          <h3 class="service-card__title">Media Mentorship</h3>
-          <p class="service-card__summary">Hands-on industry mentorship and technical capacity building equipping emerging filmmakers, editors, camera operators, and institutional comms teams across Africa.</p>
+          <img
+            class="service-card__image"
+            src="assets/images/work/service-mentorship.jpg"
+            alt="A mentor guides a young trainee operating a video camera"
+            loading="lazy"
+            decoding="async"
+          />
 
-          <ul class="service-card__list">
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Practical camera &amp; lighting intensives</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Non-linear editing &amp; audio post-production labs</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>In-house corporate media team training</span>
-              </li>
-            
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                <span>Career coaching for emerging creatives</span>
-              </li>
-            
-          </ul>
+          <h3 class="service-card__title">Media Mentorship</h3>
+          <p class="service-card__summary">Practical media training for emerging creators and in-house teams.</p>
 
           <div class="service-card__footer">
+            <button
+              type="button"
+              class="service-info-btn"
+              data-service-drawer-open
+              aria-expanded="false"
+              aria-controls="service-drawer-mentorship"
+            >
+              <span>More details</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+
             <button
               type="button"
               class="service-select-btn"
               data-select-service="Talent Mentorship"
             >
               <span>Add to Project Brief</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </button>
           </div>
+
+          <!-- Zero-Layout-Shift In-Card Glassmorphic Detail Sheet -->
+          <div
+            class="service-card__drawer"
+            id="service-drawer-mentorship"
+            role="region"
+            aria-label="Media Mentorship details"
+            aria-hidden="true"
+          >
+            <div class="service-card__drawer-head">
+              <span class="service-card__badge">CAPACITY BUILDING · 05</span>
+              <button
+                type="button"
+                class="service-drawer-close"
+                data-service-drawer-close
+                aria-label="Close Media Mentorship details"
+                tabindex="-1"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <div class="service-card__drawer-body">
+              <h4 class="service-card__drawer-title">Media Mentorship</h4>
+              <p class="service-card__detail-copy">Hands-on industry mentorship and technical capacity building equipping emerging filmmakers, editors, camera operators, and institutional comms teams across Africa.</p>
+              <ul class="service-card__list">
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Practical camera &amp; lighting intensives</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Non-linear editing &amp; audio post-production labs</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>In-house corporate media team training</span>
+                  </li>
+
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span>Career coaching for emerging creatives</span>
+                  </li>
+
+              </ul>
+            </div>
+
+            <div class="service-card__drawer-foot">
+              <button
+                type="button"
+                class="service-select-btn"
+                data-select-service="Talent Mentorship"
+                tabindex="-1"
+              >
+                <span>Add to Project Brief</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
         </article>
-      
+
     </div>
   </div>
 </section>
 
-    <!-- Full-Bleed Diagonal Clip-Path Broadcast Vermilion (#EA442A) Signature Show Section -->
-<div class="podcast-slash-wrap">
-  <div class="podcast-slash-shadow" aria-hidden="true"></div>
-  <section class="podcast-band" id="podcast">
+    <!-- RED BAND: Flagship Broadcast Show — I TESTIFY! Podcast -->
+<section class="section band--red podcast-band" id="podcast">
   <!-- Animated SVG Broadcast Acoustic Wave Horizon -->
   <svg class="podcast-wave-bg" viewBox="0 0 1440 220" fill="none" preserveAspectRatio="none" aria-hidden="true">
     <path class="podcast-wave-path podcast-wave-path--1" d="M0 120 C 240 30, 480 210, 720 110 C 960 10, 1200 190, 1440 100" stroke="#140E0B" stroke-opacity="0.16" stroke-width="3"/>
@@ -973,22 +1271,22 @@
         <p class="podcast-band__desc">Produced in-house by Media Mashariki Africa, the I TESTIFY! podcast brings together leaders, changemakers, professionals, and everyday voices sharing powerful lived experiences with studio-grade multi-cam visuals and crystal-clear mastered audio.</p>
 
         <ul class="podcast-highlights">
-          
+
             <li>
               <span class="podcast-highlights__bullet" aria-hidden="true">✦</span>
               <span>Multi-camera cinema studio &amp; field episodes</span>
             </li>
-          
+
             <li>
               <span class="podcast-highlights__bullet" aria-hidden="true">✦</span>
               <span>Mastered in Media Mashariki Dolby/digital suites</span>
             </li>
-          
+
             <li>
               <span class="podcast-highlights__bullet" aria-hidden="true">✦</span>
               <span>Streaming on YouTube (@mediamashariki) &amp; social channels</span>
             </li>
-          
+
         </ul>
 
         <div class="podcast-band__actions">
@@ -1017,8 +1315,8 @@
         <div class="podcast-stage-card">
           <div class="podcast-stage-card__img-wrap">
             <img
-              src="assets/images/podcast-studio.jpg"
-              alt="I TESTIFY! multi-camera broadcast podcast studio stage"
+              src="assets/images/podcast/i-testify-couch-set.jpg"
+              alt="The real I TESTIFY! podcast set with its branded couch and colorful studio backdrop"
               loading="lazy"
             />
             <div class="podcast-stage-card__overlay">
@@ -1041,359 +1339,1037 @@
         </div>
       </div>
     </div>
-  </div>
-  </section>
-</div>
 
-    <section class="section section--clients" id="clients">
-  <div class="container">
-    <div class="section-header reveal-up">
-      <span class="section-index">05 &amp; 06 // OUR EXPERIENCE &amp; ESTEEMED CLIENTS</span>
-      <h2 class="section-title">Trusted Across <span class="text-vermilion">Corporates, Government &amp; Global NGOs</span></h2>
-      <p class="section-subtitle">
-        Two decades of proven institutional documentation across Kenya and the wider East African region. Click any sector below to filter our partner portfolio.
-      </p>
-    </div>
-
-    <!-- 3 Experience Sector Chevron Cards (Agenda 05) -->
-    <div class="experience-grid reveal-up">
-      
-        <button
-          type="button"
-          class="exp-card"
-          data-sector-trigger="corporate"
-        >
-          <span class="exp-card__chevron">01</span>
-          <div class="exp-card__body">
-            <h3 class="exp-card__title">Limited Companies</h3>
-            <p class="exp-card__desc">Commercial enterprises, energy leaders, aviation institutes, and private sector brands seeking high-impact corporate visibility.</p>
-          </div>
-        </button>
-      
-        <button
-          type="button"
-          class="exp-card"
-          data-sector-trigger="government"
-        >
-          <span class="exp-card__chevron">02</span>
-          <div class="exp-card__body">
-            <h3 class="exp-card__title">Parliamentary Select Committees &amp; County Governments</h3>
-            <p class="exp-card__desc">Official legislative proceedings, regional economic blocs, and devolved county administrations requiring authoritative documentation.</p>
-          </div>
-        </button>
-      
-        <button
-          type="button"
-          class="exp-card"
-          data-sector-trigger="ngo"
-        >
-          <span class="exp-card__chevron">03</span>
-          <div class="exp-card__body">
-            <h3 class="exp-card__title">NGOs &amp; Private Entities</h3>
-            <p class="exp-card__desc">International development agencies, peacebuilding networks, healthcare consortia, universities, and faith-based institutions.</p>
-          </div>
-        </button>
-      
-    </div>
-
-    <!-- Infinite Institutional Trust Logo/Name Stream -->
-    <div class="client-stream reveal-up" aria-hidden="true">
-      <div class="client-stream__track">
-        
-          <div class="client-stream__row">
-            
-              <span class="client-stream__badge">
-                <i>◆</i> USAID
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> AMPATH
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> Tullow Oil plc
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> Law Society of Kenya
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> NOREB
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> County Govt. of Nandi
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> Mercy Corps
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> Moi University
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> EADD · ILRI &amp; ABS
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> NPI-Africa
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> RWPL
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> EATI Kenya
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> CITAM
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> International Vision Centre
-              </span>
-            
-          </div>
-        
-          <div class="client-stream__row">
-            
-              <span class="client-stream__badge">
-                <i>◆</i> USAID
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> AMPATH
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> Tullow Oil plc
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> Law Society of Kenya
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> NOREB
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> County Govt. of Nandi
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> Mercy Corps
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> Moi University
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> EADD · ILRI &amp; ABS
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> NPI-Africa
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> RWPL
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> EATI Kenya
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> CITAM
-              </span>
-            
-              <span class="client-stream__badge">
-                <i>◆</i> International Vision Centre
-              </span>
-            
-          </div>
-        
+    <div class="podcast-episodes">
+      <div class="podcast-episodes__header">
+        <div>
+          <span class="podcast-episodes__eyebrow">REAL PEOPLE. REAL STORIES.</span>
+          <h3 class="podcast-episodes__title">I TESTIFY! episodes</h3>
+        </div>
+        <a class="podcast-episodes__browse" href="https://www.youtube.com/@mediamashariki" target="_blank" rel="noopener noreferrer">
+          Browse the YouTube channel <span aria-hidden="true">&#8599;</span>
+        </a>
       </div>
-    </div>
+      <div class="podcast-episodes__rail" role="region" aria-roledescription="carousel" aria-label="I TESTIFY! episode thumbnails">
 
-    <!-- Interactive Filter Bar -->
-    <div class="client-filters reveal-up" role="tablist" aria-label="Filter Corporate Clients by Sector">
-      <button type="button" role="tab" aria-selected="true" class="filter-pill is-active" data-client-filter="all">
-        All Esteemed Clients (14)
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="filter-pill" data-client-filter="ngo">
-        Development &amp; NGOs
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="filter-pill" data-client-filter="government">
-        Government &amp; Economic Blocs
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="filter-pill" data-client-filter="corporate">
-        Corporate &amp; Aviation
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="filter-pill" data-client-filter="institutions">
-        Health, Law, Academia &amp; Faith
-      </button>
-    </div>
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 1, featuring Ian Sigei"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-01-ian-sigei.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 01</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 1</span>
+              <span class="podcast-episode-card__guest">Ian Sigei</span>
+            </span>
+          </a>
 
-    <!-- Esteemed Corporate Clients Matrix (Agenda 06) -->
-    <div class="clients-grid" id="clients-grid">
-      
-        <article class="client-card" data-client-category="ngo">
-          <div class="client-card__top">
-            <span class="client-card__sector">International Development</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">USAID</h3>
-          <p class="client-card__fullname">United States Agency for International Development</p>
-          <p class="client-card__motto">From the American People</p>
-        </article>
-      
-        <article class="client-card" data-client-category="institutions">
-          <div class="client-card__top">
-            <span class="client-card__sector">Healthcare &amp; Research</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">AMPATH</h3>
-          <p class="client-card__fullname">Academic Model Providing Access to Healthcare</p>
-          <p class="client-card__motto">Leading with Care</p>
-        </article>
-      
-        <article class="client-card" data-client-category="corporate">
-          <div class="client-card__top">
-            <span class="client-card__sector">Limited Company</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">Tullow Oil plc</h3>
-          <p class="client-card__fullname">Tullow Oil plc</p>
-          <p class="client-card__motto">Energy &amp; Natural Resources</p>
-        </article>
-      
-        <article class="client-card" data-client-category="institutions">
-          <div class="client-card__top">
-            <span class="client-card__sector">Professional Statutory Body</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">Law Society of Kenya</h3>
-          <p class="client-card__fullname">Law Society of Kenya (LSK)</p>
-          <p class="client-card__motto">Justice &amp; Rule of Law</p>
-        </article>
-      
-        <article class="client-card" data-client-category="government">
-          <div class="client-card__top">
-            <span class="client-card__sector">Regional Economic Bloc</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">NOREB</h3>
-          <p class="client-card__fullname">North Rift Economic Bloc</p>
-          <p class="client-card__motto">Growing Together</p>
-        </article>
-      
-        <article class="client-card" data-client-category="government">
-          <div class="client-card__top">
-            <span class="client-card__sector">County Government</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">County Govt. of Nandi</h3>
-          <p class="client-card__fullname">County Government of Nandi</p>
-          <p class="client-card__motto">The Source of Champions</p>
-        </article>
-      
-        <article class="client-card" data-client-category="ngo">
-          <div class="client-card__top">
-            <span class="client-card__sector">International NGO</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">Mercy Corps</h3>
-          <p class="client-card__fullname">Mercy Corps</p>
-          <p class="client-card__motto">Global Humanitarian Agency</p>
-        </article>
-      
-        <article class="client-card" data-client-category="institutions">
-          <div class="client-card__top">
-            <span class="client-card__sector">Higher Education</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">Moi University</h3>
-          <p class="client-card__fullname">Moi University</p>
-          <p class="client-card__motto">Foundation of Knowledge</p>
-        </article>
-      
-        <article class="client-card" data-client-category="ngo">
-          <div class="client-card__top">
-            <span class="client-card__sector">Development &amp; Research</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">EADD · ILRI &amp; ABS</h3>
-          <p class="client-card__fullname">East Africa Dairy Development (with ILRI &amp; ABS)</p>
-          <p class="client-card__motto">Regional Agribusiness Consortium</p>
-        </article>
-      
-        <article class="client-card" data-client-category="ngo">
-          <div class="client-card__top">
-            <span class="client-card__sector">Peacebuilding NGO</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">NPI-Africa</h3>
-          <p class="client-card__fullname">Nairobi Peace Initiative – Africa</p>
-          <p class="client-card__motto">A Peace Resource Organisation</p>
-        </article>
-      
-        <article class="client-card" data-client-category="ngo">
-          <div class="client-card__top">
-            <span class="client-card__sector">Civil Society Organization</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">RWPL</h3>
-          <p class="client-card__fullname">Rural Women Peace Link</p>
-          <p class="client-card__motto">Grassroots Peace &amp; Advocacy</p>
-        </article>
-      
-        <article class="client-card" data-client-category="corporate">
-          <div class="client-card__top">
-            <span class="client-card__sector">Aviation &amp; Technical Training</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">EATI Kenya</h3>
-          <p class="client-card__fullname">Eldoret Aviation Training Institute</p>
-          <p class="client-card__motto">The Sky is No Limit...</p>
-        </article>
-      
-        <article class="client-card" data-client-category="institutions">
-          <div class="client-card__top">
-            <span class="client-card__sector">Faith &amp; Community</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">CITAM</h3>
-          <p class="client-card__fullname">Christ Is The Answer Ministries</p>
-          <p class="client-card__motto">National Faith Institution</p>
-        </article>
-      
-        <article class="client-card" data-client-category="institutions">
-          <div class="client-card__top">
-            <span class="client-card__sector">Faith &amp; Community</span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name">International Vision Centre</h3>
-          <p class="client-card__fullname">International Vision Centre</p>
-          <p class="client-card__motto">Community &amp; Ministry Impact</p>
-        </article>
-      
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 3, featuring Ibra and Christabel"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-03-ibra-and-christabel.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 03</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 3</span>
+              <span class="podcast-episode-card__guest">Ibra and Christabel</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 4, featuring Cleophas Myelele"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-04-cleophas-myelele.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 04</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 4</span>
+              <span class="podcast-episode-card__guest">Cleophas Myelele</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 6, featuring Owino Oloo"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-06-owino-oloo.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 06</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 6</span>
+              <span class="podcast-episode-card__guest">Owino Oloo</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 7, featuring Ethel Tanecia Harrup"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-07-ethel-tanecia-harrup.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 07</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 7</span>
+              <span class="podcast-episode-card__guest">Ethel Tanecia Harrup</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 8, featuring Mycall Amani"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-08-mycall-amani.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 08</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 8</span>
+              <span class="podcast-episode-card__guest">Mycall Amani</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 9, featuring Ochi Praize"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-09-ochi-praize.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 09</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 9</span>
+              <span class="podcast-episode-card__guest">Ochi Praize</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 10, featuring Pancras Ngira"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-10-pancras-ngira.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 10</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 10</span>
+              <span class="podcast-episode-card__guest">Pancras Ngira</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 11, featuring Olero Jebet"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-11-olero-jebet.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 11</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 11</span>
+              <span class="podcast-episode-card__guest">Olero Jebet</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 12, featuring Irene Sambuli"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-12-irene-sambuli.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 12</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 12</span>
+              <span class="podcast-episode-card__guest">Irene Sambuli</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 14, featuring Heart Mukele"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-14-heart-mukele.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 14</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 14</span>
+              <span class="podcast-episode-card__guest">Heart Mukele</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 15, featuring Sera Muindi"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-15-sera-muindi.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 15</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 15</span>
+              <span class="podcast-episode-card__guest">Sera Muindi</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 16, featuring Jane Wafula"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-16-jane-wafula.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 16</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 16</span>
+              <span class="podcast-episode-card__guest">Jane Wafula</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 17, featuring Jane Wafula"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-17-jane-wafula.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 17</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 17</span>
+              <span class="podcast-episode-card__guest">Jane Wafula</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 18, featuring Tom Okusi"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-18-tom-okusi.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 18</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 18</span>
+              <span class="podcast-episode-card__guest">Tom Okusi</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 19, featuring Calvin Obura"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-19-calvin-obura.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 19</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 19</span>
+              <span class="podcast-episode-card__guest">Calvin Obura</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 20, featuring Christabel Aduma"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-20-christabel-aduma.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 20</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 20</span>
+              <span class="podcast-episode-card__guest">Christabel Aduma</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 21, featuring Jesse Oliver"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-21-jesse-oliver.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 21</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 21</span>
+              <span class="podcast-episode-card__guest">Jesse Oliver</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 22, featuring Christabel Aduma"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-22-christabel-aduma.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 22</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 22</span>
+              <span class="podcast-episode-card__guest">Christabel Aduma</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 23, featuring Enock Kirui"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-23-enock-kirui.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 23</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 23</span>
+              <span class="podcast-episode-card__guest">Enock Kirui</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 24, featuring Dorcas NN"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-24-dorcas-nn.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 24</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 24</span>
+              <span class="podcast-episode-card__guest">Dorcas NN</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 25, featuring Alex Fernandes"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-25-alex-fernandes.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 25</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 25</span>
+              <span class="podcast-episode-card__guest">Alex Fernandes</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 27, featuring Jorim Okello"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-27-jorim-okello.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 27</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 27</span>
+              <span class="podcast-episode-card__guest">Jorim Okello</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 28, featuring Bozvel"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-28-bozvel.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 28</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 28</span>
+              <span class="podcast-episode-card__guest">Bozvel</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 29, featuring Jecinta Omondi"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-29-jecinta-omondi.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 29</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 29</span>
+              <span class="podcast-episode-card__guest">Jecinta Omondi</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 30, featuring Alex Precious"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-30-alex-precious.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 30</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 30</span>
+              <span class="podcast-episode-card__guest">Alex Precious</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 31, featuring Elphas Imosi"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-31-elphas-imosi.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 31</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 31</span>
+              <span class="podcast-episode-card__guest">Elphas Imosi</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 32, featuring Nancy Karanja"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-32-nancy-karanja.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 32</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 32</span>
+              <span class="podcast-episode-card__guest">Nancy Karanja</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 33, featuring Gramford Mutuka"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-33-gramford-mutuka.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 33</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 33</span>
+              <span class="podcast-episode-card__guest">Gramford Mutuka</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 34, featuring Zak Kariuki"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-34-zak-kariuki.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 34</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 34</span>
+              <span class="podcast-episode-card__guest">Zak Kariuki</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 35, featuring Mercy Omondi"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-35-mercy-omondi.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 35</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 35</span>
+              <span class="podcast-episode-card__guest">Mercy Omondi</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 36, featuring Sube Yuri"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-36-sube-yuri.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 36</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 36</span>
+              <span class="podcast-episode-card__guest">Sube Yuri</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 37, featuring Sharon Mwaniki"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-37-sharon-mwaniki.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 37</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 37</span>
+              <span class="podcast-episode-card__guest">Sharon Mwaniki</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 38, featuring Gloria Anai"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-38-gloria-anai.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 38</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 38</span>
+              <span class="podcast-episode-card__guest">Gloria Anai</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 39, featuring Dad Enosh"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-39-dad-enosh.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 39</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 39</span>
+              <span class="podcast-episode-card__guest">Dad Enosh</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 40, featuring Dad Enosh"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-40-dad-enosh.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 40</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 40</span>
+              <span class="podcast-episode-card__guest">Dad Enosh</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 41, featuring Simon Rose"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-41-simon-rose.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 41</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 41</span>
+              <span class="podcast-episode-card__guest">Simon Rose</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 42, featuring Linder Aluoch"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-42-linder-aluoch.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 42</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 42</span>
+              <span class="podcast-episode-card__guest">Linder Aluoch</span>
+            </span>
+          </a>
+
+          <a
+            class="podcast-episode-card"
+            href="https://www.youtube.com/@mediamashariki"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode 43, featuring Scott G"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="assets/images/podcast/episode-43-scott-g.jpeg" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. 43</span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode 43</span>
+              <span class="podcast-episode-card__guest">Scott G</span>
+            </span>
+          </a>
+
+      </div>
+      <p class="podcast-episodes__note">Play opens the Media Mashariki YouTube channel, where you can find episodes by number or guest.</p>
     </div>
   </div>
 </section>
 
-    <section class="section section--contact" id="contact">
+    <section class="section band--black section--clients" id="clients">
   <div class="container">
     <div class="section-header reveal-up">
-      <span class="section-index">07 // STUDIO BOOKING &amp; PRODUCTION DESK</span>
-      <h2 class="section-title">Start Your <span class="text-vermilion">Production Brief</span></h2>
+      <span class="section-index">05 &amp; 06 · EXPERIENCE &amp; PARTNERSHIPS</span>
+      <h2 class="section-title">
+        Trusted by institutions<br />
+        <span class="text-vermilion">across East Africa.</span>
+      </h2>
+      <p class="section-subtitle">
+        Two decades of proven institutional storytelling, broadcast production, and strategic communications across Kenya and the wider region.
+      </p>
+    </div>
+  </div>
+
+
+
+  <!-- Continuous Dual-Row Counter-Scrolling Partner Logo Showcase -->
+  <div class="partner-marquee-stage reveal-up" aria-label="Media Mashariki partner organizations">
+
+      <div class="partner-marquee partner-marquee--left">
+        <div class="partner-marquee__track">
+
+            <ul class="partner-marquee__group" >
+
+                <li class="partner-logo-pill" title="United States Agency for International Development">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/usaid.jpeg" alt="USAID" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">USAID</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Academic Model Providing Access to Healthcare">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/ampath.jpeg" alt="AMPATH" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">AMPATH</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Tullow Oil plc">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/tullow-oil.jpeg" alt="Tullow Oil plc" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">Tullow Oil plc</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Law Society of Kenya (LSK)">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/law-society-of-kenya.jpeg" alt="Law Society of Kenya" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">Law Society of Kenya</span>
+                </li>
+
+                <li class="partner-logo-pill" title="North Rift Economic Bloc">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/noreb.jpeg" alt="NOREB" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">NOREB</span>
+                </li>
+
+                <li class="partner-logo-pill" title="County Government of Nandi">
+                  <div class="partner-logo-pill__media">
+
+                      <span class="partner-logo-pill__fallback">County Govt. of Nandi</span>
+
+                  </div>
+                  <span class="partner-logo-pill__name">County Govt. of Nandi</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Mercy Corps">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/mercy-corps.jpeg" alt="Mercy Corps" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">Mercy Corps</span>
+                </li>
+
+            </ul>
+
+            <ul class="partner-marquee__group" aria-hidden="true">
+
+                <li class="partner-logo-pill" title="United States Agency for International Development">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/usaid.jpeg" alt="" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">USAID</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Academic Model Providing Access to Healthcare">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/ampath.jpeg" alt="" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">AMPATH</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Tullow Oil plc">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/tullow-oil.jpeg" alt="" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">Tullow Oil plc</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Law Society of Kenya (LSK)">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/law-society-of-kenya.jpeg" alt="" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">Law Society of Kenya</span>
+                </li>
+
+                <li class="partner-logo-pill" title="North Rift Economic Bloc">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/noreb.jpeg" alt="" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">NOREB</span>
+                </li>
+
+                <li class="partner-logo-pill" title="County Government of Nandi">
+                  <div class="partner-logo-pill__media">
+
+                      <span class="partner-logo-pill__fallback">County Govt. of Nandi</span>
+
+                  </div>
+                  <span class="partner-logo-pill__name">County Govt. of Nandi</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Mercy Corps">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/mercy-corps.jpeg" alt="" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">Mercy Corps</span>
+                </li>
+
+            </ul>
+
+        </div>
+      </div>
+
+      <div class="partner-marquee partner-marquee--right">
+        <div class="partner-marquee__track">
+
+            <ul class="partner-marquee__group" >
+
+                <li class="partner-logo-pill" title="Moi University">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/moi-university.jpeg" alt="Moi University" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">Moi University</span>
+                </li>
+
+                <li class="partner-logo-pill" title="East Africa Dairy Development (with ILRI &amp; ABS)">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/east-africa-dairy-development.jpeg" alt="EADD · ILRI &amp; ABS" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">EADD · ILRI &amp; ABS</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Nairobi Peace Initiative – Africa">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/npi-africa.jpeg" alt="NPI-Africa" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">NPI-Africa</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Rural Women Peace Link">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/rural-women-peace-link-full.jpeg" alt="RWPL" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">RWPL</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Eldoret Aviation Training Institute">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/eati-kenya.jpeg" alt="EATI Kenya" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">EATI Kenya</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Christ Is The Answer Ministries">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/citam.jpeg" alt="CITAM" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">CITAM</span>
+                </li>
+
+                <li class="partner-logo-pill" title="International Vision Centre">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/international-vision-centre.jpeg" alt="International Vision Centre" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">International Vision Centre</span>
+                </li>
+
+            </ul>
+
+            <ul class="partner-marquee__group" aria-hidden="true">
+
+                <li class="partner-logo-pill" title="Moi University">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/moi-university.jpeg" alt="" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">Moi University</span>
+                </li>
+
+                <li class="partner-logo-pill" title="East Africa Dairy Development (with ILRI &amp; ABS)">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/east-africa-dairy-development.jpeg" alt="" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">EADD · ILRI &amp; ABS</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Nairobi Peace Initiative – Africa">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/npi-africa.jpeg" alt="" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">NPI-Africa</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Rural Women Peace Link">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/rural-women-peace-link-full.jpeg" alt="" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">RWPL</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Eldoret Aviation Training Institute">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/eati-kenya.jpeg" alt="" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">EATI Kenya</span>
+                </li>
+
+                <li class="partner-logo-pill" title="Christ Is The Answer Ministries">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/citam.jpeg" alt="" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">CITAM</span>
+                </li>
+
+                <li class="partner-logo-pill" title="International Vision Centre">
+                  <div class="partner-logo-pill__media">
+
+                      <img src="assets/images/client-logos/international-vision-centre.jpeg" alt="" loading="lazy" decoding="async" />
+
+                  </div>
+                  <span class="partner-logo-pill__name">International Vision Centre</span>
+                </li>
+
+            </ul>
+
+        </div>
+      </div>
+
+  </div>
+</section>
+
+    <section class="section band--red section--contact" id="contact">
+  <div class="container">
+    <div class="section-header reveal-up">
+      <span class="section-index">07 · STUDIO BOOKING &amp; PRODUCTION DESK</span>
+      <h2 class="section-title">
+        Start your<br />
+        <span class="text-accent-contrast">production brief.</span>
+      </h2>
       <p class="section-subtitle">
         Configure your scope, check your pre-production lead-time window, and dispatch your brief directly to CEO Zemirah Harrup’s production desk via WhatsApp or Email.
       </p>
@@ -1403,53 +2379,65 @@
       <!-- Left Column: Executive Card & Direct Channels -->
       <aside class="contact-sidebar reveal-up">
         <div class="glass-panel ceo-card">
-          <img
-            src="assets/images/logo-mashariki.svg"
-            alt="Media Mashariki Africa"
-            class="ceo-card__logo"
-            width="240"
-            height="60"
-          />
+          <img src="assets/images/logo-mashariki.png" alt="Media Mashariki Africa" class="ceo-card__logo" width="228"
+            height="75" />
 
           <div class="ceo-card__badge-row">
             <span class="ceo-badge">CEO, Zemirah Harrup</span>
-            <span class="ceo-loc">Eldoret, Kenya</span>
+            <span class="ceo-loc">
+              Eldoret, Kenya
+            </span>
           </div>
 
           <div class="contact-list">
             <a href="tel:+254723340413" class="contact-item">
               <span class="contact-item__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
               </span>
               <div>
                 <span class="contact-item__label">Direct Phone &amp; WhatsApp</span>
-                <strong class="contact-item__val">+254 723 340 413</strong>
+                <strong class="contact-item__val">
+                  +254 723 340 413
+                </strong>
               </div>
             </a>
 
             <a href="mailto:hzemirah@gmail.com" class="contact-item">
               <span class="contact-item__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
               </span>
               <div>
                 <span class="contact-item__label">Official Email</span>
-                <strong class="contact-item__val">hzemirah@gmail.com</strong>
+                <strong class="contact-item__val">
+                  hzemirah@gmail.com
+                </strong>
               </div>
             </a>
 
             <div class="contact-item">
               <span class="contact-item__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
               </span>
               <div>
                 <span class="contact-item__label">Headquarters &amp; Postal Address</span>
-                <strong class="contact-item__val">P.O. Box 7150-30100, Eldoret, Kenya</strong>
+                <strong class="contact-item__val">
+                  P.O. Box 7150-30100, Eldoret, Kenya
+                </strong>
               </div>
             </div>
           </div>
 
           <div class="social-links">
-            
+
               <a
                 href="https://www.youtube.com/@mediamashariki"
                 target="_blank"
@@ -1457,10 +2445,17 @@
                 class="social-chip"
                 aria-label="YouTube (@mediamashariki)"
               >
-                <span class="social-chip__platform">YouTube</span>
+                <span class="social-chip__left">
+                  <span class="social-chip__icon" aria-hidden="true">
+
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+
+                  </span>
+                  <span class="social-chip__platform">YouTube</span>
+                </span>
                 <span class="social-chip__handle">@mediamashariki</span>
               </a>
-            
+
               <a
                 href="https://www.facebook.com/mediamasharikiafricazem"
                 target="_blank"
@@ -1468,10 +2463,17 @@
                 class="social-chip"
                 aria-label="Facebook (mediamasharikiafricazem)"
               >
-                <span class="social-chip__platform">Facebook</span>
+                <span class="social-chip__left">
+                  <span class="social-chip__icon" aria-hidden="true">
+
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+
+                  </span>
+                  <span class="social-chip__platform">Facebook</span>
+                </span>
                 <span class="social-chip__handle">mediamasharikiafricazem</span>
               </a>
-            
+
               <a
                 href="https://www.linkedin.com/in/zemirah-harrup-b8b261145"
                 target="_blank"
@@ -1479,10 +2481,17 @@
                 class="social-chip"
                 aria-label="LinkedIn (Zemirah Harrup)"
               >
-                <span class="social-chip__platform">LinkedIn</span>
+                <span class="social-chip__left">
+                  <span class="social-chip__icon" aria-hidden="true">
+
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+
+                  </span>
+                  <span class="social-chip__platform">LinkedIn</span>
+                </span>
                 <span class="social-chip__handle">Zemirah Harrup</span>
               </a>
-            
+
           </div>
         </div>
       </aside>
@@ -1496,67 +2505,41 @@
             <span>DIRECT STUDIO UPLINK · ELDORET HQ</span>
           </div>
           <svg class="uplink-wave" width="96" height="18" viewBox="0 0 96 18" fill="none">
-            <path d="M0 9 H18 L24 3 L31 15 L38 5 L44 13 L50 9 H96" stroke="#EA442A" stroke-width="1.6"/>
+            <path d="M0 9 H18 L24 3 L31 15 L38 5 L44 13 L50 9 H96" stroke="#EA442A" stroke-width="1.6" />
           </svg>
         </div>
 
-        <form
-          id="brief-form"
-          name="media-mashariki-brief"
-          method="POST"
-          data-netlify="true"
-          novalidate
-        >
+        <form id="brief-form" name="media-mashariki-brief" method="POST" data-netlify="true" novalidate>
           <input type="hidden" name="form-name" value="media-mashariki-brief" />
 
           <div class="form-section-label">1. SELECT PRODUCTION SERVICES (MULTI-SELECT)</div>
           <div class="service-chips" id="brief-service-chips" role="group" aria-label="Select Services">
-            
-              <button
-                type="button"
-                class="brief-chip is-selected"
-                data-brief-chip="Events &amp; Photography"
-                aria-pressed="true"
-              >
+
+              <button type="button" class="brief-chip is-selected"
+                data-brief-chip="Events &amp; Photography" aria-pressed="true">
                 Events &amp; Photography
               </button>
-            
-              <button
-                type="button"
-                class="brief-chip "
-                data-brief-chip="Digital, Live &amp; Print"
-                aria-pressed="false"
-              >
+
+              <button type="button" class="brief-chip "
+                data-brief-chip="Digital, Live &amp; Print" aria-pressed="false">
                 Digital, Live &amp; Print
               </button>
-            
-              <button
-                type="button"
-                class="brief-chip "
-                data-brief-chip="Impact Documentaries"
-                aria-pressed="false"
-              >
+
+              <button type="button" class="brief-chip "
+                data-brief-chip="Impact Documentaries" aria-pressed="false">
                 Impact Documentaries
               </button>
-            
-              <button
-                type="button"
-                class="brief-chip "
-                data-brief-chip="Media Liaison &amp; PR"
-                aria-pressed="false"
-              >
+
+              <button type="button" class="brief-chip "
+                data-brief-chip="Media Liaison &amp; PR" aria-pressed="false">
                 Media Liaison &amp; PR
               </button>
-            
-              <button
-                type="button"
-                class="brief-chip "
-                data-brief-chip="Talent Mentorship"
-                aria-pressed="false"
-              >
+
+              <button type="button" class="brief-chip "
+                data-brief-chip="Talent Mentorship" aria-pressed="false">
                 Talent Mentorship
               </button>
-            
+
           </div>
 
           <div class="form-row">
@@ -1586,9 +2569,11 @@
               <label for="client-sector">Organization Sector</label>
               <select id="client-sector" name="sector">
                 <option value="Limited Company / Corporate">Limited Company / Corporate</option>
-                <option value="Parliamentary Committee / County Government">Parliamentary Committee / County Govt.</option>
+                <option value="Parliamentary Committee / County Government">Parliamentary Committee / County Govt.
+                </option>
                 <option value="NGO / International Development">NGO / International Development</option>
-                <option value="University / Healthcare / Faith Institution">University / Healthcare / Faith Institution</option>
+                <option value="University / Healthcare / Faith Institution">University / Healthcare / Faith Institution
+                </option>
                 <option value="Private / Individual Production">Private / Individual Production</option>
               </select>
             </div>
@@ -1609,25 +2594,25 @@
               <div class="prep-meter__fill" id="prep-meter-fill" style="width: 35%"></div>
             </div>
             <p class="prep-meter__hint" id="prep-meter-hint">
-              Early booking gives our DoPs, Producers, and Audio Engineers maximum time for site recce and documentation planning.
+              Early booking gives our DoPs, Producers, and Audio Engineers maximum time for site recce and documentation
+              planning.
             </p>
           </div>
 
           <div class="form-field">
             <label for="project-brief">Project Objectives, Venue &amp; Deliverables</label>
-            <textarea
-              id="project-brief"
-              name="message"
-              rows="3"
-              placeholder="Tell us about your event, documentary vision, livestream requirements, or communications goals..."
-            ></textarea>
+            <textarea id="project-brief" name="message" rows="3"
+              placeholder="Tell us about your event, documentary vision, livestream requirements, or communications goals..."></textarea>
           </div>
 
           <!-- Serverless Multi-Channel Instant Dispatch -->
           <div class="dispatch-actions">
             <button type="submit" class="btn btn--primary btn--lg dispatch-actions__main" data-dispatch="whatsapp">
               <span>Send Brief via WhatsApp</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
             </button>
 
             <button type="button" class="btn btn--glass" id="dispatch-email-btn">
@@ -1643,13 +2628,12 @@
     </div>
   </div>
 </section>
-
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer band--black-end">
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
-      <img src="assets/images/logo-mashariki.svg" alt="Media Mashariki Africa" width="175" height="44" />
+      <img src="assets/images/logo-mashariki.png" alt="Media Mashariki Africa" class="site-footer__logo" width="168" height="56" />
       <p class="site-footer__copy">
         © 2026 <strong>Media Mashariki Africa</strong>. Started in 2006 · Registered 4 June 2009 · P.O. Box 7150-30100, Eldoret, Kenya.
       </p>
@@ -1666,6 +2650,23 @@
   </div>
 </footer>
 
+
+  <a href="#top" class="back-to-top-fab" id="back-to-top" aria-label="Back to top" aria-hidden="true" tabindex="-1">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/><path d="M12 9v11"/></svg>
+  </a>
+
+  <!-- Floating Black & Red Studio Quick-Chat (WhatsApp) FAB -->
+  <a
+    href="https://wa.me/254723340413?text=Hello%20Media%20Mashariki%20Africa%2C%20I%20would%20like%20to%20inquire%20about%20your%20production%20services."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-fab"
+    aria-label="Chat with Media Mashariki Africa on WhatsApp"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
 
   <!-- Serverless Action Toast Notification -->
   <div id="studio-toast" class="studio-toast" role="status" aria-live="polite" hidden>

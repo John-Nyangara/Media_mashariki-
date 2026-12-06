@@ -1,93 +1,123 @@
-<!-- Full-Bleed Diagonal Clip-Path Broadcast Vermilion (#EA442A) Signature Show Section -->
-<div class="podcast-slash-wrap">
-  <div class="podcast-slash-shadow" aria-hidden="true"></div>
-  <section class="podcast-band" id="podcast">
-    <!-- Animated SVG Broadcast Acoustic Wave Horizon -->
-    <svg class="podcast-wave-bg" viewBox="0 0 1440 220" fill="none" preserveAspectRatio="none" aria-hidden="true">
-      <path class="podcast-wave-path podcast-wave-path--1"
-        d="M0 120 C 240 30, 480 210, 720 110 C 960 10, 1200 190, 1440 100" stroke="#140E0B" stroke-opacity="0.16"
-        stroke-width="3" />
-      <path class="podcast-wave-path podcast-wave-path--2"
-        d="M0 150 C 300 220, 560 20, 860 140 C 1120 230, 1290 50, 1440 130" stroke="#FFFFFF" stroke-opacity="0.22"
-        stroke-width="2" stroke-dasharray="14 10" />
-    </svg>
+<!-- RED BAND: Flagship Broadcast Show — I TESTIFY! Podcast -->
+<section class="section band--red podcast-band" id="podcast">
+  <!-- Animated SVG Broadcast Acoustic Wave Horizon -->
+  <svg class="podcast-wave-bg" viewBox="0 0 1440 220" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path class="podcast-wave-path podcast-wave-path--1" d="M0 120 C 240 30, 480 210, 720 110 C 960 10, 1200 190, 1440 100" stroke="#140E0B" stroke-opacity="0.16" stroke-width="3"/>
+    <path class="podcast-wave-path podcast-wave-path--2" d="M0 150 C 300 220, 560 20, 860 140 C 1120 230, 1290 50, 1440 130" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="14 10"/>
+  </svg>
 
-    <div class="container">
-      <div class="podcast-band__grid">
-        <!-- Left: Exact Rebrand Wordmark Lockup & Show Story -->
-        <div class="podcast-band__content reveal-up">
-          <span class="podcast-live-chip">
-            <span class="podcast-live-chip__radar" aria-hidden="true"></span>
-            <span class="podcast-live-chip__dot" aria-hidden="true"></span>
-            FLAGSHIP ORIGINAL PRODUCTION
-          </span>
+  <div class="container">
+    <div class="podcast-band__grid">
+      <!-- Left: Exact Rebrand Wordmark Lockup & Show Story -->
+      <div class="podcast-band__content reveal-up">
+        <span class="podcast-live-chip">
+          <span class="podcast-live-chip__radar" aria-hidden="true"></span>
+          <span class="podcast-live-chip__dot" aria-hidden="true"></span>
+          FLAGSHIP ORIGINAL PRODUCTION
+        </span>
 
-          <!-- Authentic Typographic Lockup Matching Bottom Banner -->
-          <h2 class="podcast-lockup" aria-label="I TESTIFY! podcast">
-            <span class="podcast-lockup__i">I</span>
-            <span class="podcast-lockup__testify">TESTIFY</span><span class="podcast-lockup__bang">!</span>
-            <span class="podcast-lockup__script">podcast</span>
-          </h2>
+        <!-- Authentic Typographic Lockup Matching Bottom Banner -->
+        <h2 class="podcast-lockup" aria-label="I TESTIFY! podcast">
+          <span class="podcast-lockup__i">I</span>
+          <span class="podcast-lockup__testify">TESTIFY</span><span class="podcast-lockup__bang">!</span>
+          <span class="podcast-lockup__script">podcast</span>
+        </h2>
 
-          <p class="podcast-band__tagline">
-            <%= site.podcast.tagline %>
-          </p>
-          <p class="podcast-band__desc">
-            <%= site.podcast.description %>
-          </p>
+        <p class="podcast-band__tagline"><%= site.podcast.tagline %></p>
+        <p class="podcast-band__desc"><%= site.podcast.description %></p>
 
-          <ul class="podcast-highlights">
-            <% site.podcast.highlights.forEach((item)=> { %>
-              <li>
-                <span class="podcast-highlights__bullet" aria-hidden="true">✦</span>
-                <span>
-                  <%= item %>
-                </span>
-              </li>
-              <% }) %>
-          </ul>
+        <ul class="podcast-highlights">
+          <% site.podcast.highlights.forEach((item) => { %>
+            <li>
+              <span class="podcast-highlights__bullet" aria-hidden="true">✦</span>
+              <span><%= item %></span>
+            </li>
+          <% }) %>
+        </ul>
 
-          <div class="podcast-band__actions">
-            <a href="<%= site.podcast.youtubeUrl %>" target="_blank" rel="noopener noreferrer"
-              class="btn btn--obsidian btn--lg">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
-              </svg>
-              <span>Watch on YouTube (@mediamashariki)</span>
-            </a>
+        <div class="podcast-band__actions">
+          <a
+            href="<%= site.podcast.youtubeUrl %>"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--obsidian btn--lg"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            <span>Watch on YouTube (@mediamashariki)</span>
+          </a>
 
-            <button type="button" class="btn btn--white-outline btn--lg" data-select-service="Digital, Live & Print">
-              Produce Your Own Podcast →
-            </button>
-          </div>
+          <button
+            type="button"
+            class="btn btn--white-outline btn--lg"
+            data-select-service="Digital, Live & Print"
+          >
+            Produce Your Own Podcast →
+          </button>
         </div>
+      </div>
 
-        <!-- Right: Studio Stage Visual + Community Voices Strip -->
-        <div class="podcast-band__visual reveal-up" style="--delay: 120ms">
-          <div class="podcast-stage-card">
-            <div class="podcast-stage-card__img-wrap">
-              <img src="assets/images/podcast-studio.jpg" alt="I TESTIFY! multi-camera broadcast podcast studio stage"
-                loading="lazy" />
-              <div class="podcast-stage-card__overlay">
-                <div class="broadcast-lower-third">
-                  <span class="broadcast-lower-third__live">ON AIR</span>
-                  <span class="broadcast-lower-third__ticker">I TESTIFY! PODCAST · STREAMING IN 4K</span>
-                </div>
-                <span class="podcast-ep-audio">24-BIT / 48KHZ</span>
+      <!-- Right: Studio Stage Visual + Community Voices Strip -->
+      <div class="podcast-band__visual reveal-up" style="--delay: 120ms">
+        <div class="podcast-stage-card">
+          <div class="podcast-stage-card__img-wrap">
+            <img
+              src="assets/images/podcast/i-testify-couch-set.jpg"
+              alt="The real I TESTIFY! podcast set with its branded couch and colorful studio backdrop"
+              loading="lazy"
+            />
+            <div class="podcast-stage-card__overlay">
+              <div class="broadcast-lower-third">
+                <span class="broadcast-lower-third__live">ON AIR</span>
+                <span class="broadcast-lower-third__ticker">I TESTIFY! PODCAST · STREAMING IN 4K</span>
               </div>
+              <span class="podcast-ep-audio">24-BIT / 48KHZ</span>
             </div>
+          </div>
 
-            <!-- Panoramic Guest Banner Reference -->
-            <div class="podcast-guests-strip">
-              <img src="assets/brand/i-testify-podcast-full-reference.jpg"
-                alt="Featured guests and voices on the I TESTIFY! podcast by Media Mashariki Africa" loading="lazy" />
-            </div>
+          <!-- Panoramic Guest Banner Reference -->
+          <div class="podcast-guests-strip">
+            <img
+              src="assets/brand/i-testify-podcast-full-reference.jpg"
+              alt="Featured guests and voices on the I TESTIFY! podcast by Media Mashariki Africa"
+              loading="lazy"
+            />
           </div>
         </div>
       </div>
     </div>
-  </section>
-</div>
-ction>
-</div>
+
+    <div class="podcast-episodes">
+      <div class="podcast-episodes__header">
+        <div>
+          <span class="podcast-episodes__eyebrow">REAL PEOPLE. REAL STORIES.</span>
+          <h3 class="podcast-episodes__title">I TESTIFY! episodes</h3>
+        </div>
+        <a class="podcast-episodes__browse" href="<%= site.podcast.youtubeUrl %>" target="_blank" rel="noopener noreferrer">
+          Browse the YouTube channel <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+      <div class="podcast-episodes__rail" role="region" aria-roledescription="carousel" aria-label="I TESTIFY! episode thumbnails">
+        <% site.podcast.episodes.forEach((episode) => { %>
+          <a
+            class="podcast-episode-card"
+            href="<%= site.podcast.youtubeUrl %>"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Browse the I TESTIFY! YouTube channel for episode <%= episode.number %>, featuring <%= episode.guest %>"
+          >
+            <span class="podcast-episode-card__art">
+              <img src="<%= episode.image %>" alt="" loading="lazy" decoding="async" />
+              <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
+              <span class="podcast-episode-card__number">EP. <%= String(episode.number).padStart(2, '0') %></span>
+            </span>
+            <span class="podcast-episode-card__caption">
+              <span class="podcast-episode-card__name">Episode <%= episode.number %></span>
+              <span class="podcast-episode-card__guest"><%= episode.guest %></span>
+            </span>
+          </a>
+        <% }) %>
+      </div>
+      <p class="podcast-episodes__note">Play opens the Media Mashariki YouTube channel, where you can find episodes by number or guest.</p>
+    </div>
+  </div>
+</section>

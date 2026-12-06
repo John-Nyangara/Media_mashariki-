@@ -14,7 +14,7 @@ async function build() {
   const entryTemplate = path.join(rootDir, 'views', 'index.ejs');
   const outputHtml = path.join(rootDir, 'index.html');
 
-  const html = await ejs.renderFile(
+  const html = (await ejs.renderFile(
     entryTemplate,
     {
       site: siteData,
@@ -24,7 +24,7 @@ async function build() {
     {
       views: [path.join(rootDir, 'views')]
     }
-  );
+  )).replace(/[ \t]+$/gm, '');
 
   fs.writeFileSync(outputHtml, html, 'utf8');
 

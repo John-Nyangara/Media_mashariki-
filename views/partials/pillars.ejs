@@ -1,8 +1,7 @@
 <!-- RED BAND: Core Strategic Pillars (Directly Below Hero) -->
 <section class="section band--red section--pillars" id="pillars">
   <svg class="red-band-wave" viewBox="0 0 1440 180" fill="none" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 105 C 320 25, 640 175, 980 85 C 1210 25, 1340 130, 1440 80" stroke="#140E0B" stroke-opacity="0.12"
-      stroke-width="2.5" />
+    <path d="M0 105 C 320 25, 640 175, 980 85 C 1210 25, 1340 130, 1440 80" stroke="#140E0B" stroke-opacity="0.12" stroke-width="2.5"/>
   </svg>
 
   <div class="container">
@@ -13,62 +12,41 @@
         <span class="text-accent-contrast">measurable impact.</span>
       </h2>
       <p class="section-subtitle">
-        Four foundational pillars driving Media Mashariki Africa’s evidence-led messaging, citizen engagement,
-        grassroots cinema outreach, and institutional capacity building.
+        Four foundational pillars driving Media Mashariki Africa’s evidence-led messaging, citizen engagement, grassroots cinema outreach, and institutional capacity building.
       </p>
     </div>
 
     <div class="pillars-grid">
-      <% site.corePillars.forEach((pillar, idx)=> { %>
-        <article class="pillar-card reveal-up" style="--delay: <%= idx * 70 %>ms" data-tilt-card>
+      <% site.corePillars.forEach((pillar, idx) => { %>
+        <article
+          class="pillar-card reveal-up"
+          style="--delay: <%= idx * 70 %>ms"
+          data-tilt-card
+        >
           <div class="service-card__spotlight" aria-hidden="true"></div>
 
           <div class="pillar-card__head">
             <div class="pillar-card__icon" aria-hidden="true">
-              <% if (pillar.icon==='research' ) { %>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="m21 21-4.35-4.35" />
-                  <path d="M8 11h6M11 8v6" />
-                </svg>
-                <% } else if (pillar.icon==='mobile' ) { %>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="5" y="2" width="14" height="20" rx="2" />
-                    <path d="M12 18h.01" />
-                    <path d="M9 7h6M9 11h4" />
-                  </svg>
-                  <% } else if (pillar.icon==='outreach' ) { %>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="3" y="4" width="18" height="11" rx="2" />
-                      <path d="M8 21h8M12 15v6" />
-                      <polygon points="10 7.5 15 9.5 10 11.5 10 7.5" fill="currentColor" />
-                    </svg>
-                    <% } else { %>
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                        <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
-                      </svg>
-                      <% } %>
+              <% if (pillar.icon === 'research') { %>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M8 11h6M11 8v6"/></svg>
+              <% } else if (pillar.icon === 'mobile') { %>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/><path d="M9 7h6M9 11h4"/></svg>
+              <% } else if (pillar.icon === 'outreach') { %>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M8 21h8M12 15v6"/><polygon points="10 7.5 15 9.5 10 11.5 10 7.5" fill="currentColor"/></svg>
+              <% } else { %>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+              <% } %>
             </div>
-            <span class="pillar-card__num">
-              <%= pillar.number %>
-            </span>
+            <span class="pillar-card__num"><%= pillar.number %></span>
           </div>
 
-          <span class="pillar-card__kicker">
-            <%= pillar.kicker %>
-          </span>
-          <h3 class="pillar-card__title">
-            <%= pillar.title %>
-          </h3>
-          <p class="pillar-card__desc">
-            <%= pillar.description %>
-          </p>
+          <span class="pillar-card__kicker"><%= pillar.kicker %></span>
+          <h3 class="pillar-card__title"><%= pillar.title %></h3>
+          <p class="pillar-card__desc"><%= pillar.description %></p>
 
           <div class="pillar-card__bar" aria-hidden="true"></div>
         </article>
-        <% }) %>
+      <% }) %>
     </div>
   </div>
 </section>
