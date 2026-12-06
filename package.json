@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Serverless EJS-compiled futuristic one-pager website for Media Mashariki Africa (Eldoret, Kenya)",
   "scripts": {
+    "build": "node scripts/build.js"
   },
   "keywords": [
     "media-mashariki-africa",
@@ -12,10 +13,11 @@
     "film-production",
     "corporate-communications",
     "podcast",
-    "eldoret",
+    "eldoret"
   ],
   "author": "Media Mashariki Africa",
   "license": "ISC",
   "dependencies": {
+    "ejs": "^3.1.10"
   }
 }

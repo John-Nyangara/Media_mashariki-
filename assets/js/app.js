@@ -840,6 +840,52 @@
   }
 
   /* --------------------------------------------------------------------------
+     8b. Zero-Layout-Shift In-Card Service Detail Sheets
+     -------------------------------------------------------------------------- */
+  const serviceCards = Array.from(document.querySelectorAll('[data-service-card]'));
+
+  function setServiceDrawerState(card, open, restoreFocus = false) {
+    const openBtn = card.querySelector('[data-service-drawer-open]');
+    const drawer = card.querySelector('.service-card__drawer');
+    const closeBtn = card.querySelector('[data-service-drawer-close]');
+    if (!drawer) return;
+
+    card.classList.toggle('is-drawer-open', open);
+    if (openBtn) openBtn.setAttribute('aria-expanded', String(open));
+    drawer.setAttribute('aria-hidden', String(!open));
+
+    drawer.querySelectorAll('button, a').forEach((el) => {
+      el.tabIndex = open ? 0 : -1;
+    });
+
+    if (open && closeBtn) {
+      closeBtn.focus({ preventScroll: true });
+    } else if (!open && restoreFocus && openBtn) {
+      openBtn.focus({ preventScroll: true });
+    }
+  }
+
+  serviceCards.forEach((card) => {
+    const openBtn = card.querySelector('[data-service-drawer-open]');
+    const closeBtn = card.querySelector('[data-service-drawer-close]');
+    if (openBtn) {
+      openBtn.addEventListener('click', () => setServiceDrawerState(card, true));
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => setServiceDrawerState(card, false, true));
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    serviceCards.forEach((card) => {
+      if (card.classList.contains('is-drawer-open')) {
+        setServiceDrawerState(card, false, true);
+      }
+    });
+  });
+
+  /* --------------------------------------------------------------------------
      9. Service Chips, Smart Pre-Selection & Lead-Time Readiness Meter
      -------------------------------------------------------------------------- */
   const briefChips = Array.from(document.querySelectorAll('[data-brief-chip]'));
@@ -857,6 +903,10 @@
 
   serviceSelectBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
+      const parentCard = btn.closest('[data-service-card]');
+      if (parentCard && parentCard.classList.contains('is-drawer-open')) {
+        setServiceDrawerState(parentCard, false);
+      }
       const serviceName = btn.getAttribute('data-select-service');
       const targetChip = briefChips.find((c) => c.getAttribute('data-brief-chip') === serviceName);
       if (targetChip) {

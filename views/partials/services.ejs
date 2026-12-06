@@ -7,7 +7,7 @@
         <span class="text-vermilion">production divisions.</span>
       </h2>
       <p class="section-subtitle">
-        Explore our five services. Open a card for details or add it to your project brief.
+        Explore our five services. Open any card for full capabilities or add it directly to your project brief.
       </p>
     </div>
 
@@ -17,8 +17,10 @@
           class="service-card <%= srv.featured ? 'service-card--wide' : '' %> reveal-up"
           style="--delay: <%= idx * 60 %>ms"
           data-tilt-card
+          data-service-card
         >
           <div class="service-card__spotlight" aria-hidden="true"></div>
+
           <div class="service-card__head">
             <div class="service-card__icon-wrap" aria-hidden="true">
               <% if (srv.icon === 'camera') { %>
@@ -50,28 +52,73 @@
           <h3 class="service-card__title"><%= srv.title %></h3>
           <p class="service-card__summary"><%= srv.summary %></p>
 
-          <details class="service-card__details">
-            <summary>More info</summary>
-            <p class="service-card__detail-copy"><%= srv.details %></p>
-            <ul class="service-card__list">
-              <% srv.capabilities.forEach((cap) => { %>
-                <li>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                  <span><%= cap %></span>
-                </li>
-              <% }) %>
-            </ul>
-          </details>
-
           <div class="service-card__footer">
+            <button
+              type="button"
+              class="service-info-btn"
+              data-service-drawer-open
+              aria-expanded="false"
+              aria-controls="service-drawer-<%= srv.id %>"
+            >
+              <span>More details</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+
             <button
               type="button"
               class="service-select-btn"
               data-select-service="<%= srv.shortTitle %>"
             >
               <span>Add to Project Brief</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </button>
+          </div>
+
+          <!-- Zero-Layout-Shift In-Card Glassmorphic Detail Sheet -->
+          <div
+            class="service-card__drawer"
+            id="service-drawer-<%= srv.id %>"
+            role="region"
+            aria-label="<%= srv.title %> details"
+            aria-hidden="true"
+          >
+            <div class="service-card__drawer-head">
+              <span class="service-card__badge"><%= srv.badge %> · <%= srv.number %></span>
+              <button
+                type="button"
+                class="service-drawer-close"
+                data-service-drawer-close
+                aria-label="Close <%= srv.title %> details"
+                tabindex="-1"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <div class="service-card__drawer-body">
+              <h4 class="service-card__drawer-title"><%= srv.title %></h4>
+              <p class="service-card__detail-copy"><%= srv.details %></p>
+              <ul class="service-card__list">
+                <% srv.capabilities.forEach((cap) => { %>
+                  <li>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                    <span><%= cap %></span>
+                  </li>
+                <% }) %>
+              </ul>
+            </div>
+
+            <div class="service-card__drawer-foot">
+              <button
+                type="button"
+                class="service-select-btn"
+                data-select-service="<%= srv.shortTitle %>"
+                tabindex="-1"
+              >
+                <span>Add to Project Brief</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
           </div>
         </article>
       <% }) %>
