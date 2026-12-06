@@ -6222,12 +6222,52 @@ body {
 }
 
 /* ==========================================================================
-   I TESTIFY! YouTube Thumbnail Carousel — Wide Field of View & Zero Slicing
-   - Full-viewport stage outside .container shows 5-6 compact thumbnails at once.
-   - Removes scale(), scroll-snap-type: mandatory, and mask-image on the scroll
-     container (which caused raster/edge slicing during scrolling).
-   - Uses clean GPU edge-fade overlays on the non-scrolling stage wrapper.
+   I TESTIFY! Podcast Band Compositing Fix + Wide Field-of-View Episode Rail
+   - Moves the Broadcast Cinema Crown clip-path onto .podcast-band::before so
+     the 39-card horizontal scroller (> 8,192px wide) is NOT trapped inside a
+     clip-path GPU compositing layer (which caused Chromium tile slicing and
+     blank images past 8,192px starting around Episode 32).
    ========================================================================== */
+.band--red.podcast-band {
+  clip-path: none !important;
+  background: transparent !important;
+  isolation: auto !important;
+}
+
+.band--red.podcast-band::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 1 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  pointer-events: none;
+  background-color: #cb351f !important;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1.4px),
+    repeating-linear-gradient(135deg, rgba(37, 5, 4, 0.09) 0 1px, transparent 1px 28px),
+    radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.2), transparent 44%),
+    linear-gradient(130deg, #e6472d 0%, #c42f1b 58%, #a12718 100%) !important;
+  background-size: 26px 26px, auto, auto, auto !important;
+  background-attachment: scroll !important;
+  clip-path: polygon(
+    0 var(--cut-h),
+    var(--cut-lead) var(--cut-h),
+    calc(var(--cut-lead) + var(--cut-slope)) 0,
+    calc(100% - var(--cut-lead) - var(--cut-slope)) 0,
+    calc(100% - var(--cut-lead)) var(--cut-h),
+    100% var(--cut-h),
+    100% 100%,
+    0 100%
+  ) !important;
+}
+
+.band--red.podcast-band > .podcast-wave-bg {
+  z-index: 1;
+}
+
 .podcast-episodes {
   margin-top: 64px;
 }
