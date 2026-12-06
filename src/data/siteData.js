@@ -322,6 +322,7 @@ module.exports = {
   clients: [
     {
       name: 'USAID',
+      logo: 'assets/images/client-logos/usaid.jpeg',
       fullName: 'United States Agency for International Development',
       motto: 'From the American People',
       category: 'ngo',
@@ -329,6 +330,7 @@ module.exports = {
     },
     {
       name: 'AMPATH',
+      logo: 'assets/images/client-logos/ampath.jpeg',
       fullName: 'Academic Model Providing Access to Healthcare',
       motto: 'Leading with Care',
       category: 'institutions',
@@ -336,6 +338,7 @@ module.exports = {
     },
     {
       name: 'Tullow Oil plc',
+      logo: 'assets/images/client-logos/tullow-oil.jpeg',
       fullName: 'Tullow Oil plc',
       motto: 'Energy & Natural Resources',
       category: 'corporate',
@@ -343,6 +346,7 @@ module.exports = {
     },
     {
       name: 'Law Society of Kenya',
+      logo: 'assets/images/client-logos/law-society-of-kenya.jpeg',
       fullName: 'Law Society of Kenya (LSK)',
       motto: 'Justice & Rule of Law',
       category: 'institutions',
@@ -350,6 +354,7 @@ module.exports = {
     },
     {
       name: 'NOREB',
+      logo: 'assets/images/client-logos/noreb.jpeg',
       fullName: 'North Rift Economic Bloc',
       motto: 'Growing Together',
       category: 'government',
@@ -364,6 +369,7 @@ module.exports = {
     },
     {
       name: 'Mercy Corps',
+      logo: 'assets/images/client-logos/mercy-corps.jpeg',
       fullName: 'Mercy Corps',
       motto: 'Global Humanitarian Agency',
       category: 'ngo',
@@ -371,6 +377,7 @@ module.exports = {
     },
     {
       name: 'Moi University',
+      logo: 'assets/images/client-logos/moi-university.jpeg',
       fullName: 'Moi University',
       motto: 'Foundation of Knowledge',
       category: 'institutions',
@@ -378,6 +385,7 @@ module.exports = {
     },
     {
       name: 'EADD · ILRI & ABS',
+      logo: 'assets/images/client-logos/east-africa-dairy-development.jpeg',
       fullName: 'East Africa Dairy Development (with ILRI & ABS)',
       motto: 'Regional Agribusiness Consortium',
       category: 'ngo',
@@ -385,6 +393,7 @@ module.exports = {
     },
     {
       name: 'NPI-Africa',
+      logo: 'assets/images/client-logos/npi-africa.jpeg',
       fullName: 'Nairobi Peace Initiative – Africa',
       motto: 'A Peace Resource Organisation',
       category: 'ngo',
@@ -392,6 +401,7 @@ module.exports = {
     },
     {
       name: 'RWPL',
+      logo: 'assets/images/client-logos/rural-women-peace-link-full.jpeg',
       fullName: 'Rural Women Peace Link',
       motto: 'Grassroots Peace & Advocacy',
       category: 'ngo',
@@ -399,6 +409,7 @@ module.exports = {
     },
     {
       name: 'EATI Kenya',
+      logo: 'assets/images/client-logos/eati-kenya.jpeg',
       fullName: 'Eldoret Aviation Training Institute',
       motto: 'The Sky is No Limit...',
       category: 'corporate',
@@ -406,6 +417,7 @@ module.exports = {
     },
     {
       name: 'CITAM',
+      logo: 'assets/images/client-logos/citam.jpeg',
       fullName: 'Christ Is The Answer Ministries',
       motto: 'National Faith Institution',
       category: 'institutions',
@@ -413,6 +425,7 @@ module.exports = {
     },
     {
       name: 'International Vision Centre',
+      logo: 'assets/images/client-logos/international-vision-centre.jpeg',
       fullName: 'International Vision Centre',
       motto: 'Community & Ministry Impact',
       category: 'institutions',

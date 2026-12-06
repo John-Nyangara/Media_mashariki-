@@ -7,74 +7,42 @@
         <span class="text-vermilion">across East Africa.</span>
       </h2>
       <p class="section-subtitle">
-        Two decades of proven institutional documentation across Kenya and the wider region. Click any sector below to filter our partner portfolio.
+        Two decades of proven institutional storytelling, broadcast production, and strategic communications across Kenya and the wider region.
       </p>
     </div>
+  </div>
 
-    <!-- 3 Experience Sector Chevron Cards (Agenda 05) -->
-    <div class="experience-grid reveal-up">
-      <% site.experienceSectors.forEach((sec) => { %>
-        <button
-          type="button"
-          class="exp-card"
-          data-sector-trigger="<%= sec.filterKey %>"
-        >
-          <span class="exp-card__chevron"><%= sec.code %></span>
-          <div class="exp-card__body">
-            <h3 class="exp-card__title"><%= sec.title %></h3>
-            <p class="exp-card__desc"><%= sec.description %></p>
-          </div>
-        </button>
-      <% }) %>
-    </div>
+  <%
+    const midpoint = Math.ceil(site.clients.length / 2);
+    const partnerRows = [
+      { items: site.clients.slice(0, midpoint), direction: 'left' },
+      { items: site.clients.slice(midpoint), direction: 'right' }
+    ];
+  %>
 
-    <!-- Infinite Institutional Trust Logo/Name Stream -->
-    <div class="client-stream reveal-up" aria-hidden="true">
-      <div class="client-stream__track">
-        <% for (let pass = 0; pass < 2; pass++) { %>
-          <div class="client-stream__row">
-            <% site.clients.forEach((c) => { %>
-              <span class="client-stream__badge">
-                <i>◆</i> <%= c.name %>
-              </span>
-            <% }) %>
-          </div>
-        <% } %>
+  <!-- Continuous Dual-Row Counter-Scrolling Partner Logo Showcase -->
+  <div class="partner-marquee-stage reveal-up" aria-label="Media Mashariki partner organizations">
+    <% partnerRows.forEach((row, rowIdx) => { %>
+      <div class="partner-marquee partner-marquee--<%= row.direction %>">
+        <div class="partner-marquee__track">
+          <% for (let pass = 0; pass < 2; pass++) { %>
+            <ul class="partner-marquee__group" <%- pass === 1 ? 'aria-hidden="true"' : '' %>>
+              <% row.items.forEach((client) => { %>
+                <li class="partner-logo-pill" title="<%= client.fullName %>">
+                  <div class="partner-logo-pill__media">
+                    <% if (client.logo) { %>
+                      <img src="<%= client.logo %>" alt="<%= pass === 0 ? client.name : '' %>" loading="lazy" decoding="async" />
+                    <% } else { %>
+                      <span class="partner-logo-pill__fallback"><%= client.name %></span>
+                    <% } %>
+                  </div>
+                  <span class="partner-logo-pill__name"><%= client.name %></span>
+                </li>
+              <% }) %>
+            </ul>
+          <% } %>
+        </div>
       </div>
-    </div>
-
-    <!-- Interactive Filter Bar -->
-    <div class="client-filters reveal-up" role="tablist" aria-label="Filter Corporate Clients by Sector">
-      <button type="button" role="tab" aria-selected="true" class="filter-pill is-active" data-client-filter="all">
-        All Esteemed Clients (<%= site.clients.length %>)
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="filter-pill" data-client-filter="ngo">
-        Development &amp; NGOs
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="filter-pill" data-client-filter="government">
-        Government &amp; Economic Blocs
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="filter-pill" data-client-filter="corporate">
-        Corporate &amp; Aviation
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="filter-pill" data-client-filter="institutions">
-        Health, Law, Academia &amp; Faith
-      </button>
-    </div>
-
-    <!-- Esteemed Corporate Clients Matrix (Agenda 06) -->
-    <div class="clients-grid" id="clients-grid">
-      <% site.clients.forEach((client) => { %>
-        <article class="client-card" data-client-category="<%= client.category %>">
-          <div class="client-card__top">
-            <span class="client-card__sector"><%= client.sectorLabel %></span>
-            <span class="client-card__verified" title="Verified Portfolio Client" aria-hidden="true">◆</span>
-          </div>
-          <h3 class="client-card__name"><%= client.name %></h3>
-          <p class="client-card__fullname"><%= client.fullName %></p>
-          <p class="client-card__motto"><%= client.motto %></p>
-        </article>
-      <% }) %>
-    </div>
+    <% }) %>
   </div>
 </section>
