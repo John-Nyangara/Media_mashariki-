@@ -63,7 +63,7 @@ html {
   background-color: var(--canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -615,12 +615,12 @@ textarea {
 
 .hero-stage__bg[data-feed-img="cam-a"] {
   object-fit: cover;
-  object-position: center 62%;
+  object-position: center 50%;
 }
 
 .hero-stage__bg[data-feed-img="cam-f"] {
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center 62%;
 }
 
 /* Readability gradient behind hero copy; fades out before the image subjects. */
@@ -684,19 +684,24 @@ textarea {
   color: var(--vermilion);
 }
 
-/* Monumental Two-Tone Editorial Serif Display Headline */
+/* Two-Tone Editorial Serif Display Headline */
 .hero-editorial-title {
   margin: 0 0 26px;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(3.5rem, 6.8vw, 6.1rem);
-  line-height: 1.03;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.35rem, 3.7vw, 3.45rem);
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  word-spacing: 0.04em;
   display: flex;
   flex-direction: column;
 }
 
 .hero-editorial-title__white {
+  color: var(--white);
+}
+
+.hero-editorial-title__continuation {
   color: var(--white);
 }
 
@@ -4255,12 +4260,12 @@ a.contact-row:hover {
 
   .hero-stage__bg[data-feed-img="cam-a"] {
     object-fit: cover;
-    object-position: center 52%;
+    object-position: 72% center;
   }
 
   .hero-stage__bg[data-feed-img="cam-f"] {
     object-fit: cover;
-    object-position: center 45%;
+    object-position: center 52%;
   }
 
   .hero-stage__container {
@@ -4331,8 +4336,8 @@ a.contact-row:hover {
   }
 
   .hero-editorial-title {
-    font-size: clamp(2.75rem, 12vw, 4rem);
-    line-height: 1.06;
+    font-size: clamp(1.8rem, 7.2vw, 2.45rem);
+    line-height: 1.1;
     margin-bottom: 20px;
   }
 }
@@ -5715,6 +5720,11 @@ body {
   animation: cinemaFadeRise 0.85s var(--ease-cinema) 0.18s both;
 }
 
+.hero-editorial-title__continuation {
+  display: block;
+  animation: cinemaFadeRise 0.9s var(--ease-cinema) 0.3s both;
+}
+
 .hero-editorial-title__accent {
   display: inline-block;
   animation: cinemaFadeRise 0.9s var(--ease-cinema) 0.3s both;
@@ -6505,6 +6515,7 @@ body {
   .hero-stage__bg.is-active,
   .hero-eyebrow,
   .hero-editorial-title__white,
+  .hero-editorial-title__continuation,
   .hero-editorial-title__accent,
   .hero-stage__lead,
   .hero-stage__ctas,
@@ -6539,4 +6550,220 @@ body {
   .btn--obsidian::after {
     transition: none !important;
   }
+}
+
+/* Large in-page YouTube episode player */
+.podcast-video-modal {
+  width: min(1100px, 94vw, 140vh);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  color: var(--white);
+  background: #100b09;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72);
+}
+
+.podcast-video-modal::backdrop {
+  background: rgba(5, 4, 4, 0.88);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+.podcast-video-modal__content {
+  padding: clamp(14px, 2vw, 22px);
+}
+
+.podcast-video-modal__header,
+.podcast-video-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.podcast-video-modal__header {
+  margin-bottom: 14px;
+}
+
+.podcast-video-modal__title {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+  line-height: 1.25;
+}
+
+.podcast-video-modal__close {
+  flex: 0 0 auto;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.podcast-video-modal__close:hover {
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+}
+
+.podcast-video-modal__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+}
+
+.podcast-video-modal__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.podcast-video-modal__loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #080605;
+}
+
+.podcast-video-modal__loading[hidden] {
+  display: none;
+}
+
+.podcast-video-modal__loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 6, 5, 0.42);
+}
+
+.podcast-video-modal__loading > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.58) blur(1px);
+  transform: scale(1.02);
+}
+
+.podcast-video-modal__loading-status {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  max-width: min(90%, 420px);
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+.podcast-video-modal__spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-top-color: var(--vermilion);
+  border-radius: 50%;
+  animation: podcastVideoSpinner 0.8s linear infinite;
+}
+
+@keyframes podcastVideoSpinner {
+  to { transform: rotate(360deg); }
+}
+
+.podcast-video-modal__footer {
+  padding-top: 14px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.84rem;
+}
+
+.podcast-video-modal__footer a {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.podcast-video-modal__footer a:hover {
+  color: var(--vermilion);
+}
+
+@media (max-width: 580px) {
+  .podcast-video-modal {
+    width: calc(100vw - 24px);
+    border-radius: 14px;
+  }
+
+  .podcast-video-modal__content {
+    padding: 12px;
+  }
+
+  .podcast-video-modal__footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* Give long-form and supporting copy a little more room to breathe. */
+.section-header {
+  margin-bottom: clamp(40px, 4.6vw, 58px);
+}
+
+.section-title {
+  margin-bottom: 22px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.section-header .section-subtitle {
+  max-width: 64ch;
+  font-size: 1.02rem;
+  line-height: 1.84;
+  letter-spacing: 0.005em;
+}
+
+.hero-stage__lead {
+  line-height: 1.82;
+  letter-spacing: 0.005em;
+}
+
+.about-story-card__body,
+.mastering-card__desc,
+.value-card__desc,
+.prep-callout__text,
+.service-card__summary,
+.podcast-band__desc,
+.pillar-card__desc,
+.about-lead,
+.about-body,
+.values-ledger__desc,
+.service-row__summary,
+.service-row__detail-copy,
+.service-card__detail-copy,
+.site-footer__copy {
+  line-height: 1.78;
+  letter-spacing: 0.005em;
+}
+
+.vm-card__quote {
+  line-height: 1.48;
 }

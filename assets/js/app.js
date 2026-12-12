@@ -504,6 +504,99 @@
   });
 
   /* --------------------------------------------------------------------------
+     4b. In-Page YouTube Episode Player
+     -------------------------------------------------------------------------- */
+  const podcastVideoModal = document.getElementById('podcast-video-modal');
+  const podcastVideoFrame = document.getElementById('podcast-video-frame');
+  const podcastVideoTitle = document.getElementById('podcast-video-title');
+  const podcastVideoClose = document.getElementById('podcast-video-close');
+  const podcastVideoYoutubeLink = document.getElementById('podcast-video-youtube-link');
+  const podcastVideoLoading = document.getElementById('podcast-video-loading');
+  const podcastVideoPoster = document.getElementById('podcast-video-poster');
+  const podcastVideoLoadingText = document.getElementById('podcast-video-loading-text');
+  let lastPodcastVideoTrigger = null;
+  let podcastVideoLoadingTimeout = null;
+
+  function getYouTubeVideoId(url) {
+    try {
+      const parsedUrl = new URL(url, window.location.href);
+      const host = parsedUrl.hostname.toLowerCase().replace(/^www\./, '');
+
+      if (host === 'youtu.be') {
+        return parsedUrl.pathname.split('/').filter(Boolean)[0] || null;
+      }
+
+      if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com') {
+        if (parsedUrl.pathname === '/watch') return parsedUrl.searchParams.get('v');
+        const match = parsedUrl.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/);
+        return match ? match[1] : null;
+      }
+    } catch {
+      return null;
+    }
+
+    return null;
+  }
+
+  function openPodcastVideo(card) {
+    if (!podcastVideoModal?.showModal || !podcastVideoFrame) return false;
+
+    const videoUrl = card.href;
+    const videoId = getYouTubeVideoId(videoUrl);
+    if (!videoId || !/^[\w-]{6,}$/.test(videoId)) return false;
+
+    const episodeTitle = card.getAttribute('data-video-title') || card.getAttribute('aria-label') || 'I TESTIFY! episode';
+    const episodePoster = card.querySelector('.podcast-episode-card__art img');
+    lastPodcastVideoTrigger = card;
+    if (podcastVideoTitle) podcastVideoTitle.textContent = episodeTitle;
+    if (podcastVideoYoutubeLink) podcastVideoYoutubeLink.href = videoUrl;
+    podcastVideoFrame.title = `${episodeTitle} — I TESTIFY! video`;
+    if (podcastVideoPoster && episodePoster) podcastVideoPoster.src = episodePoster.currentSrc || episodePoster.src;
+    if (podcastVideoLoading) podcastVideoLoading.hidden = false;
+    if (podcastVideoLoadingText) podcastVideoLoadingText.textContent = 'Loading video...';
+    clearTimeout(podcastVideoLoadingTimeout);
+    podcastVideoLoadingTimeout = setTimeout(() => {
+      if (podcastVideoLoadingText && podcastVideoLoading && !podcastVideoLoading.hidden) {
+        podcastVideoLoadingText.textContent = 'Still loading. You can also open the video on YouTube below.';
+      }
+    }, 12000);
+    podcastVideoFrame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+    podcastVideoModal.showModal();
+    return true;
+  }
+
+  document.querySelectorAll('.podcast-episode-card').forEach((card) => {
+    card.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (openPodcastVideo(card)) event.preventDefault();
+    });
+  });
+
+  if (podcastVideoClose && podcastVideoModal?.close) {
+    podcastVideoClose.addEventListener('click', () => podcastVideoModal.close());
+  }
+
+  if (podcastVideoModal) {
+    podcastVideoFrame?.addEventListener('load', () => {
+      if (!podcastVideoFrame.hasAttribute('src')) return;
+      clearTimeout(podcastVideoLoadingTimeout);
+      if (podcastVideoLoading) podcastVideoLoading.hidden = true;
+    });
+
+    podcastVideoModal.addEventListener('click', (event) => {
+      if (event.target === podcastVideoModal) podcastVideoModal.close();
+    });
+    podcastVideoModal.addEventListener('close', () => {
+      clearTimeout(podcastVideoLoadingTimeout);
+      podcastVideoFrame?.removeAttribute('src');
+      if (podcastVideoLoading) podcastVideoLoading.hidden = true;
+      podcastVideoPoster?.removeAttribute('src');
+      lastPodcastVideoTrigger?.focus();
+      lastPodcastVideoTrigger = null;
+    });
+  }
+
+  /* --------------------------------------------------------------------------
      5. 60fps HTML5 Canvas Dolby Oscilloscope + Web Audio Reference Pad
      -------------------------------------------------------------------------- */
   const audioBtn = document.getElementById('audio-tone-toggle');

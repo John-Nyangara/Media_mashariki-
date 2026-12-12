@@ -117,30 +117,26 @@
 
   <!-- Full-Viewport Field-of-View YouTube Episode Showcase (Outside .container to prevent narrow clipping) -->
   <div class="podcast-episodes__stage">
-    <div class="podcast-episodes__rail" id="podcast-episodes-rail" role="region" aria-roledescription="carousel" aria-label="I TESTIFY! episode thumbnails">
-      <% site.podcast.episodes.forEach((episode) => { %>
-        <a
-          class="podcast-episode-card"
-          href="<%= site.podcast.youtubeUrl %>"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Browse the I TESTIFY! YouTube channel for episode <%= episode.number %>, featuring <%= episode.guest %>"
-        >
+    <div class="podcast-episodes__rail" id="podcast-episodes-rail" role="region" aria-roledescription="carousel"
+      aria-label="I TESTIFY! episode thumbnails">
+      <% site.podcast.episodes.forEach((episode)=> { %>
+        <a class="podcast-episode-card" href="<%= episode.youtubeUrl || site.podcast.youtubeUrl %>" data-video-title="Episode <%= episode.number %>: <%= episode.title || episode.guest %>" target="_blank" rel="noopener noreferrer"
+          aria-label="Watch I TESTIFY! episode <%= episode.number %>: <%= episode.title || episode.guest %>">
           <span class="podcast-episode-card__art">
             <img src="<%= episode.image %>" alt="" loading="eager" decoding="async" fetchpriority="low" />
             <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. <%= String(episode.number).padStart(2, '0') %></span>
+            <span class="podcast-episode-card__number">EP. <%= String(episode.number).padStart(2, '0' ) %></span>
           </span>
           <span class="podcast-episode-card__caption">
             <span class="podcast-episode-card__name">Episode <%= episode.number %></span>
-            <span class="podcast-episode-card__guest"><%= episode.guest %></span>
+            <span class="podcast-episode-card__guest"><%= episode.title || episode.guest %></span>
           </span>
         </a>
-      <% }) %>
+        <% }) %>
     </div>
   </div>
 
   <div class="container">
-    <p class="podcast-episodes__note">Play opens the Media Mashariki YouTube channel, where you can find episodes by number or guest.</p>
+    <p class="podcast-episodes__note">Select an episode to watch here, or open it on YouTube from the player.</p>
   </div>
 </section>

@@ -64,6 +64,41 @@
     </svg>
   </a>
 
+  <dialog class="podcast-video-modal" id="podcast-video-modal" aria-labelledby="podcast-video-title">
+    <div class="podcast-video-modal__content">
+      <div class="podcast-video-modal__header">
+        <h2 class="podcast-video-modal__title" id="podcast-video-title">I TESTIFY! episode</h2>
+        <button type="button" class="podcast-video-modal__close" id="podcast-video-close" aria-label="Close video player" autofocus>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="podcast-video-modal__frame">
+        <iframe
+          id="podcast-video-frame"
+          title="I TESTIFY! episode video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+        <div class="podcast-video-modal__loading" id="podcast-video-loading" aria-live="polite" hidden>
+          <img id="podcast-video-poster" alt="" aria-hidden="true" />
+          <div class="podcast-video-modal__loading-status">
+            <span class="podcast-video-modal__spinner" aria-hidden="true"></span>
+            <span id="podcast-video-loading-text">Loading video...</span>
+          </div>
+        </div>
+      </div>
+      <div class="podcast-video-modal__footer">
+        <span>Having trouble playing? Watch on YouTube.</span>
+        <a id="podcast-video-youtube-link" href="https://www.youtube.com/@mediamashariki" target="_blank" rel="noopener noreferrer">
+          Open on YouTube <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Serverless Action Toast Notification -->
   <div id="studio-toast" class="studio-toast" role="status" aria-live="polite" hidden>
     <span class="studio-toast__dot"></span>
