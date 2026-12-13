@@ -22,11 +22,12 @@ This project uses **modular EJS templates** (`views/`) compiled statically via `
 ### Highlighted UI/UX Features
 1. **Interactive Broadcast Switcher Hero:** Live `CAM A` (Cinema Rig), `CAM B` (4K & Dolby Suite), and `CAM C` (Podcast Stage) viewfinder switcher with real-time East Africa Time (`EAT`) telemetry and SMPTE frame counter.
 2. **Dolby & Digital Audio Mastering Console:** Interactive Web Audio API studio reference pad demo paired with live animated equalizer spectrum bars.
-3. **4-Stage Delivery Pipeline:** Interactive *Listen → Plan → Prepare → Get It Done* protocol rail highlighting production deliverables and early-booking advantages.
-4. **5-Division Bento Grid:** One-click `"Add to Project Brief"` buttons that pre-populate the booking configurator.
-5. ***I TESTIFY! podcast* Signature Band:** Full-bleed Broadcast Vermilion (`#EA442A`) section with authentic dual-contrast typography and studio showcase.
-6. **Filterable Institutional Client Matrix:** Dynamic filtering across Corporate, Parliamentary/County Government, NGOs, Healthcare, Law, Academia, and Faith partners.
-7. **Serverless Brief & Lead-Time Configurator:** Calculates pre-production lead-time readiness from the selected target date and dispatches structured briefs (`MMA-...`) via **1-click WhatsApp (`+254 723 340 413`)**, **Email (`hzemirah@gmail.com`)**, **Clipboard**, or **Netlify Forms**.
+3. **Our approach** presents the mission and vision alongside four values that guide each production.
+4. **Services** includes a Contact Us link on each of the five service cards.
+5. **I TESTIFY! podcast** features the highest-numbered episode in a layered player. Episode covers turn toward the centre as visitors swipe or use the carousel controls. Reduced motion disables the 3D effects and automatic scrolling.
+6. **Experience & Partnerships** shows partners in two rows that scroll in opposite directions. Visitors can pause both rows, and those who prefer reduced motion see a stationary list.
+7. **Contact Us** lets visitors describe an issue and open a draft in WhatsApp or their email app for review and sending. The Support Mission button leads here. Contact details come from `siteData.js`.
+8. **Footer** links directly to each service card using its ID in `siteData.js`. It also includes site navigation, social profiles and direct contact options.
 
 ---
 
@@ -47,7 +48,7 @@ media mashariki/
 │   └── partials/                              # Modular EJS UI sections (navbar, hero, about, etc.)
 ├── assets/
 │   ├── css/styles.css                         # Futuristic Broadcast Vermilion & Obsidian design system
-│   ├── js/app.js                              # Client-side interactive UX & serverless brief dispatch
+│   ├── js/app.js                              # Navigation, media controls and animations
 │   ├── images/                                # Vector SVGs & custom 16:9 studio visuals
 │   ├── brand/                                 # Rebrand reference banners (I TESTIFY! podcast)
 │   └── reference-profile/                     # Ordered scans of the 9-page printed booklet

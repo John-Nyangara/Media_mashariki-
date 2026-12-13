@@ -1,14 +1,23 @@
-<section class="section band--black section--clients" id="clients">
+<section class="section band--black section--clients" id="clients" aria-labelledby="partners-heading">
   <div class="container">
-    <div class="section-header reveal-up">
-      <span class="section-index">05 &amp; 06 · EXPERIENCE &amp; PARTNERSHIPS</span>
-      <h2 class="section-title">
-        Trusted by institutions<br />
-        <span class="text-vermilion">across East Africa.</span>
-      </h2>
-      <p class="section-subtitle">
-        Two decades of proven institutional storytelling, broadcast production, and strategic communications across Kenya and the wider region.
-      </p>
+    <div class="section-header partners-intro reveal-up">
+      <div>
+        <span class="section-index">Experience &amp; Partnerships</span>
+        <h2 class="section-title" id="partners-heading">
+          Trusted across<br />
+          <span class="text-vermilion">East Africa.</span>
+        </h2>
+        <p class="section-subtitle">
+          <strong>Since <%= site.company.foundedYear %>,</strong> our team has produced documentaries, covered public events and advised organisations on working with the media.
+        </p>
+      </div>
+      <button class="partner-toggle" type="button" aria-controls="partner-logos" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="partner-toggle__pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+          <path class="partner-toggle__play" d="M4 1.5 14 8 4 14.5Z"/>
+        </svg>
+        <span>Pause scrolling</span>
+      </button>
     </div>
   </div>
 
@@ -19,24 +28,26 @@
       { items: site.clients.slice(midpoint), direction: 'right' }
     ];
   %>
-
-  <!-- Continuous Dual-Row Counter-Scrolling Partner Logo Showcase -->
-  <div class="partner-marquee-stage reveal-up" aria-label="Media Mashariki partner organizations">
-    <% partnerRows.forEach((row, rowIdx) => { %>
+  <div id="partner-logos" class="partner-marquee-stage reveal-up">
+    <% partnerRows.forEach((row) => { %>
       <div class="partner-marquee partner-marquee--<%= row.direction %>">
         <div class="partner-marquee__track">
           <% for (let pass = 0; pass < 2; pass++) { %>
-            <ul class="partner-marquee__group" <%- pass === 1 ? 'aria-hidden="true"' : '' %>>
+            <ul class="partner-marquee__group"<%- pass === 1 ? ' aria-hidden="true"' : '' %>>
               <% row.items.forEach((client) => { %>
-                <li class="partner-logo-pill" title="<%= client.fullName %>">
-                  <div class="partner-logo-pill__media">
+                <% const displayName = client.shortNameOnly ? client.name : client.fullName; %>
+                <li class="partner-logo-pill" title="<%= displayName %>">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
                     <% if (client.logo) { %>
-                      <img src="<%= client.logo %>" alt="<%= pass === 0 ? client.name : '' %>" loading="lazy" decoding="async" />
+                      <img src="<%= client.logo %>" alt="" loading="lazy" decoding="async" />
                     <% } else { %>
-                      <span class="partner-logo-pill__fallback"><%= client.name %></span>
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 9l10-6 10 6H2zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/>
+                      </svg>
                     <% } %>
                   </div>
-                  <span class="partner-logo-pill__name"><%= client.name %></span>
+                  <span class="partner-logo-pill__name"><%= client.logo ? client.name : displayName %></span>
                 </li>
               <% }) %>
             </ul>

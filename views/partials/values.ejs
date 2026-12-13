@@ -1,117 +1,85 @@
-<!-- RED BAND: 02 & 03 · Vision, Mission & Values Delivery Protocol -->
-<section class="section band--red section--values" id="values">
-  <svg class="red-band-wave" viewBox="0 0 1440 180" fill="none" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 95 C 320 20, 620 170, 960 85 C 1180 30, 1320 130, 1440 75" stroke="#140E0B" stroke-opacity="0.12" stroke-width="2.5"/>
-  </svg>
-
-  <div class="container">
-    <div class="section-header reveal-up">
-      <span class="section-index">02 &amp; 03 · VISION, MISSION &amp; VALUES</span>
-      <h2 class="section-title">
-        Prepared to leave<br />
-        <span class="text-accent-contrast">nothing to chance.</span>
-      </h2>
-      <p class="section-subtitle">
-        Guided by a clear corporate vision and our four-stage client engagement protocol—combining diversity-aware consultation, structured planning, early pre-production, and timely delivery.
-      </p>
-    </div>
-
-    <!-- Twin Obsidian Vision & Mission Quote Monoliths -->
-    <div class="vision-mission-grid reveal-up" style="margin-bottom: 34px">
-      <article class="glass-panel vm-card">
-        <div class="vm-card__header">
-          <span class="vm-card__badge">OUR VISION</span>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/></svg>
+<section class="section band--red section--values" id="values" aria-labelledby="approach-title">
+  <div class="container approach">
+    <h2 id="approach-title" class="section-index">Our approach</h2>
+    <div class="approach__purpose">
+      <div class="approach__statement" data-tilt-card>
+        <div class="approach__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+            <path d="M9 22v-8a5 5 0 0 1 5-5h8m20 0h8a5 5 0 0 1 5 5v8m0 20v8a5 5 0 0 1-5 5h-8m-20 0h-8a5 5 0 0 1-5-5v-8"/>
+            <circle cx="32" cy="32" r="14"/>
+            <path d="M32 14v7m0 22v7M14 32h7m22 0h7"/>
+            <circle cx="32" cy="32" r="4" fill="currentColor" stroke="none"/>
+          </svg>
         </div>
-        <p class="vm-card__quote">“<%= site.company.vision %>”</p>
-      </article>
-
-      <article class="glass-panel vm-card vm-card--accent">
-        <div class="vm-card__header">
-          <span class="vm-card__badge">OUR MISSION</span>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <div>
+          <h3>Our mission</h3>
+          <p><%= site.company.mission %></p>
         </div>
-        <p class="vm-card__quote">“<%= site.company.mission %>”</p>
-      </article>
-    </div>
-
-    <!-- Interactive 4-Pillar Workflow Cards + Animated Signal Conduit -->
-    <div class="values-pipeline reveal-up" id="values-pipeline">
-      <div class="values-pipeline__rail" aria-hidden="true">
-        <div class="values-pipeline__fill" id="values-rail-fill"></div>
-        <div class="values-pipeline__pulse"></div>
       </div>
+      <div class="approach__statement" data-tilt-card>
+        <div class="approach__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 32Q32 -4 59 32Q32 68 5 32Z"/>
+            <circle cx="32" cy="32" r="11"/>
+            <path d="M32 5v4m-15 1 2 4m28-4-2 4M32 55v4m-13-9-2 4m28-4 2 4"/>
+            <circle cx="32" cy="32" r="4" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Our vision</h3>
+          <p><%= site.company.vision %></p>
+        </div>
+      </div>
+    </div>
 
-      <!-- Animated SVG Signal-Flow Schematic -->
-      <svg class="values-signal-svg" viewBox="0 0 1200 28" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="0" y1="14" x2="1200" y2="14" stroke="#140E0B" stroke-opacity="0.24" stroke-width="1"/>
-        <line class="signal-dash-line" x1="0" y1="14" x2="1200" y2="14" stroke="#140E0B" stroke-width="2" stroke-dasharray="18 46"/>
-        <circle cx="150" cy="14" r="4.5" fill="#140E0B"/>
-        <circle cx="450" cy="14" r="4.5" fill="#140E0B"/>
-        <circle cx="750" cy="14" r="4.5" fill="#140E0B"/>
-        <circle cx="1050" cy="14" r="4.5" fill="#140E0B"/>
-      </svg>
-
-      <div class="values-grid">
-        <% site.values.forEach((val, idx) => { %>
-          <article
-            class="value-card <%= idx === 0 ? 'is-active' : '' %>"
-            data-value-card
-            data-step-index="<%= idx %>"
-            tabindex="0"
-          >
-            <div class="value-card__top">
-              <span class="value-card__step"><%= val.step %></span>
-              <div class="value-card__icon" aria-hidden="true">
-                <% if (val.icon === 'ear') { %>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>
-                <% } else if (val.icon === 'shield') { %>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                <% } else if (val.icon === 'table') { %>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M8 9h8M8 12h5"/></svg>
-                <% } else { %>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.315 8.685a.98.98 0 0 1 .837-.276c.47.07.802.48.968.925a2.501 2.501 0 1 0 3.214-3.214c-.446-.166-.855-.497-.925-.968a.979.979 0 0 1 .276-.837l1.61-1.61a2.404 2.404 0 0 1 1.705-.707c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
-                <% } %>
-              </div>
+    <div class="approach__values">
+      <h3>Our values</h3>
+      <ol>
+        <%
+          // Centre each waveform bar on the same baseline.
+          const wavePath = (levels) => levels.map((level, i) =>
+            `M${(1 + i * 98 / (levels.length - 1)).toFixed(1)} ${50 - level}v${level * 2}`
+          ).join(' ');
+          const waveform = wavePath([2, 3, 5, 9, 6, 12, 23, 15, 7, 4, 11, 20, 33, 44, 27, 14, 20, 10, 5, 8, 17, 12, 7, 15, 26, 37, 22, 13, 5, 9, 19, 12, 6, 3, 5, 3, 2]);
+          const compactWave = wavePath([3, 8, 18, 30, 14, 8, 19, 42, 24, 10, 17, 6, 2]);
+          site.values.forEach((value, index) => {
+        %>
+          <li data-tilt-card>
+            <div class="approach__icon" aria-hidden="true">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <% if (value.icon === 'headphones') { %>
+                    <path d="M3 15v-3a9 9 0 0 1 18 0v3"/>
+                    <rect x="3" y="12" width="4.5" height="8" rx="2"/>
+                    <rect x="16.5" y="12" width="4.5" height="8" rx="2"/>
+                  <% } else if (value.icon === 'calendar') { %>
+                    <rect x="3" y="5" width="18" height="16" rx="3"/>
+                    <path d="M8 3v4m8-4v4M3 10h18M7.5 14H8m4 0h.5m4 0h.5m-9.5 3.5H8m4 0h.5"/>
+                  <% } else if (value.icon === 'mixer') { %>
+                    <path d="M5 3v8m0 5v5M12 3v3m0 5v10m7-18v10m0 5v3"/>
+                    <circle cx="5" cy="13.5" r="2.5"/>
+                    <circle cx="12" cy="8.5" r="2.5"/>
+                    <circle cx="19" cy="15.5" r="2.5"/>
+                  <% } else if (value.icon === 'check') { %>
+                    <path d="M21.5 11.5V12a9.5 9.5 0 1 1-5.6-8.7M8 11l4 4 10-10"/>
+                  <% } %>
+                </svg>
+              </span>
             </div>
-
-            <span class="value-card__pill"><%= val.title %></span>
-            <h3 class="value-card__subtitle"><%= val.subtitle %></h3>
-            <p class="value-card__desc"><%= val.description %></p>
-
-            <div class="value-card__output">
-              <span class="value-card__output-label">OUTPUT</span>
-              <span><%= val.deliverable %></span>
+            <% if (index < site.values.length - 1) { %>
+              <svg class="approach__signal" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="<%= waveform %>" />
+                <path d="<%= compactWave %>" transform="rotate(90 50 50)" />
+              </svg>
+            <% } %>
+            <div>
+              <h4><%= value.title %></h4>
+              <p><%= value.description %></p>
             </div>
-          </article>
+          </li>
         <% }) %>
-      </div>
-    </div>
-
-    <!-- Early Booking Pro-Tip Banner -->
-    <div class="prep-callout reveal-up">
-      <div class="prep-callout__badge">EARLY BOOKING ADVANTAGE</div>
-      <p class="prep-callout__text">
-        Planning a summit, documentary, or county forum? Booking early unlocks dedicated site reconnaissance, pre-event scripting, and custom multi-camera rigging.
-      </p>
-      <a href="#contact" class="btn btn--primary btn--sm">Check Lead-Time Readiness →</a>
-    </div>
-
-    <!-- Obsidian Studio Capabilities Ticker -->
-    <div class="kinetic-ticker kinetic-ticker--embedded reveal-up" aria-label="Studio Production Capabilities">
-      <div class="kinetic-ticker__track">
-        <% for (let loop = 0; loop < 2; loop++) { %>
-          <div class="kinetic-ticker__group" <%- loop === 1 ? 'aria-hidden="true"' : '' %>>
-            <span>4K MULTI-CAM CINEMA</span><i aria-hidden="true">✦</i>
-            <span>DOLBY &amp; DIGITAL AUDIO MASTERING</span><i aria-hidden="true">✦</i>
-            <span>I TESTIFY! PODCAST</span><i aria-hidden="true">✦</i>
-            <span>IMPACT DOCUMENTARIES</span><i aria-hidden="true">✦</i>
-            <span>LIVE STREAMING &amp; GRAPHICS</span><i aria-hidden="true">✦</i>
-            <span>MEDIA LIAISON &amp; CONSULTANCY</span><i aria-hidden="true">✦</i>
-            <span>ELDORET, KENYA</span><i aria-hidden="true">✦</i>
-          </div>
-        <% } %>
-      </div>
+      </ol>
     </div>
   </div>
 </section>

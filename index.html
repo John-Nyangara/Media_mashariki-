@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=edd8035169" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=7a82f7a21f" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -44,16 +44,16 @@
         <ul class="primary-nav__list">
           <li><a href="#top" class="primary-nav__link is-active" data-nav-link aria-current="location">Home</a></li>
           <li><a href="#pillars" class="primary-nav__link" data-nav-link>Expertise</a></li>
-          <li><a href="#about" class="primary-nav__link" data-nav-link>About</a></li>
+          <li><a href="#impact" class="primary-nav__link" data-nav-link>Our Impact</a></li>
           <li><a href="#values" class="primary-nav__link" data-nav-link>Our approach</a></li>
           <li><a href="#services" class="primary-nav__link" data-nav-link>Services <span class="nav-caret" aria-hidden="true">▾</span></a></li>
           <li><a href="#clients" class="primary-nav__link" data-nav-link>Clients</a></li>
-          <li><a href="#contact" class="primary-nav__link" data-nav-link>Contact</a></li>
+          <li><a href="#contact" class="primary-nav__link" data-nav-link>Contact Us</a></li>
         </ul>
       </nav>
 
       <div class="site-header__actions">
-        <a href="#podcast" class="header-feature-btn" aria-label="I TESTIFY! Podcast">
+        <a href="#podcast" class="header-feature-btn" data-nav-link aria-label="I TESTIFY! Podcast">
           <span class="header-feature-btn__full" aria-hidden="true">I TESTIFY! Podcast</span>
           <span class="header-feature-btn__compact" aria-hidden="true">Podcast</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg>
@@ -79,12 +79,12 @@
     <nav class="container mobile-drawer__inner" aria-label="Mobile Navigation">
       <a href="#top" class="mobile-drawer__link" data-mobile-link>Home</a>
       <a href="#pillars" class="mobile-drawer__link" data-mobile-link>Expertise</a>
-      <a href="#about" class="mobile-drawer__link" data-mobile-link>About</a>
+      <a href="#impact" class="mobile-drawer__link" data-mobile-link>Our Impact</a>
       <a href="#values" class="mobile-drawer__link" data-mobile-link>Our approach</a>
       <a href="#services" class="mobile-drawer__link" data-mobile-link>Services</a>
       <a href="#podcast" class="mobile-drawer__link" data-mobile-link>I TESTIFY! Podcast</a>
       <a href="#clients" class="mobile-drawer__link" data-mobile-link>Clients</a>
-      <a href="#contact" class="btn btn--primary btn--full" data-mobile-link>Book Studio Crew →</a>
+      <a href="#contact" class="btn btn--primary btn--full" data-mobile-link>Contact Us →</a>
     </nav>
   </div>
 
@@ -222,10 +222,8 @@
       </div>
     </div>
 
-    <!-- Floating image story card and scene switcher -->
+    <!-- A strip of five frames from the current page of stories -->
     <aside class="hero-spotlight-card reveal-up" style="--delay: 140ms" aria-label="Hero image story and scene switcher">
-      <div class="hero-spotlight-card__top">
-        <span class="hero-spotlight-card__sparkle" aria-hidden="true">✦</span>
         <div class="hero-scene-picker" role="group" aria-label="Hero story navigation">
           <button type="button" class="hero-scene-page" data-feed-page-prev aria-label="Show previous five stories" title="Previous five stories" disabled>
             <span aria-hidden="true">&lsaquo;</span>
@@ -363,7 +361,6 @@
             <span aria-hidden="true">&rsaquo;</span>
           </button>
         </div>
-      </div>
 
       <p class="hero-spotlight-card__kicker" id="vf-cam-code">MEDIA MENTORSHIP</p>
       <h2 class="hero-spotlight-card__headline" id="vf-headline">Passing the camera forward</h2>
@@ -486,373 +483,261 @@
   </div>
 </section>
 
-    <!-- BLACK BAND: 01 · Heritage, Crew & Dolby Mastering Suite -->
-<section class="section band--black section--about" id="about">
+    <section class="section band--black section--impact" id="impact" aria-labelledby="impact-title">
+  <span id="about" aria-hidden="true"></span>
   <div class="container">
-    <div class="section-header reveal-up">
-      <span class="section-index">01 · HERITAGE &amp; TECHNICAL EDGE</span>
-      <h2 class="section-title">
-        Crisp cinema picture.<br />
-        <span class="text-vermilion">Immersive Dolby sound.</span>
-      </h2>
-      <p class="section-subtitle">
-        Media Mashariki Africa Foundation (MMAF) is a Kenya based not-for-profit foundation established in 2008 as the social arm of Media Mashariki Africa. It seeks to transform the lives and livelihoods of the people of Africa by advancing information literacy through journalism (ICT) to promote an alert and responsive society.
-      </p>
-    </div>
+    <div class="impact-grid">
+      <div class="section-header reveal-up">
+        <span class="section-index">Foundation in action</span>
+        <h2 class="section-title" id="impact-title">Our <span class="text-vermilion">Impact</span></h2>
+        <p class="section-subtitle">Media Mashariki Africa Foundation helps young people in Kenya tell their own stories and brings communities together to discuss local issues through film.</p>
+      </div>
 
-    <div class="about-grid">
-      <!-- Left: Editorial Story Card + 2x2 Architectural Stat Monoliths -->
-      <div class="about-narrative reveal-up">
-        <article class="glass-panel about-story-card">
-          <div class="about-story-card__kicker">
-            <span class="about-story-card__sparkle" aria-hidden="true">✦</span>
-            <span>CRAFT &amp; CREW · REGISTERED 4 JUNE 2009</span>
-          </div>
+      <div class="impact-stories reveal-up">
 
-          <p class="about-story-card__body">
-            Our edge lies in blending bold creativity, precision cinematography, editorial storytelling, and broadcast-grade packaging—engineered inside digital editing and mastering suites delivering crisp picture quality and immersive digital &amp; Dolby audio.
-          </p>
+          <article class="impact-story">
+            <h3>
+              <button type="button" data-impact-story aria-expanded="true"
+                aria-disabled="true" aria-controls="impact-description-0"
+                aria-label="250+ Young people trained">
+                <span class="impact-story__number" aria-hidden="true">250+</span>
+                Young people trained
+                <span class="impact-story__mark" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <p id="impact-description-0">Working alongside a mentor, young people learn to frame a shot, record clear sound and edit their footage into a story they can share.</p>
+          </article>
 
-          <div class="about-story-card__divider" aria-hidden="true"></div>
+          <article class="impact-story">
+            <h3>
+              <button type="button" data-impact-story aria-expanded="false"
+                aria-disabled="false" aria-controls="impact-description-1"
+                aria-label="12 Schools involved">
+                <span class="impact-story__number" aria-hidden="true">12</span>
+                Schools involved
+                <span class="impact-story__mark" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <p id="impact-description-1" hidden>On the school grounds, students interview their peers on camera. They practise asking follow-up questions and give classmates a chance to speak in their own words.</p>
+          </article>
 
-          <h3 class="mini-label">MULTIDISCIPLINARY PRODUCTION CREW</h3>
-          <div class="crew-tags">
+          <article class="impact-story">
+            <h3>
+              <button type="button" data-impact-story aria-expanded="false"
+                aria-disabled="false" aria-controls="impact-description-2"
+                aria-label="40+ Community screenings">
+                <span class="impact-story__number" aria-hidden="true">40+</span>
+                Community screenings
+                <span class="impact-story__mark" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <p id="impact-description-2" hidden>Our mobile cinema brings films to rural and urban neighbourhoods. After a screening, residents compare what they saw with their own experiences and discuss what matters to them.</p>
+          </article>
 
-              <span class="crew-tag">
-                <span class="crew-tag__dot" aria-hidden="true"></span>
-                <span>Directors of Photography (DoPs)</span>
-              </span>
+      </div>
 
-              <span class="crew-tag">
-                <span class="crew-tag__dot" aria-hidden="true"></span>
-                <span>Executive &amp; Field Producers</span>
-              </span>
+      <div class="impact-gallery reveal-up" style="--delay: 120ms">
+        <div class="impact-stack" data-tilt-card aria-live="polite">
 
-              <span class="crew-tag">
-                <span class="crew-tag__dot" aria-hidden="true"></span>
-                <span>Non-Linear Film Editors</span>
-              </span>
+            <figure class="impact-print" data-depth="0" aria-hidden="false">
+              <img src="assets/images/work/hero-camera-training.jpg" alt="A mentor shows two young people how to use a camera outdoors" loading="lazy" decoding="async" />
+              <figcaption>
+                <span>Camera training</span>
+                <span>01 / 03</span>
+              </figcaption>
+            </figure>
 
-              <span class="crew-tag">
-                <span class="crew-tag__dot" aria-hidden="true"></span>
-                <span>Multi-Cam Operators</span>
-              </span>
+            <figure class="impact-print" data-depth="1" aria-hidden="true">
+              <img src="assets/images/work/service-documentary.jpg" alt="A student operates a camera while a classmate speaks in front of it" loading="lazy" decoding="async" />
+              <figcaption>
+                <span>Student interviews</span>
+                <span>02 / 03</span>
+              </figcaption>
+            </figure>
 
-              <span class="crew-tag">
-                <span class="crew-tag__dot" aria-hidden="true"></span>
-                <span>Motion &amp; Print Graphics Designers</span>
-              </span>
-
-              <span class="crew-tag">
-                <span class="crew-tag__dot" aria-hidden="true"></span>
-                <span>Dolby &amp; Digital Audio Engineers</span>
-              </span>
-
-          </div>
-        </article>
-
-        <!-- 4 Architectural Studio Highlight Cards -->
-        <div class="about-metrics-grid" role="list" aria-label="Studio Highlights">
-
-            <article class="metric-chip" role="listitem">
-              <div class="metric-chip__top">
-                <span class="metric-chip__value">2006</span>
-                <span class="metric-chip__idx">01</span>
-              </div>
-              <div class="metric-chip__bottom">
-                <h3 class="metric-chip__label">Year Established</h3>
-                <p class="metric-chip__detail">Registered 4 June 2009</p>
-              </div>
-            </article>
-
-            <article class="metric-chip" role="listitem">
-              <div class="metric-chip__top">
-                <span class="metric-chip__value">Dolby</span>
-                <span class="metric-chip__idx">02</span>
-              </div>
-              <div class="metric-chip__bottom">
-                <h3 class="metric-chip__label">Digital Audio Suites</h3>
-                <p class="metric-chip__detail">Cinema picture &amp; sound mastering</p>
-              </div>
-            </article>
-
-            <article class="metric-chip" role="listitem">
-              <div class="metric-chip__top">
-                <span class="metric-chip__value">5</span>
-                <span class="metric-chip__idx">03</span>
-              </div>
-              <div class="metric-chip__bottom">
-                <h3 class="metric-chip__label">Specialist Divisions</h3>
-                <p class="metric-chip__detail">Film, Live, Docs, PR &amp; Mentorship</p>
-              </div>
-            </article>
-
-            <article class="metric-chip" role="listitem">
-              <div class="metric-chip__top">
-                <span class="metric-chip__value">15+</span>
-                <span class="metric-chip__idx">04</span>
-              </div>
-              <div class="metric-chip__bottom">
-                <h3 class="metric-chip__label">Institutional Clients</h3>
-                <p class="metric-chip__detail">Global NGOs, Counties &amp; Corporates</p>
-              </div>
-            </article>
+            <figure class="impact-print" data-depth="2" aria-hidden="true">
+              <img src="assets/images/work/service-media-consultancy.jpg" alt="A camera operator records a roadside conversation with local residents" loading="lazy" decoding="async" />
+              <figcaption>
+                <span>Community outreach</span>
+                <span>03 / 03</span>
+              </figcaption>
+            </figure>
 
         </div>
+        <button class="impact-next" type="button" aria-label="Show next impact story">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </button>
       </div>
+    </div>
 
-      <!-- Right: Post-Production & Dolby Mastering Suite Interactive Console -->
-      <div class="about-console reveal-up" style="--delay: 120ms">
-        <article class="mastering-card">
-          <div class="mastering-card__media">
-            <svg class="aperture-svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-              <circle class="aperture-svg__outer" cx="100" cy="100" r="88" stroke="#EA442A" stroke-width="2.5" stroke-dasharray="22 12 6 12"/>
-              <circle class="aperture-svg__inner" cx="100" cy="100" r="68" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="10 10"/>
-            </svg>
-            <img
-              src="assets/images/work/hero-camera-training.jpg"
-              alt="A camera mentor demonstrates a DSLR to two trainees during an outdoor production session"
-              loading="lazy"
-            />
-            <span class="mastering-card__pill">FIELD PRODUCTION &amp; CAMERA TRAINING</span>
-          </div>
-
-          <div class="mastering-card__deck">
-            <div class="audio-deck-top">
-              <div>
-                <span class="mastering-card__eyebrow">FIELD TO FINAL CUT</span>
-                <h3 class="mastering-card__title">A crew for every production</h3>
-                <p class="mastering-card__desc">Our team takes stories from location filming through editorial finishing and immersive sound for broadcast and screen.</p>
-              </div>
-              <button
-                type="button"
-                class="audio-demo-btn"
-                id="audio-tone-toggle"
-                aria-pressed="false"
-                title="Test Web Audio Studio Reference Chord"
-              >
-                <span class="audio-demo-btn__icon" id="audio-btn-icon">▶</span>
-                <span id="audio-btn-label">Test Studio Reference</span>
-              </button>
-            </div>
-
-            <!-- 60fps HTML5 Canvas Dolby Oscilloscope -->
-            <div class="oscilloscope-wrap" id="eq-visualizer">
-              <canvas id="dolby-waveform-canvas" class="oscilloscope-canvas" width="560" height="84" aria-hidden="true"></canvas>
-              <span class="oscilloscope-label" aria-hidden="true">24-BIT / 48KHZ · PHASE COHERENT</span>
-            </div>
-          </div>
-        </article>
+    <div class="impact-audio reveal-up">
+      <div>
+        <h3>Before the first question</h3>
+        <p>A sound check helps student reporters catch problems before an interview. Play a short chord to check your speakers or headphones.</p>
       </div>
+      <div class="oscilloscope-wrap" id="eq-visualizer">
+        <canvas id="dolby-waveform-canvas" class="oscilloscope-canvas" width="560" height="112" aria-hidden="true"></canvas>
+      </div>
+      <button type="button" class="audio-demo-btn" id="audio-tone-toggle" aria-pressed="false">
+        <span id="audio-btn-icon" aria-hidden="true">▶</span>
+        <span id="audio-btn-label">Play sound check</span>
+      </button>
     </div>
   </div>
 </section>
 
-    <!-- RED BAND: 02 & 03 · Vision, Mission & Values Delivery Protocol -->
-<section class="section band--red section--values" id="values">
-  <svg class="red-band-wave" viewBox="0 0 1440 180" fill="none" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 95 C 320 20, 620 170, 960 85 C 1180 30, 1320 130, 1440 75" stroke="#140E0B" stroke-opacity="0.12" stroke-width="2.5"/>
-  </svg>
-
-  <div class="container">
-    <div class="section-header reveal-up">
-      <span class="section-index">02 &amp; 03 · VISION, MISSION &amp; VALUES</span>
-      <h2 class="section-title">
-        Prepared to leave<br />
-        <span class="text-accent-contrast">nothing to chance.</span>
-      </h2>
-      <p class="section-subtitle">
-        Guided by a clear corporate vision and our four-stage client engagement protocol—combining diversity-aware consultation, structured planning, early pre-production, and timely delivery.
-      </p>
-    </div>
-
-    <!-- Twin Obsidian Vision & Mission Quote Monoliths -->
-    <div class="vision-mission-grid reveal-up" style="margin-bottom: 34px">
-      <article class="glass-panel vm-card">
-        <div class="vm-card__header">
-          <span class="vm-card__badge">OUR VISION</span>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/></svg>
+    <section class="section band--red section--values" id="values" aria-labelledby="approach-title">
+  <div class="container approach">
+    <h2 id="approach-title" class="section-index">Our approach</h2>
+    <div class="approach__purpose">
+      <div class="approach__statement" data-tilt-card>
+        <div class="approach__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+            <path d="M9 22v-8a5 5 0 0 1 5-5h8m20 0h8a5 5 0 0 1 5 5v8m0 20v8a5 5 0 0 1-5 5h-8m-20 0h-8a5 5 0 0 1-5-5v-8"/>
+            <circle cx="32" cy="32" r="14"/>
+            <path d="M32 14v7m0 22v7M14 32h7m22 0h7"/>
+            <circle cx="32" cy="32" r="4" fill="currentColor" stroke="none"/>
+          </svg>
         </div>
-        <p class="vm-card__quote">“To be the preferred corporate communications expert of choice.”</p>
-      </article>
-
-      <article class="glass-panel vm-card vm-card--accent">
-        <div class="vm-card__header">
-          <span class="vm-card__badge">OUR MISSION</span>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <div>
+          <h3>Our mission</h3>
+          <p>To provide unmatched services to all our clients.</p>
         </div>
-        <p class="vm-card__quote">“To provide unmatched services to all our clients.”</p>
-      </article>
-    </div>
-
-    <!-- Interactive 4-Pillar Workflow Cards + Animated Signal Conduit -->
-    <div class="values-pipeline reveal-up" id="values-pipeline">
-      <div class="values-pipeline__rail" aria-hidden="true">
-        <div class="values-pipeline__fill" id="values-rail-fill"></div>
-        <div class="values-pipeline__pulse"></div>
       </div>
-
-      <!-- Animated SVG Signal-Flow Schematic -->
-      <svg class="values-signal-svg" viewBox="0 0 1200 28" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="0" y1="14" x2="1200" y2="14" stroke="#140E0B" stroke-opacity="0.24" stroke-width="1"/>
-        <line class="signal-dash-line" x1="0" y1="14" x2="1200" y2="14" stroke="#140E0B" stroke-width="2" stroke-dasharray="18 46"/>
-        <circle cx="150" cy="14" r="4.5" fill="#140E0B"/>
-        <circle cx="450" cy="14" r="4.5" fill="#140E0B"/>
-        <circle cx="750" cy="14" r="4.5" fill="#140E0B"/>
-        <circle cx="1050" cy="14" r="4.5" fill="#140E0B"/>
-      </svg>
-
-      <div class="values-grid">
-
-          <article
-            class="value-card is-active"
-            data-value-card
-            data-step-index="0"
-            tabindex="0"
-          >
-            <div class="value-card__top">
-              <span class="value-card__step">01</span>
-              <div class="value-card__icon" aria-hidden="true">
-
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>
-
-              </div>
-            </div>
-
-            <span class="value-card__pill">Listen</span>
-            <h3 class="value-card__subtitle">Discovery &amp; Advisory</h3>
-            <p class="value-card__desc">We believe in the uniqueness of our clients and how to work with such diversity. We also offer strategic, professional communications advice right where needed.</p>
-
-            <div class="value-card__output">
-              <span class="value-card__output-label">OUTPUT</span>
-              <span>Client Brief &amp; Strategic Alignment</span>
-            </div>
-          </article>
-
-          <article
-            class="value-card "
-            data-value-card
-            data-step-index="1"
-            tabindex="0"
-          >
-            <div class="value-card__top">
-              <span class="value-card__step">02</span>
-              <div class="value-card__icon" aria-hidden="true">
-
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-
-              </div>
-            </div>
-
-            <span class="value-card__pill">Plan</span>
-            <h3 class="value-card__subtitle">Objective Architecture</h3>
-            <p class="value-card__desc">Having taken time to understand our client’s needs, we ensure every element is in place to realize the set objectives through regular meetings and constant communication.</p>
-
-            <div class="value-card__output">
-              <span class="value-card__output-label">OUTPUT</span>
-              <span>Production Script, Run-of-Show &amp; Milestones</span>
-            </div>
-          </article>
-
-          <article
-            class="value-card "
-            data-value-card
-            data-step-index="2"
-            tabindex="0"
-          >
-            <div class="value-card__top">
-              <span class="value-card__step">03</span>
-              <div class="value-card__icon" aria-hidden="true">
-
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M8 9h8M8 12h5"/></svg>
-
-              </div>
-            </div>
-
-            <span class="value-card__pill">Prepare</span>
-            <h3 class="value-card__subtitle">Zero-Chance Pre-Production</h3>
-            <p class="value-card__desc">The longer the lead time you give us by early booking, the stronger the documentation process becomes—enabling our technical crew to leave nothing to chance.</p>
-
-            <div class="value-card__output">
-              <span class="value-card__output-label">OUTPUT</span>
-              <span>Crew Call Sheets, Gear Rigging &amp; Site Recce</span>
-            </div>
-          </article>
-
-          <article
-            class="value-card "
-            data-value-card
-            data-step-index="3"
-            tabindex="0"
-          >
-            <div class="value-card__top">
-              <span class="value-card__step">04</span>
-              <div class="value-card__icon" aria-hidden="true">
-
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.315 8.685a.98.98 0 0 1 .837-.276c.47.07.802.48.968.925a2.501 2.501 0 1 0 3.214-3.214c-.446-.166-.855-.497-.925-.968a.979.979 0 0 1 .276-.837l1.61-1.61a2.404 2.404 0 0 1 1.705-.707c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
-
-              </div>
-            </div>
-
-            <span class="value-card__pill">Get It Done</span>
-            <h3 class="value-card__subtitle">Precision Execution &amp; Mastering</h3>
-            <p class="value-card__desc">Our ever-growing list of esteemed clientele knows this too well. We are committed to efficiency, timely production of assignments, and unrelenting passion for our craft.</p>
-
-            <div class="value-card__output">
-              <span class="value-card__output-label">OUTPUT</span>
-              <span>Mastered Broadcast, Dolby Audio &amp; Print Delivery</span>
-            </div>
-          </article>
-
+      <div class="approach__statement" data-tilt-card>
+        <div class="approach__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 32Q32 -4 59 32Q32 68 5 32Z"/>
+            <circle cx="32" cy="32" r="11"/>
+            <path d="M32 5v4m-15 1 2 4m28-4-2 4M32 55v4m-13-9-2 4m28-4 2 4"/>
+            <circle cx="32" cy="32" r="4" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Our vision</h3>
+          <p>To Be a Household Name in Media Services.</p>
+        </div>
       </div>
     </div>
 
-    <!-- Early Booking Pro-Tip Banner -->
-    <div class="prep-callout reveal-up">
-      <div class="prep-callout__badge">EARLY BOOKING ADVANTAGE</div>
-      <p class="prep-callout__text">
-        Planning a summit, documentary, or county forum? Booking early unlocks dedicated site reconnaissance, pre-event scripting, and custom multi-camera rigging.
-      </p>
-      <a href="#contact" class="btn btn--primary btn--sm">Check Lead-Time Readiness →</a>
-    </div>
+    <div class="approach__values">
+      <h3>Our values</h3>
+      <ol>
 
-    <!-- Obsidian Studio Capabilities Ticker -->
-    <div class="kinetic-ticker kinetic-ticker--embedded reveal-up" aria-label="Studio Production Capabilities">
-      <div class="kinetic-ticker__track">
+          <li data-tilt-card>
+            <div class="approach__icon" aria-hidden="true">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
 
-          <div class="kinetic-ticker__group" >
-            <span>4K MULTI-CAM CINEMA</span><i aria-hidden="true">✦</i>
-            <span>DOLBY &amp; DIGITAL AUDIO MASTERING</span><i aria-hidden="true">✦</i>
-            <span>I TESTIFY! PODCAST</span><i aria-hidden="true">✦</i>
-            <span>IMPACT DOCUMENTARIES</span><i aria-hidden="true">✦</i>
-            <span>LIVE STREAMING &amp; GRAPHICS</span><i aria-hidden="true">✦</i>
-            <span>MEDIA LIAISON &amp; CONSULTANCY</span><i aria-hidden="true">✦</i>
-            <span>ELDORET, KENYA</span><i aria-hidden="true">✦</i>
-          </div>
+                    <path d="M3 15v-3a9 9 0 0 1 18 0v3"/>
+                    <rect x="3" y="12" width="4.5" height="8" rx="2"/>
+                    <rect x="16.5" y="12" width="4.5" height="8" rx="2"/>
 
-          <div class="kinetic-ticker__group" aria-hidden="true">
-            <span>4K MULTI-CAM CINEMA</span><i aria-hidden="true">✦</i>
-            <span>DOLBY &amp; DIGITAL AUDIO MASTERING</span><i aria-hidden="true">✦</i>
-            <span>I TESTIFY! PODCAST</span><i aria-hidden="true">✦</i>
-            <span>IMPACT DOCUMENTARIES</span><i aria-hidden="true">✦</i>
-            <span>LIVE STREAMING &amp; GRAPHICS</span><i aria-hidden="true">✦</i>
-            <span>MEDIA LIAISON &amp; CONSULTANCY</span><i aria-hidden="true">✦</i>
-            <span>ELDORET, KENYA</span><i aria-hidden="true">✦</i>
-          </div>
+                </svg>
+              </span>
+            </div>
 
-      </div>
+              <svg class="approach__signal" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M1.0 48v4 M3.7 47v6 M6.4 45v10 M9.2 41v18 M11.9 44v12 M14.6 38v24 M17.3 27v46 M20.1 35v30 M22.8 43v14 M25.5 46v8 M28.2 39v22 M30.9 30v40 M33.7 17v66 M36.4 6v88 M39.1 23v54 M41.8 36v28 M44.6 30v40 M47.3 40v20 M50.0 45v10 M52.7 42v16 M55.4 33v34 M58.2 38v24 M60.9 43v14 M63.6 35v30 M66.3 24v52 M69.1 13v74 M71.8 28v44 M74.5 37v26 M77.2 45v10 M79.9 41v18 M82.7 31v38 M85.4 38v24 M88.1 44v12 M90.8 47v6 M93.6 45v10 M96.3 47v6 M99.0 48v4" />
+                <path d="M1.0 47v6 M9.2 42v16 M17.3 32v36 M25.5 20v60 M33.7 36v28 M41.8 42v16 M50.0 31v38 M58.2 8v84 M66.3 26v48 M74.5 40v20 M82.7 33v34 M90.8 44v12 M99.0 48v4" transform="rotate(90 50 50)" />
+              </svg>
+
+            <div>
+              <h4>Listen</h4>
+              <p>We ask who you want to reach and what you want them to remember.</p>
+            </div>
+          </li>
+
+          <li data-tilt-card>
+            <div class="approach__icon" aria-hidden="true">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+
+                    <rect x="3" y="5" width="18" height="16" rx="3"/>
+                    <path d="M8 3v4m8-4v4M3 10h18M7.5 14H8m4 0h.5m4 0h.5m-9.5 3.5H8m4 0h.5"/>
+
+                </svg>
+              </span>
+            </div>
+
+              <svg class="approach__signal" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M1.0 48v4 M3.7 47v6 M6.4 45v10 M9.2 41v18 M11.9 44v12 M14.6 38v24 M17.3 27v46 M20.1 35v30 M22.8 43v14 M25.5 46v8 M28.2 39v22 M30.9 30v40 M33.7 17v66 M36.4 6v88 M39.1 23v54 M41.8 36v28 M44.6 30v40 M47.3 40v20 M50.0 45v10 M52.7 42v16 M55.4 33v34 M58.2 38v24 M60.9 43v14 M63.6 35v30 M66.3 24v52 M69.1 13v74 M71.8 28v44 M74.5 37v26 M77.2 45v10 M79.9 41v18 M82.7 31v38 M85.4 38v24 M88.1 44v12 M90.8 47v6 M93.6 45v10 M96.3 47v6 M99.0 48v4" />
+                <path d="M1.0 47v6 M9.2 42v16 M17.3 32v36 M25.5 20v60 M33.7 36v28 M41.8 42v16 M50.0 31v38 M58.2 8v84 M66.3 26v48 M74.5 40v20 M82.7 33v34 M90.8 44v12 M99.0 48v4" transform="rotate(90 50 50)" />
+              </svg>
+
+            <div>
+              <h4>Plan</h4>
+              <p>Together we agree on the script, schedule and delivery date.</p>
+            </div>
+          </li>
+
+          <li data-tilt-card>
+            <div class="approach__icon" aria-hidden="true">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+
+                    <path d="M5 3v8m0 5v5M12 3v3m0 5v10m7-18v10m0 5v3"/>
+                    <circle cx="5" cy="13.5" r="2.5"/>
+                    <circle cx="12" cy="8.5" r="2.5"/>
+                    <circle cx="19" cy="15.5" r="2.5"/>
+
+                </svg>
+              </span>
+            </div>
+
+              <svg class="approach__signal" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M1.0 48v4 M3.7 47v6 M6.4 45v10 M9.2 41v18 M11.9 44v12 M14.6 38v24 M17.3 27v46 M20.1 35v30 M22.8 43v14 M25.5 46v8 M28.2 39v22 M30.9 30v40 M33.7 17v66 M36.4 6v88 M39.1 23v54 M41.8 36v28 M44.6 30v40 M47.3 40v20 M50.0 45v10 M52.7 42v16 M55.4 33v34 M58.2 38v24 M60.9 43v14 M63.6 35v30 M66.3 24v52 M69.1 13v74 M71.8 28v44 M74.5 37v26 M77.2 45v10 M79.9 41v18 M82.7 31v38 M85.4 38v24 M88.1 44v12 M90.8 47v6 M93.6 45v10 M96.3 47v6 M99.0 48v4" />
+                <path d="M1.0 47v6 M9.2 42v16 M17.3 32v36 M25.5 20v60 M33.7 36v28 M41.8 42v16 M50.0 31v38 M58.2 8v84 M66.3 26v48 M74.5 40v20 M82.7 33v34 M90.8 44v12 M99.0 48v4" transform="rotate(90 50 50)" />
+              </svg>
+
+            <div>
+              <h4>Prepare</h4>
+              <p>Booking early gives us time to scout locations, brief the crew and test our gear.</p>
+            </div>
+          </li>
+
+          <li data-tilt-card>
+            <div class="approach__icon" aria-hidden="true">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+
+                    <path d="M21.5 11.5V12a9.5 9.5 0 1 1-5.6-8.7M8 11l4 4 10-10"/>
+
+                </svg>
+              </span>
+            </div>
+
+            <div>
+              <h4>Get It Done</h4>
+              <p>We deliver your film, audio or print materials on time, ready to share.</p>
+            </div>
+          </li>
+
+      </ol>
     </div>
   </div>
 </section>
 
     <section class="section band--black section--services" id="services">
   <div class="container">
-    <div class="section-header reveal-up">
-      <span class="section-index">03 · SERVICES OFFERED</span>
-      <h2 class="section-title" id="services-title">
-        Five specialist<br />
-        <span class="text-vermilion">production divisions.</span>
-      </h2>
+    <div class="section-header services-intro reveal-up">
+      <div>
+        <span class="section-index">Services offered</span>
+        <h2 class="section-title" id="services-title">
+          Five specialist<br />
+          <span class="text-vermilion">production divisions.</span>
+        </h2>
+        <p class="section-subtitle">
+          Our producers, camera operators, editors and sound engineers work together from the first location shoot to the final cut and Dolby audio mix.
+        </p>
+      </div>
+      <canvas class="cinema-lens" width="480" height="360" aria-hidden="true"></canvas>
     </div>
 
     <div class="services-slider">
@@ -864,58 +749,53 @@
 
       <div class="services-slider__track" id="services-track" role="region" aria-labelledby="services-title" tabindex="0">
 
-          <article class="service-card">
+            <article id="event-coverage" class="service-card" tabindex="-1">
             <h3 class="service-card__title">Event Video Coverage &amp; Photography</h3>
             <p class="service-card__summary">We film and photograph your event, from the speeches to the moments between sessions. You get photos and a highlight video to share with guests and the press.</p>
             <div class="service-card__footer">
-              <button type="button" class="service-select-btn" data-select-service="Events &amp; Photography"
-                aria-label="Add Event Video Coverage &amp; Photography to project brief">
-                Add to Project Brief <span aria-hidden="true">&#8599;</span>
-              </button>
+              <a href="#contact" class="service-select-btn" aria-label="Contact us about Event Video Coverage &amp; Photography">
+                Contact Us <span aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
 
-          <article class="service-card">
+            <article id="online-content-graphics" class="service-card" tabindex="-1">
             <h3 class="service-card__title">Online Content Production, Graphics &amp; Print</h3>
             <p class="service-card__summary">We stream your events live, record podcasts and create videos for social media. We also design brochures, reports and graphics for print or online use.</p>
             <div class="service-card__footer">
-              <button type="button" class="service-select-btn" data-select-service="Digital, Live &amp; Print"
-                aria-label="Add Online Content Production, Graphics &amp; Print to project brief">
-                Add to Project Brief <span aria-hidden="true">&#8599;</span>
-              </button>
+              <a href="#contact" class="service-select-btn" aria-label="Contact us about Online Content Production, Graphics &amp; Print">
+                Contact Us <span aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
 
-          <article class="service-card">
+            <article id="documentary-production" class="service-card" tabindex="-1">
             <h3 class="service-card__title">Documentary Production</h3>
             <p class="service-card__summary">We turn real stories into documentary films. We research the subject, film interviews on location and edit the footage into a story your audience can follow.</p>
             <div class="service-card__footer">
-              <button type="button" class="service-select-btn" data-select-service="Impact Documentaries"
-                aria-label="Add Documentary Production to project brief">
-                Add to Project Brief <span aria-hidden="true">&#8599;</span>
-              </button>
+              <a href="#contact" class="service-select-btn" aria-label="Contact us about Documentary Production">
+                Contact Us <span aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
 
-          <article class="service-card">
+            <article id="media-liaison-consultancy" class="service-card" tabindex="-1">
             <h3 class="service-card__title">Media Liaison &amp; Consultancy Services</h3>
             <p class="service-card__summary">We help your team explain its work to the public. We plan what to say, connect you with journalists and help you prepare for interviews and press briefings.</p>
             <div class="service-card__footer">
-              <button type="button" class="service-select-btn" data-select-service="Media Liaison &amp; PR"
-                aria-label="Add Media Liaison &amp; Consultancy Services to project brief">
-                Add to Project Brief <span aria-hidden="true">&#8599;</span>
-              </button>
+              <a href="#contact" class="service-select-btn" aria-label="Contact us about Media Liaison &amp; Consultancy Services">
+                Contact Us <span aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
 
-          <article class="service-card">
+            <article id="mentorship" class="service-card" tabindex="-1">
             <h3 class="service-card__title">Media Mentorship</h3>
             <p class="service-card__summary">We teach new filmmakers and communications teams how to use cameras, set up lighting, record sound and edit footage. You practise each skill with guidance from a mentor.</p>
             <div class="service-card__footer">
-              <button type="button" class="service-select-btn" data-select-service="Talent Mentorship"
-                aria-label="Add Media Mentorship to project brief">
-                Add to Project Brief <span aria-hidden="true">&#8599;</span>
-              </button>
+              <a href="#contact" class="service-select-btn" aria-label="Contact us about Media Mentorship">
+                Contact Us <span aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
 
@@ -924,739 +804,731 @@
   </div>
 </section>
 
-    <!-- RED BAND: Flagship Broadcast Show — I TESTIFY! Podcast -->
-<section class="section band--red podcast-band" id="podcast">
-  <!-- Animated SVG Broadcast Acoustic Wave Horizon -->
-  <svg class="podcast-wave-bg" viewBox="0 0 1440 220" fill="none" preserveAspectRatio="none" aria-hidden="true">
-    <path class="podcast-wave-path podcast-wave-path--1"
-      d="M0 120 C 240 30, 480 210, 720 110 C 960 10, 1200 190, 1440 100" stroke="#140E0B" stroke-opacity="0.16"
-      stroke-width="3" />
-    <path class="podcast-wave-path podcast-wave-path--2"
-      d="M0 150 C 300 220, 560 20, 860 140 C 1120 230, 1290 50, 1440 130" stroke="#FFFFFF" stroke-opacity="0.22"
-      stroke-width="2" stroke-dasharray="14 10" />
+    <section class="section band--red podcast-band" id="podcast" aria-labelledby="podcast-title">
+
+  <svg class="podcast-wave-bg" viewBox="0 0 1440 240" fill="none" preserveAspectRatio="none" aria-hidden="true">
+
+      <path d="M0 70 C310 280 460 30 770 150 S1210 220 1440 75" stroke="currentColor" />
+
+      <path d="M0 77 C310 280 460 28 770 145 S1210 224 1440 80" stroke="currentColor" />
+
+      <path d="M0 84 C310 280 460 26 770 140 S1210 228 1440 85" stroke="currentColor" />
+
+      <path d="M0 91 C310 280 460 24 770 135 S1210 232 1440 90" stroke="currentColor" />
+
+      <path d="M0 98 C310 280 460 22 770 130 S1210 236 1440 95" stroke="currentColor" />
+
+      <path d="M0 105 C310 280 460 20 770 125 S1210 240 1440 100" stroke="currentColor" />
+
+      <path d="M0 112 C310 280 460 18 770 120 S1210 244 1440 105" stroke="currentColor" />
+
+      <path d="M0 119 C310 280 460 16 770 115 S1210 248 1440 110" stroke="currentColor" />
+
+      <path d="M0 126 C310 280 460 14 770 110 S1210 252 1440 115" stroke="currentColor" />
+
+      <path d="M0 133 C310 280 460 12 770 105 S1210 256 1440 120" stroke="currentColor" />
+
+      <path d="M0 140 C310 280 460 10 770 100 S1210 260 1440 125" stroke="currentColor" />
+
+      <path d="M0 147 C310 280 460 8 770 95 S1210 264 1440 130" stroke="currentColor" />
+
+      <path d="M0 154 C310 280 460 6 770 90 S1210 268 1440 135" stroke="currentColor" />
+
+      <path d="M0 161 C310 280 460 4 770 85 S1210 272 1440 140" stroke="currentColor" />
+
+      <path d="M0 168 C310 280 460 2 770 80 S1210 276 1440 145" stroke="currentColor" />
+
+      <path d="M0 175 C310 280 460 0 770 75 S1210 280 1440 150" stroke="currentColor" />
+
+      <path d="M0 182 C310 280 460 -2 770 70 S1210 284 1440 155" stroke="currentColor" />
+
+      <path d="M0 189 C310 280 460 -4 770 65 S1210 288 1440 160" stroke="currentColor" />
+
   </svg>
 
   <div class="container">
     <div class="podcast-band__grid">
-      <!-- Left: Exact Rebrand Wordmark Lockup & Show Story -->
-      <div class="podcast-band__content reveal-up">
-        <span class="podcast-live-chip">
-          <span class="podcast-live-chip__radar" aria-hidden="true"></span>
-          <span class="podcast-live-chip__dot" aria-hidden="true"></span>
-          FLAGSHIP ORIGINAL PRODUCTION
-        </span>
-
-        <!-- Authentic Typographic Lockup Matching Bottom Banner -->
-        <h2 class="podcast-lockup" aria-label="I TESTIFY! podcast">
-          <span class="podcast-lockup__i">I</span>
-          <span class="podcast-lockup__testify">TESTIFY</span><span class="podcast-lockup__bang">!</span>
+      <div class="podcast-band__content">
+        <span class="section-index">Media Mashariki presents</span>
+        <h2 class="podcast-lockup" id="podcast-title" aria-label="I TESTIFY! podcast">
+          <span class="podcast-lockup__name"><span>I</span> TESTIFY<span>!</span></span>
           <span class="podcast-lockup__script">podcast</span>
         </h2>
-
-        <p class="podcast-band__tagline">
-          Real Voices. Transformative Stories. Broadcast from East Africa.
-        </p>
-        <p class="podcast-band__desc">
-          Produced and published by Media Mashariki Africa, TESTIFY Podcast brings together leaders, changemakers, professionals, and everyday voices sharing powerful lived experiences. Stories we resonate with.
-        </p>
-
-        <!-- <ul class="podcast-highlights">
-
-            <li>
-              <span class="podcast-highlights__bullet" aria-hidden="true">✦</span>
-              <span>
-                Multi-camera cinema studio &amp; field episodes
-              </span>
-            </li>
-
-            <li>
-              <span class="podcast-highlights__bullet" aria-hidden="true">✦</span>
-              <span>
-                Mastered in Media Mashariki Dolby/digital suites
-              </span>
-            </li>
-
-            <li>
-              <span class="podcast-highlights__bullet" aria-hidden="true">✦</span>
-              <span>
-                Streaming on YouTube (@mediamashariki) &amp; social channels
-              </span>
-            </li>
-
-        </ul> -->
-
+        <p class="podcast-band__desc">Guests from across East Africa share the moments that changed their lives and what happened next.</p>
         <div class="podcast-band__actions">
-          <a href="https://www.youtube.com/@mediamashariki" target="_blank" rel="noopener noreferrer"
-            class="btn btn--obsidian btn--lg">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+          <a href="https://www.youtube.com/@mediamashariki" target="_blank" rel="noopener noreferrer" class="btn btn--obsidian btn--lg" aria-label="Watch I TESTIFY! on YouTube">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/>
             </svg>
-            <span>Watch on YouTube (@mediamashariki)</span>
+            YouTube
           </a>
-
-          <button type="button" class="btn btn--white-outline btn--lg" data-select-service="Digital, Live & Print">
-            Produce Your Own Podcast →
-          </button>
+          <a href="#contact" class="podcast-contact">Start a podcast <span aria-hidden="true">→</span></a>
         </div>
       </div>
 
-      <!-- Right: Studio Stage Visual + Community Voices Strip -->
-      <div class="podcast-band__visual reveal-up" style="--delay: 120ms">
-        <div class="podcast-stage-card">
-          <div class="podcast-stage-card__img-wrap">
-            <img src="assets/images/podcast-studio.jpg" alt="I TESTIFY! multi-camera broadcast podcast studio stage"
-              loading="lazy" />
-            <div class="podcast-stage-card__overlay">
-              <div class="broadcast-lower-third">
-                <span class="broadcast-lower-third__live">ON AIR</span>
-                <span class="broadcast-lower-third__ticker">I TESTIFY! PODCAST · STREAMING IN 4K</span>
-              </div>
-              <span class="podcast-ep-audio">24-BIT / 48KHZ</span>
-            </div>
-          </div>
 
-          <!-- Panoramic Guest Banner Reference -->
-          <div class="podcast-guests-strip">
-            <img src="assets/brand/i-testify-podcast-full-reference.jpg"
-              alt="Featured guests and voices on the I TESTIFY! podcast by Media Mashariki Africa" loading="lazy" />
-          </div>
-        </div>
-      </div>
+        <a class="podcast-feature" data-tilt-card href="https://youtu.be/pDpP1-9ksuQ" target="_blank" rel="noopener noreferrer"
+          data-video-title="Episode 43 · Scott G" data-video-poster="assets/images/podcast/episode-43-scott-g.jpeg"
+          aria-label="Watch Episode 43 · Scott G">
+          <span class="podcast-feature__scene">
+            <img src="assets/images/podcast-studio.jpg" width="1280" height="720" alt="" loading="lazy" />
+            <span class="podcast-feature__label">Featured episode</span>
+            <span class="podcast-feature__caption">
+              <span class="podcast-play" aria-hidden="true"></span>
+              <span>
+                <span class="podcast-episode-number">Episode 43</span>
+                <strong>Scott G</strong>
+              </span>
+              <svg viewBox="0 0 144 40" width="144" height="40" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-width="2.5">
+
+                  <path d="M2 18v4"/>
+
+                  <path d="M7 16v8"/>
+
+                  <path d="M12 12v16"/>
+
+                  <path d="M17 15v10"/>
+
+                  <path d="M22 8v24"/>
+
+                  <path d="M27 2v36"/>
+
+                  <path d="M32 9v22"/>
+
+                  <path d="M37 16v8"/>
+
+                  <path d="M42 13v14"/>
+
+                  <path d="M47 6v28"/>
+
+                  <path d="M52 12v16"/>
+
+                  <path d="M57 17v6"/>
+
+                  <path d="M62 10v20"/>
+
+                  <path d="M67 14v12"/>
+
+                  <path d="M72 6v28"/>
+
+                  <path d="M77 11v18"/>
+
+                  <path d="M82 16v8"/>
+
+                  <path d="M87 13v14"/>
+
+                  <path d="M92 8v24"/>
+
+                  <path d="M97 3v34"/>
+
+                  <path d="M102 11v18"/>
+
+                  <path d="M107 16v8"/>
+
+                  <path d="M112 13v14"/>
+
+                  <path d="M117 7v26"/>
+
+                  <path d="M122 12v16"/>
+
+                  <path d="M127 16v8"/>
+
+                  <path d="M132 14v12"/>
+
+                  <path d="M137 17v6"/>
+
+                  <path d="M142 19v2"/>
+
+              </svg>
+            </span>
+          </span>
+        </a>
+
     </div>
 
-    <div class="podcast-episodes">
-      <div class="podcast-episodes__header">
-        <div>
-          <span class="podcast-episodes__eyebrow">REAL PEOPLE. REAL STORIES.</span>
-          <h3 class="podcast-episodes__title">I TESTIFY! episodes</h3>
-        </div>
-        <div class="podcast-episodes__controls">
-          <div class="podcast-episodes__nav" aria-label="Episode slider controls">
-            <button type="button" class="podcast-nav-btn" data-podcast-prev aria-label="Previous episodes">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m15 18-6-6 6-6" />
+
+      <div class="podcast-episodes">
+        <div class="podcast-episodes__header">
+          <h3 id="episodes-title">More episodes</h3>
+          <div class="podcast-episodes__controls" hidden>
+            <button type="button" data-podcast-prev aria-controls="podcast-episodes-rail" aria-label="Previous episodes">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" data-podcast-rotation aria-controls="podcast-episodes-rail" aria-label="Pause slideshow">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path class="podcast-pause-icon" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+                <path class="podcast-play-icon" d="M4 1.5 14 8 4 14.5Z"/>
               </svg>
             </button>
-            <button type="button" class="podcast-nav-btn" data-podcast-next aria-label="Next episodes">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
+            <button type="button" data-podcast-next aria-controls="podcast-episodes-rail" aria-label="Next episodes">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           </div>
-          <a class="podcast-episodes__browse" href="https://www.youtube.com/@mediamashariki" target="_blank"
-            rel="noopener noreferrer">
-            Browse the YouTube channel <span aria-hidden="true">&#8599;</span>
-          </a>
+        </div>
+
+        <div class="podcast-episodes__rail" id="podcast-episodes-rail" role="region" aria-roledescription="carousel" aria-labelledby="episodes-title" tabindex="0">
+
+            <a class="podcast-episode-card" href="https://youtu.be/I-QCEZtz8Ck" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 42 · Linder Aluoch" aria-label="Watch Episode 42 · Linder Aluoch">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-42-linder-aluoch.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 42</span>
+                  <strong>Linder Aluoch</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/hLlR2dKuPTE" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 41 · Simon Rose" aria-label="Watch Episode 41 · Simon Rose">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-41-simon-rose.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 41</span>
+                  <strong>Simon Rose</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/PeM0YIRxc6c" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 40 · Dad Enosh · Redigging the Wells" aria-label="Watch Episode 40 · Dad Enosh · Redigging the Wells">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-40-dad-enosh.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 40</span>
+                  <strong>Redigging the Wells</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/OFKTwLbGmNo" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 39 · Dad Enosh · Christians Who Do Not Know Christ" aria-label="Watch Episode 39 · Dad Enosh · Christians Who Do Not Know Christ">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-39-dad-enosh.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 39</span>
+                  <strong>Christians Who Do Not Know Christ</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/skRnGq6F3PQ" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 38 · Gloria Anai" aria-label="Watch Episode 38 · Gloria Anai">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-38-gloria-anai.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 38</span>
+                  <strong>Gloria Anai</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/l8dRK0N-Vqw" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 37 · Sharon Mwaniki" aria-label="Watch Episode 37 · Sharon Mwaniki">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-37-sharon-mwaniki.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 37</span>
+                  <strong>Sharon Mwaniki</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/4Hj4aTJBDek" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 36 · Sube Yuri" aria-label="Watch Episode 36 · Sube Yuri">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-36-sube-yuri.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 36</span>
+                  <strong>Sube Yuri</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/6q-V9tuyLMg" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 35 · Mercy Omondi" aria-label="Watch Episode 35 · Mercy Omondi">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-35-mercy-omondi.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 35</span>
+                  <strong>Mercy Omondi</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/-jyCG-1804s" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 34 · Zak Kariuki" aria-label="Watch Episode 34 · Zak Kariuki">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-34-zak-kariuki.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 34</span>
+                  <strong>Zak Kariuki</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/8EWQEsFF_YY" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 33 · Gramford Mutuka" aria-label="Watch Episode 33 · Gramford Mutuka">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-33-gramford-mutuka.jpg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 33</span>
+                  <strong>Gramford Mutuka</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/6SRhi-QwKCc" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 32 · Nancy Karanja" aria-label="Watch Episode 32 · Nancy Karanja">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-32-nancy-karanja.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 32</span>
+                  <strong>Nancy Karanja</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/m8iR2iEpr1w" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 31 · Elphas Imosi" aria-label="Watch Episode 31 · Elphas Imosi">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-31-elphas-imosi.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 31</span>
+                  <strong>Elphas Imosi</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/7VrQKqG2Aww" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 30 · Alex Precious" aria-label="Watch Episode 30 · Alex Precious">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-30-alex-precious.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 30</span>
+                  <strong>Alex Precious</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/UEtzEQsfzCM" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 29 · Jecinta Omondi" aria-label="Watch Episode 29 · Jecinta Omondi">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-29-jecinta-omondi.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 29</span>
+                  <strong>Jecinta Omondi</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/HZw5nJfsX9s" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 28 · Bozvel" aria-label="Watch Episode 28 · Bozvel">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-28-bozvel.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 28</span>
+                  <strong>Bozvel</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/UytYgvOipDo" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 27 · Jorim Okello" aria-label="Watch Episode 27 · Jorim Okello">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-27-jorim-okello.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 27</span>
+                  <strong>Jorim Okello</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/JktZJXFlmIU" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 25 · Alex Fernandes" aria-label="Watch Episode 25 · Alex Fernandes">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-25-alex-fernandes.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 25</span>
+                  <strong>Alex Fernandes</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/cDpCgGQKB1g" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 24 · Dorcas NN" aria-label="Watch Episode 24 · Dorcas NN">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-24-dorcas-nn.jpg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 24</span>
+                  <strong>Dorcas NN</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/SPo13PpzCBU" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 23 · Enock Kirui" aria-label="Watch Episode 23 · Enock Kirui">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-23-enock-kirui.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 23</span>
+                  <strong>Enock Kirui</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/sGQvfLrTvOQ" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 22 · Christabel Aduma" aria-label="Watch Episode 22 · Christabel Aduma">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-22-christabel-aduma.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 22</span>
+                  <strong>Christabel Aduma</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/HGl1WQBkqC0" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 21 · Jesse Oliver" aria-label="Watch Episode 21 · Jesse Oliver">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-21-jesse-oliver.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 21</span>
+                  <strong>Jesse Oliver</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/GY9dvHsZD6w" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 20 · Christabel Aduma" aria-label="Watch Episode 20 · Christabel Aduma">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-20-christabel-aduma.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 20</span>
+                  <strong>Christabel Aduma</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/L36x7OIITdw" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 19 · Calvin Obura" aria-label="Watch Episode 19 · Calvin Obura">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-19-calvin-obura.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 19</span>
+                  <strong>Calvin Obura</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/_UUpl8JYcoE" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 18 · Tom Okusi" aria-label="Watch Episode 18 · Tom Okusi">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-18-tom-okusi.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 18</span>
+                  <strong>Tom Okusi</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/9jAr80o2RtY" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 17 · Jane Wafula" aria-label="Watch Episode 17 · Jane Wafula">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-17-jane-wafula.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 17</span>
+                  <strong>Jane Wafula</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/6MJr_MKbsxM" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 16 · Jane Wafula" aria-label="Watch Episode 16 · Jane Wafula">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-16-jane-wafula.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 16</span>
+                  <strong>Jane Wafula</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/VYxH92_yDeU" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 15 · Sera Muindi" aria-label="Watch Episode 15 · Sera Muindi">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-15-sera-muindi.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 15</span>
+                  <strong>Sera Muindi</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/auI9zzwU6PM" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 14 · Heart Mukele" aria-label="Watch Episode 14 · Heart Mukele">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-14-heart-mukele.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 14</span>
+                  <strong>Heart Mukele</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/ldHeodYDr28" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 12 · Irene Sambuli" aria-label="Watch Episode 12 · Irene Sambuli">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-12-irene-sambuli.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 12</span>
+                  <strong>Irene Sambuli</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/zo_EIkNMPIs" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 11 · Olero Jebet" aria-label="Watch Episode 11 · Olero Jebet">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-11-olero-jebet.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 11</span>
+                  <strong>Olero Jebet</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/-7cGc6xYOT4" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 10 · Pancras Ngira" aria-label="Watch Episode 10 · Pancras Ngira">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-10-pancras-ngira.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 10</span>
+                  <strong>Pancras Ngira</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/qTs7kjebgbA" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 9 · Ochi Praize" aria-label="Watch Episode 9 · Ochi Praize">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-09-ochi-praize.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 9</span>
+                  <strong>Ochi Praize</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/slHRE-lkxAs" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 8 · Mycall Amani" aria-label="Watch Episode 8 · Mycall Amani">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-08-mycall-amani.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 8</span>
+                  <strong>Mycall Amani</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/lvEL05R06Y0" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 7 · Ethel Tanecia Harrup" aria-label="Watch Episode 7 · Ethel Tanecia Harrup">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-07-ethel-tanecia-harrup.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 7</span>
+                  <strong>Ethel Tanecia Harrup</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/IDEcoXMVUqE" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 6 · Owino Oloo" aria-label="Watch Episode 6 · Owino Oloo">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-06-owino-oloo.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 6</span>
+                  <strong>Owino Oloo</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/SweS7oLo2lk" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 4 · Cleophas Myelele" aria-label="Watch Episode 4 · Cleophas Myelele">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-04-cleophas-myelele.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 4</span>
+                  <strong>Cleophas Myelele</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/NvhNNu_BGU0" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 3 · Ibra and Christabel" aria-label="Watch Episode 3 · Ibra and Christabel">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-03-ibra-and-christabel.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 3</span>
+                  <strong>Ibra and Christabel</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/Fdi2Ezt3cFQ" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 1 · Ian Sigei" aria-label="Watch Episode 1 · Ian Sigei">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-01-ian-sigei.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 1</span>
+                  <strong>Ian Sigei</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Full-Viewport Field-of-View YouTube Episode Showcase (Outside .container to prevent narrow clipping) -->
-  <div class="podcast-episodes__stage">
-    <div class="podcast-episodes__rail" id="podcast-episodes-rail" role="region" aria-roledescription="carousel"
-      aria-label="I TESTIFY! episode thumbnails">
-
-        <a class="podcast-episode-card" href="https://youtu.be/Fdi2Ezt3cFQ" data-video-title="Episode 1: Ian Sigei" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 1: Ian Sigei">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-01-ian-sigei.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 01</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 1</span>
-            <span class="podcast-episode-card__guest">Ian Sigei</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/NvhNNu_BGU0" data-video-title="Episode 3: Ibra and Christabel" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 3: Ibra and Christabel">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-03-ibra-and-christabel.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 03</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 3</span>
-            <span class="podcast-episode-card__guest">Ibra and Christabel</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/SweS7oLo2lk" data-video-title="Episode 4: Cleophas Myelele" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 4: Cleophas Myelele">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-04-cleophas-myelele.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 04</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 4</span>
-            <span class="podcast-episode-card__guest">Cleophas Myelele</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/IDEcoXMVUqE" data-video-title="Episode 6: Owino Oloo" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 6: Owino Oloo">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-06-owino-oloo.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 06</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 6</span>
-            <span class="podcast-episode-card__guest">Owino Oloo</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/lvEL05R06Y0" data-video-title="Episode 7: Ethel Tanecia Harrup" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 7: Ethel Tanecia Harrup">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-07-ethel-tanecia-harrup.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 07</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 7</span>
-            <span class="podcast-episode-card__guest">Ethel Tanecia Harrup</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/slHRE-lkxAs" data-video-title="Episode 8: Mycall Amani" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 8: Mycall Amani">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-08-mycall-amani.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 08</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 8</span>
-            <span class="podcast-episode-card__guest">Mycall Amani</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/qTs7kjebgbA" data-video-title="Episode 9: Ochi Praize" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 9: Ochi Praize">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-09-ochi-praize.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 09</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 9</span>
-            <span class="podcast-episode-card__guest">Ochi Praize</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/-7cGc6xYOT4" data-video-title="Episode 10: Pancras Ngira" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 10: Pancras Ngira">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-10-pancras-ngira.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 10</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 10</span>
-            <span class="podcast-episode-card__guest">Pancras Ngira</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/zo_EIkNMPIs" data-video-title="Episode 11: Olero Jebet" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 11: Olero Jebet">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-11-olero-jebet.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 11</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 11</span>
-            <span class="podcast-episode-card__guest">Olero Jebet</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/ldHeodYDr28" data-video-title="Episode 12: Irene Sambuli" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 12: Irene Sambuli">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-12-irene-sambuli.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 12</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 12</span>
-            <span class="podcast-episode-card__guest">Irene Sambuli</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/auI9zzwU6PM" data-video-title="Episode 14: Heart Mukele" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 14: Heart Mukele">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-14-heart-mukele.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 14</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 14</span>
-            <span class="podcast-episode-card__guest">Heart Mukele</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/VYxH92_yDeU" data-video-title="Episode 15: Sera Muindi" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 15: Sera Muindi">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-15-sera-muindi.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 15</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 15</span>
-            <span class="podcast-episode-card__guest">Sera Muindi</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/6MJr_MKbsxM" data-video-title="Episode 16: Jane Wafula" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 16: Jane Wafula">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-16-jane-wafula.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 16</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 16</span>
-            <span class="podcast-episode-card__guest">Jane Wafula</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/9jAr80o2RtY" data-video-title="Episode 17: Jane Wafula" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 17: Jane Wafula">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-17-jane-wafula.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 17</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 17</span>
-            <span class="podcast-episode-card__guest">Jane Wafula</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/_UUpl8JYcoE" data-video-title="Episode 18: Tom Okusi" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 18: Tom Okusi">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-18-tom-okusi.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 18</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 18</span>
-            <span class="podcast-episode-card__guest">Tom Okusi</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/L36x7OIITdw" data-video-title="Episode 19: Calvin Obura" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 19: Calvin Obura">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-19-calvin-obura.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 19</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 19</span>
-            <span class="podcast-episode-card__guest">Calvin Obura</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/GY9dvHsZD6w" data-video-title="Episode 20: Christabel Aduma" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 20: Christabel Aduma">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-20-christabel-aduma.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 20</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 20</span>
-            <span class="podcast-episode-card__guest">Christabel Aduma</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/HGl1WQBkqC0" data-video-title="Episode 21: Jesse Oliver" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 21: Jesse Oliver">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-21-jesse-oliver.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 21</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 21</span>
-            <span class="podcast-episode-card__guest">Jesse Oliver</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/sGQvfLrTvOQ" data-video-title="Episode 22: Christabel Aduma" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 22: Christabel Aduma">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-22-christabel-aduma.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 22</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 22</span>
-            <span class="podcast-episode-card__guest">Christabel Aduma</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/SPo13PpzCBU" data-video-title="Episode 23: Enock Kirui" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 23: Enock Kirui">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-23-enock-kirui.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 23</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 23</span>
-            <span class="podcast-episode-card__guest">Enock Kirui</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/cDpCgGQKB1g" data-video-title="Episode 24: Dorcas NN" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 24: Dorcas NN">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-24-dorcas-nn.jpg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 24</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 24</span>
-            <span class="podcast-episode-card__guest">Dorcas NN</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/JktZJXFlmIU" data-video-title="Episode 25: Alex Fernandes" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 25: Alex Fernandes">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-25-alex-fernandes.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 25</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 25</span>
-            <span class="podcast-episode-card__guest">Alex Fernandes</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/UytYgvOipDo" data-video-title="Episode 27: Jorim Okello" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 27: Jorim Okello">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-27-jorim-okello.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 27</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 27</span>
-            <span class="podcast-episode-card__guest">Jorim Okello</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/HZw5nJfsX9s" data-video-title="Episode 28: Bozvel" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 28: Bozvel">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-28-bozvel.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 28</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 28</span>
-            <span class="podcast-episode-card__guest">Bozvel</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/UEtzEQsfzCM" data-video-title="Episode 29: Jecinta Omondi" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 29: Jecinta Omondi">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-29-jecinta-omondi.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 29</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 29</span>
-            <span class="podcast-episode-card__guest">Jecinta Omondi</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/7VrQKqG2Aww" data-video-title="Episode 30: Alex Precious" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 30: Alex Precious">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-30-alex-precious.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 30</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 30</span>
-            <span class="podcast-episode-card__guest">Alex Precious</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/m8iR2iEpr1w" data-video-title="Episode 31: Elphas Imosi" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 31: Elphas Imosi">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-31-elphas-imosi.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 31</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 31</span>
-            <span class="podcast-episode-card__guest">Elphas Imosi</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/6SRhi-QwKCc" data-video-title="Episode 32: Nancy Karanja" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 32: Nancy Karanja">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-32-nancy-karanja.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 32</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 32</span>
-            <span class="podcast-episode-card__guest">Nancy Karanja</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/8EWQEsFF_YY" data-video-title="Episode 33: Gramford Mutuka" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 33: Gramford Mutuka">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-33-gramford-mutuka.jpg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 33</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 33</span>
-            <span class="podcast-episode-card__guest">Gramford Mutuka</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/-jyCG-1804s" data-video-title="Episode 34: Zak Kariuki" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 34: Zak Kariuki">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-34-zak-kariuki.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 34</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 34</span>
-            <span class="podcast-episode-card__guest">Zak Kariuki</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/6q-V9tuyLMg" data-video-title="Episode 35: Mercy Omondi" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 35: Mercy Omondi">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-35-mercy-omondi.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 35</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 35</span>
-            <span class="podcast-episode-card__guest">Mercy Omondi</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/4Hj4aTJBDek" data-video-title="Episode 36: Sube Yuri" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 36: Sube Yuri">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-36-sube-yuri.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 36</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 36</span>
-            <span class="podcast-episode-card__guest">Sube Yuri</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/l8dRK0N-Vqw" data-video-title="Episode 37: Sharon Mwaniki" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 37: Sharon Mwaniki">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-37-sharon-mwaniki.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 37</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 37</span>
-            <span class="podcast-episode-card__guest">Sharon Mwaniki</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/skRnGq6F3PQ" data-video-title="Episode 38: Gloria Anai" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 38: Gloria Anai">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-38-gloria-anai.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 38</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 38</span>
-            <span class="podcast-episode-card__guest">Gloria Anai</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/OFKTwLbGmNo" data-video-title="Episode 39: Christians Who Do Not Know Christ" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 39: Christians Who Do Not Know Christ">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-39-dad-enosh.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 39</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 39</span>
-            <span class="podcast-episode-card__guest">Christians Who Do Not Know Christ</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/PeM0YIRxc6c" data-video-title="Episode 40: Redigging the Wells" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 40: Redigging the Wells">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-40-dad-enosh.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 40</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 40</span>
-            <span class="podcast-episode-card__guest">Redigging the Wells</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/hLlR2dKuPTE" data-video-title="Episode 41: Simon Rose" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 41: Simon Rose">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-41-simon-rose.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 41</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 41</span>
-            <span class="podcast-episode-card__guest">Simon Rose</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/I-QCEZtz8Ck" data-video-title="Episode 42: Linder Aluoch" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 42: Linder Aluoch">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-42-linder-aluoch.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 42</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 42</span>
-            <span class="podcast-episode-card__guest">Linder Aluoch</span>
-          </span>
-        </a>
-
-        <a class="podcast-episode-card" href="https://youtu.be/pDpP1-9ksuQ" data-video-title="Episode 43: Scott G" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch I TESTIFY! episode 43: Scott G">
-          <span class="podcast-episode-card__art">
-            <img src="assets/images/podcast/episode-43-scott-g.jpeg" alt="" loading="eager" decoding="async" fetchpriority="low" />
-            <span class="podcast-episode-card__play" aria-hidden="true"><span></span></span>
-            <span class="podcast-episode-card__number">EP. 43</span>
-          </span>
-          <span class="podcast-episode-card__caption">
-            <span class="podcast-episode-card__name">Episode 43</span>
-            <span class="podcast-episode-card__guest">Scott G</span>
-          </span>
-        </a>
-
-    </div>
-  </div>
-
-  <div class="container">
-    <p class="podcast-episodes__note">Select an episode to watch here, or open it on YouTube from the player.</p>
   </div>
 </section>
 
-    <section class="section band--black section--clients" id="clients">
+    <section class="section band--black section--clients" id="clients" aria-labelledby="partners-heading">
   <div class="container">
-    <div class="section-header reveal-up">
-      <span class="section-index">05 &amp; 06 · EXPERIENCE &amp; PARTNERSHIPS</span>
-      <h2 class="section-title">
-        Trusted by institutions<br />
-        <span class="text-vermilion">across East Africa.</span>
-      </h2>
-      <p class="section-subtitle">
-        Two decades of proven institutional storytelling, broadcast production, and strategic communications across Kenya and the wider region.
-      </p>
+    <div class="section-header partners-intro reveal-up">
+      <div>
+        <span class="section-index">Experience &amp; Partnerships</span>
+        <h2 class="section-title" id="partners-heading">
+          Trusted across<br />
+          <span class="text-vermilion">East Africa.</span>
+        </h2>
+        <p class="section-subtitle">
+          <strong>Since 2006,</strong> our team has produced documentaries, covered public events and advised organisations on working with the media.
+        </p>
+      </div>
+      <button class="partner-toggle" type="button" aria-controls="partner-logos" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="partner-toggle__pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+          <path class="partner-toggle__play" d="M4 1.5 14 8 4 14.5Z"/>
+        </svg>
+        <span>Pause scrolling</span>
+      </button>
     </div>
   </div>
 
 
-
-  <!-- Continuous Dual-Row Counter-Scrolling Partner Logo Showcase -->
-  <div class="partner-marquee-stage reveal-up" aria-label="Media Mashariki partner organizations">
+  <div id="partner-logos" class="partner-marquee-stage reveal-up">
 
       <div class="partner-marquee partner-marquee--left">
         <div class="partner-marquee__track">
 
-            <ul class="partner-marquee__group" >
+            <ul class="partner-marquee__group">
+
 
                 <li class="partner-logo-pill" title="United States Agency for International Development">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
-                      <img src="assets/images/client-logos/usaid.jpeg" alt="USAID" loading="lazy" decoding="async" />
+                      <img src="assets/images/client-logos/usaid.jpeg" alt="" loading="lazy" decoding="async" />
 
                   </div>
                   <span class="partner-logo-pill__name">USAID</span>
                 </li>
 
-                <li class="partner-logo-pill" title="Academic Model Providing Access to Healthcare">
-                  <div class="partner-logo-pill__media">
 
-                      <img src="assets/images/client-logos/ampath.jpeg" alt="AMPATH" loading="lazy" decoding="async" />
+                <li class="partner-logo-pill" title="Academic Model Providing Access to Healthcare">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
+
+                      <img src="assets/images/client-logos/ampath.jpeg" alt="" loading="lazy" decoding="async" />
 
                   </div>
                   <span class="partner-logo-pill__name">AMPATH</span>
                 </li>
 
-                <li class="partner-logo-pill" title="Tullow Oil plc">
-                  <div class="partner-logo-pill__media">
 
-                      <img src="assets/images/client-logos/tullow-oil.jpeg" alt="Tullow Oil plc" loading="lazy" decoding="async" />
+                <li class="partner-logo-pill" title="Tullow Oil plc">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
+
+                      <img src="assets/images/client-logos/tullow-oil.jpeg" alt="" loading="lazy" decoding="async" />
 
                   </div>
                   <span class="partner-logo-pill__name">Tullow Oil plc</span>
                 </li>
 
-                <li class="partner-logo-pill" title="Law Society of Kenya (LSK)">
-                  <div class="partner-logo-pill__media">
 
-                      <img src="assets/images/client-logos/law-society-of-kenya.jpeg" alt="Law Society of Kenya" loading="lazy" decoding="async" />
+                <li class="partner-logo-pill" title="Law Society of Kenya (LSK)">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
+
+                      <img src="assets/images/client-logos/law-society-of-kenya.jpeg" alt="" loading="lazy" decoding="async" />
 
                   </div>
                   <span class="partner-logo-pill__name">Law Society of Kenya</span>
                 </li>
 
-                <li class="partner-logo-pill" title="North Rift Economic Bloc">
-                  <div class="partner-logo-pill__media">
 
-                      <img src="assets/images/client-logos/noreb.jpeg" alt="NOREB" loading="lazy" decoding="async" />
+                <li class="partner-logo-pill" title="North Rift Economic Bloc">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
+
+                      <img src="assets/images/client-logos/noreb.jpeg" alt="" loading="lazy" decoding="async" />
 
                   </div>
                   <span class="partner-logo-pill__name">NOREB</span>
                 </li>
 
-                <li class="partner-logo-pill" title="County Government of Nandi">
-                  <div class="partner-logo-pill__media">
 
-                      <span class="partner-logo-pill__fallback">County Govt. of Nandi</span>
+                <li class="partner-logo-pill" title="County Government of Nandi">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
+
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 9l10-6 10 6H2zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/>
+                      </svg>
 
                   </div>
-                  <span class="partner-logo-pill__name">County Govt. of Nandi</span>
+                  <span class="partner-logo-pill__name">County Government of Nandi</span>
                 </li>
 
-                <li class="partner-logo-pill" title="Mercy Corps">
-                  <div class="partner-logo-pill__media">
 
-                      <img src="assets/images/client-logos/mercy-corps.jpeg" alt="Mercy Corps" loading="lazy" decoding="async" />
+                <li class="partner-logo-pill" title="Mercy Corps">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
+
+                      <img src="assets/images/client-logos/mercy-corps.jpeg" alt="" loading="lazy" decoding="async" />
 
                   </div>
                   <span class="partner-logo-pill__name">Mercy Corps</span>
@@ -1666,8 +1538,9 @@
 
             <ul class="partner-marquee__group" aria-hidden="true">
 
+
                 <li class="partner-logo-pill" title="United States Agency for International Development">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
                       <img src="assets/images/client-logos/usaid.jpeg" alt="" loading="lazy" decoding="async" />
 
@@ -1675,8 +1548,9 @@
                   <span class="partner-logo-pill__name">USAID</span>
                 </li>
 
+
                 <li class="partner-logo-pill" title="Academic Model Providing Access to Healthcare">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
                       <img src="assets/images/client-logos/ampath.jpeg" alt="" loading="lazy" decoding="async" />
 
@@ -1684,8 +1558,9 @@
                   <span class="partner-logo-pill__name">AMPATH</span>
                 </li>
 
+
                 <li class="partner-logo-pill" title="Tullow Oil plc">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
                       <img src="assets/images/client-logos/tullow-oil.jpeg" alt="" loading="lazy" decoding="async" />
 
@@ -1693,8 +1568,9 @@
                   <span class="partner-logo-pill__name">Tullow Oil plc</span>
                 </li>
 
+
                 <li class="partner-logo-pill" title="Law Society of Kenya (LSK)">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
                       <img src="assets/images/client-logos/law-society-of-kenya.jpeg" alt="" loading="lazy" decoding="async" />
 
@@ -1702,8 +1578,9 @@
                   <span class="partner-logo-pill__name">Law Society of Kenya</span>
                 </li>
 
+
                 <li class="partner-logo-pill" title="North Rift Economic Bloc">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
                       <img src="assets/images/client-logos/noreb.jpeg" alt="" loading="lazy" decoding="async" />
 
@@ -1711,17 +1588,22 @@
                   <span class="partner-logo-pill__name">NOREB</span>
                 </li>
 
-                <li class="partner-logo-pill" title="County Government of Nandi">
-                  <div class="partner-logo-pill__media">
 
-                      <span class="partner-logo-pill__fallback">County Govt. of Nandi</span>
+                <li class="partner-logo-pill" title="County Government of Nandi">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
+
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 9l10-6 10 6H2zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/>
+                      </svg>
 
                   </div>
-                  <span class="partner-logo-pill__name">County Govt. of Nandi</span>
+                  <span class="partner-logo-pill__name">County Government of Nandi</span>
                 </li>
 
+
                 <li class="partner-logo-pill" title="Mercy Corps">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
                       <img src="assets/images/client-logos/mercy-corps.jpeg" alt="" loading="lazy" decoding="async" />
 
@@ -1737,66 +1619,73 @@
       <div class="partner-marquee partner-marquee--right">
         <div class="partner-marquee__track">
 
-            <ul class="partner-marquee__group" >
+            <ul class="partner-marquee__group">
+
 
                 <li class="partner-logo-pill" title="Moi University">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
-                      <img src="assets/images/client-logos/moi-university.jpeg" alt="Moi University" loading="lazy" decoding="async" />
+                      <img src="assets/images/client-logos/moi-university.jpeg" alt="" loading="lazy" decoding="async" />
 
                   </div>
                   <span class="partner-logo-pill__name">Moi University</span>
                 </li>
 
-                <li class="partner-logo-pill" title="East Africa Dairy Development (with ILRI &amp; ABS)">
-                  <div class="partner-logo-pill__media">
 
-                      <img src="assets/images/client-logos/east-africa-dairy-development.jpeg" alt="EADD · ILRI &amp; ABS" loading="lazy" decoding="async" />
+                <li class="partner-logo-pill" title="East Africa Dairy Development (with ILRI &amp; ABS)">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
+
+                      <img src="assets/images/client-logos/east-africa-dairy-development.jpeg" alt="" loading="lazy" decoding="async" />
 
                   </div>
                   <span class="partner-logo-pill__name">EADD · ILRI &amp; ABS</span>
                 </li>
 
-                <li class="partner-logo-pill" title="Nairobi Peace Initiative – Africa">
-                  <div class="partner-logo-pill__media">
 
-                      <img src="assets/images/client-logos/npi-africa.jpeg" alt="NPI-Africa" loading="lazy" decoding="async" />
+                <li class="partner-logo-pill" title="Nairobi Peace Initiative – Africa">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
+
+                      <img src="assets/images/client-logos/npi-africa.jpeg" alt="" loading="lazy" decoding="async" />
 
                   </div>
                   <span class="partner-logo-pill__name">NPI-Africa</span>
                 </li>
 
-                <li class="partner-logo-pill" title="Rural Women Peace Link">
-                  <div class="partner-logo-pill__media">
 
-                      <img src="assets/images/client-logos/rural-women-peace-link-full.jpeg" alt="RWPL" loading="lazy" decoding="async" />
+                <li class="partner-logo-pill" title="Rural Women Peace Link">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
+
+                      <img src="assets/images/client-logos/rural-women-peace-link-full.jpeg" alt="" loading="lazy" decoding="async" />
 
                   </div>
                   <span class="partner-logo-pill__name">RWPL</span>
                 </li>
 
-                <li class="partner-logo-pill" title="Eldoret Aviation Training Institute">
-                  <div class="partner-logo-pill__media">
 
-                      <img src="assets/images/client-logos/eati-kenya.jpeg" alt="EATI Kenya" loading="lazy" decoding="async" />
+                <li class="partner-logo-pill" title="EATI Kenya">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
+
+                      <img src="assets/images/client-logos/eati-kenya.jpeg" alt="" loading="lazy" decoding="async" />
 
                   </div>
                   <span class="partner-logo-pill__name">EATI Kenya</span>
                 </li>
 
-                <li class="partner-logo-pill" title="Christ Is The Answer Ministries">
-                  <div class="partner-logo-pill__media">
 
-                      <img src="assets/images/client-logos/citam.jpeg" alt="CITAM" loading="lazy" decoding="async" />
+                <li class="partner-logo-pill" title="Christ Is The Answer Ministries">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
+
+                      <img src="assets/images/client-logos/citam.jpeg" alt="" loading="lazy" decoding="async" />
 
                   </div>
                   <span class="partner-logo-pill__name">CITAM</span>
                 </li>
 
-                <li class="partner-logo-pill" title="International Vision Centre">
-                  <div class="partner-logo-pill__media">
 
-                      <img src="assets/images/client-logos/international-vision-centre.jpeg" alt="International Vision Centre" loading="lazy" decoding="async" />
+                <li class="partner-logo-pill" title="International Vision Centre">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
+
+                      <img src="assets/images/client-logos/international-vision-centre.jpeg" alt="" loading="lazy" decoding="async" />
 
                   </div>
                   <span class="partner-logo-pill__name">International Vision Centre</span>
@@ -1806,8 +1695,9 @@
 
             <ul class="partner-marquee__group" aria-hidden="true">
 
+
                 <li class="partner-logo-pill" title="Moi University">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
                       <img src="assets/images/client-logos/moi-university.jpeg" alt="" loading="lazy" decoding="async" />
 
@@ -1815,8 +1705,9 @@
                   <span class="partner-logo-pill__name">Moi University</span>
                 </li>
 
+
                 <li class="partner-logo-pill" title="East Africa Dairy Development (with ILRI &amp; ABS)">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
                       <img src="assets/images/client-logos/east-africa-dairy-development.jpeg" alt="" loading="lazy" decoding="async" />
 
@@ -1824,8 +1715,9 @@
                   <span class="partner-logo-pill__name">EADD · ILRI &amp; ABS</span>
                 </li>
 
+
                 <li class="partner-logo-pill" title="Nairobi Peace Initiative – Africa">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
                       <img src="assets/images/client-logos/npi-africa.jpeg" alt="" loading="lazy" decoding="async" />
 
@@ -1833,8 +1725,9 @@
                   <span class="partner-logo-pill__name">NPI-Africa</span>
                 </li>
 
+
                 <li class="partner-logo-pill" title="Rural Women Peace Link">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
                       <img src="assets/images/client-logos/rural-women-peace-link-full.jpeg" alt="" loading="lazy" decoding="async" />
 
@@ -1842,8 +1735,9 @@
                   <span class="partner-logo-pill__name">RWPL</span>
                 </li>
 
-                <li class="partner-logo-pill" title="Eldoret Aviation Training Institute">
-                  <div class="partner-logo-pill__media">
+
+                <li class="partner-logo-pill" title="EATI Kenya">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
                       <img src="assets/images/client-logos/eati-kenya.jpeg" alt="" loading="lazy" decoding="async" />
 
@@ -1851,8 +1745,9 @@
                   <span class="partner-logo-pill__name">EATI Kenya</span>
                 </li>
 
+
                 <li class="partner-logo-pill" title="Christ Is The Answer Ministries">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
                       <img src="assets/images/client-logos/citam.jpeg" alt="" loading="lazy" decoding="async" />
 
@@ -1860,8 +1755,9 @@
                   <span class="partner-logo-pill__name">CITAM</span>
                 </li>
 
+
                 <li class="partner-logo-pill" title="International Vision Centre">
-                  <div class="partner-logo-pill__media">
+                  <div class="partner-logo-pill__media" aria-hidden="true">
 
                       <img src="assets/images/client-logos/international-vision-centre.jpeg" alt="" loading="lazy" decoding="async" />
 
@@ -1877,290 +1773,219 @@
   </div>
 </section>
 
-    <section class="section band--red section--contact" id="contact">
-  <div class="container">
-    <div class="section-header reveal-up">
-      <span class="section-index">07 · STUDIO BOOKING &amp; PRODUCTION DESK</span>
-      <h2 class="section-title">
-        Start your<br />
-        <span class="text-accent-contrast">production brief.</span>
-      </h2>
-      <p class="section-subtitle">
-        Configure your scope, check your pre-production lead-time window, and dispatch your brief directly to CEO Zemirah Harrup’s production desk via WhatsApp or Email.
-      </p>
+    <section class="section band--red section--contact" id="contact" aria-labelledby="contact-title" tabindex="-1">
+  <svg class="contact-wave" viewBox="0 0 1440 600" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+
+      <path d="M0 510 C490 660 540 230 895 315 S1280 90 1490 55" />
+
+      <path d="M0 518 C490 660 540 244 895 320 S1280 100 1490 61" />
+
+      <path d="M0 526 C490 660 540 258 895 325 S1280 110 1490 67" />
+
+      <path d="M0 534 C490 660 540 272 895 330 S1280 120 1490 73" />
+
+      <path d="M0 542 C490 660 540 286 895 335 S1280 130 1490 79" />
+
+      <path d="M0 550 C490 660 540 300 895 340 S1280 140 1490 85" />
+
+      <path d="M0 558 C490 660 540 314 895 345 S1280 150 1490 91" />
+
+      <path d="M0 566 C490 660 540 328 895 350 S1280 160 1490 97" />
+
+      <path d="M0 574 C490 660 540 342 895 355 S1280 170 1490 103" />
+
+      <path d="M0 582 C490 660 540 356 895 360 S1280 180 1490 109" />
+
+      <path d="M0 590 C490 660 540 370 895 365 S1280 190 1490 115" />
+
+      <path d="M0 598 C490 660 540 384 895 370 S1280 200 1490 121" />
+
+      <path d="M0 606 C490 660 540 398 895 375 S1280 210 1490 127" />
+
+      <path d="M0 614 C490 660 540 412 895 380 S1280 220 1490 133" />
+
+      <path d="M0 622 C490 660 540 426 895 385 S1280 230 1490 139" />
+
+      <path d="M0 630 C490 660 540 440 895 390 S1280 240 1490 145" />
+
+      <path d="M0 638 C490 660 540 454 895 395 S1280 250 1490 151" />
+
+      <path d="M0 646 C490 660 540 468 895 400 S1280 260 1490 157" />
+
+      <path d="M0 654 C490 660 540 482 895 405 S1280 270 1490 163" />
+
+      <path d="M0 662 C490 660 540 496 895 410 S1280 280 1490 169" />
+
+      <path d="M0 670 C490 660 540 510 895 415 S1280 290 1490 175" />
+
+      <path d="M0 678 C490 660 540 524 895 420 S1280 300 1490 181" />
+
+      <path d="M0 686 C490 660 540 538 895 425 S1280 310 1490 187" />
+
+      <path d="M0 694 C490 660 540 552 895 430 S1280 320 1490 193" />
+
+      <path d="M0 702 C490 660 540 566 895 435 S1280 330 1490 199" />
+
+      <path d="M0 710 C490 660 540 580 895 440 S1280 340 1490 205" />
+
+  </svg>
+
+  <div class="container contact-us">
+    <div class="contact-us__intro">
+      <span class="section-index">Get in touch</span>
+      <h2 class="section-title" id="contact-title">Contact <em>Us</em></h2>
+      <p class="section-subtitle">Ask a question, discuss a project or find out how to support our mission.</p>
     </div>
 
-    <div class="contact-grid">
-      <!-- Left Column: Executive Card & Direct Channels -->
-      <aside class="contact-sidebar reveal-up">
-        <div class="glass-panel ceo-card">
-          <img src="assets/images/logo-mashariki.png" alt="Media Mashariki Africa" class="ceo-card__logo" width="228"
-            height="75" />
-
-          <div class="ceo-card__badge-row">
-            <span class="ceo-badge">CEO, Zemirah Harrup</span>
-            <span class="ceo-loc">
-              Eldoret, Kenya
-            </span>
-          </div>
-
-          <div class="contact-list">
-            <a href="tel:+254723340413" class="contact-item">
-              <span class="contact-item__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path
-                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-              </span>
-              <div>
-                <span class="contact-item__label">Direct Phone &amp; WhatsApp</span>
-                <strong class="contact-item__val">
-                  +254 723 340 413
-                </strong>
-              </div>
-            </a>
-
-            <a href="mailto:hzemirah@gmail.com" class="contact-item">
-              <span class="contact-item__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-              </span>
-              <div>
-                <span class="contact-item__label">Official Email</span>
-                <strong class="contact-item__val">
-                  hzemirah@gmail.com
-                </strong>
-              </div>
-            </a>
-
-            <div class="contact-item">
-              <span class="contact-item__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-              </span>
-              <div>
-                <span class="contact-item__label">Headquarters &amp; Postal Address</span>
-                <strong class="contact-item__val">
-                  P.O. Box 7150-30100, Eldoret, Kenya
-                </strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="social-links">
-
-              <a
-                href="https://www.youtube.com/@mediamashariki"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-chip"
-                aria-label="YouTube (@mediamashariki)"
-              >
-                <span class="social-chip__left">
-                  <span class="social-chip__icon" aria-hidden="true">
-
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-
-                  </span>
-                  <span class="social-chip__platform">YouTube</span>
-                </span>
-                <span class="social-chip__handle">@mediamashariki</span>
-              </a>
-
-              <a
-                href="https://www.facebook.com/mediamasharikiafricazem"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-chip"
-                aria-label="Facebook (mediamasharikiafricazem)"
-              >
-                <span class="social-chip__left">
-                  <span class="social-chip__icon" aria-hidden="true">
-
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
-
-                  </span>
-                  <span class="social-chip__platform">Facebook</span>
-                </span>
-                <span class="social-chip__handle">mediamasharikiafricazem</span>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/zemirah-harrup-b8b261145"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-chip"
-                aria-label="LinkedIn (Zemirah Harrup)"
-              >
-                <span class="social-chip__left">
-                  <span class="social-chip__icon" aria-hidden="true">
-
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-
-                  </span>
-                  <span class="social-chip__platform">LinkedIn</span>
-                </span>
-                <span class="social-chip__handle">Zemirah Harrup</span>
-              </a>
-
-          </div>
-        </div>
-      </aside>
-
-      <!-- Right Column: Serverless Interactive Project Brief Configurator -->
-      <div class="glass-panel brief-console reveal-up" style="--delay: 100ms">
-        <!-- Animated Studio Signal Uplink Header -->
-        <div class="uplink-status" aria-hidden="true">
-          <div class="uplink-status__left">
-            <span class="uplink-ping"></span>
-            <span>DIRECT STUDIO UPLINK · ELDORET HQ</span>
-          </div>
-          <svg class="uplink-wave" width="96" height="18" viewBox="0 0 96 18" fill="none">
-            <path d="M0 9 H18 L24 3 L31 15 L38 5 L44 13 L50 9 H96" stroke="#EA442A" stroke-width="1.6" />
+    <div class="contact-us__compose">
+      <div id="contact-draft" hidden>
+        <label for="contact-message">
+          How can we help?
+          <svg class="contact-us__waveform" viewBox="0 0 82 32" width="82" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M1 15v2m5 -5v8M11 9v14M16 13v6M21 6v20M26 2v28M31 9v14M36 12v8M41 7v18M46 11v10M51 4v24M56 9v14M61 13v6M66 10v12M71 12v8M76 14v4M81 15v2"/>
           </svg>
-        </div>
-
-        <form id="brief-form" name="media-mashariki-brief" method="POST" data-netlify="true" novalidate>
-          <input type="hidden" name="form-name" value="media-mashariki-brief" />
-
-          <div class="form-section-label">1. SELECT PRODUCTION SERVICES (MULTI-SELECT)</div>
-          <div class="service-chips" id="brief-service-chips" role="group" aria-label="Select Services">
-
-              <button type="button" class="brief-chip is-selected"
-                data-brief-chip="Events &amp; Photography" aria-pressed="true">
-                Events &amp; Photography
-              </button>
-
-              <button type="button" class="brief-chip "
-                data-brief-chip="Digital, Live &amp; Print" aria-pressed="false">
-                Digital, Live &amp; Print
-              </button>
-
-              <button type="button" class="brief-chip "
-                data-brief-chip="Impact Documentaries" aria-pressed="false">
-                Impact Documentaries
-              </button>
-
-              <button type="button" class="brief-chip "
-                data-brief-chip="Media Liaison &amp; PR" aria-pressed="false">
-                Media Liaison &amp; PR
-              </button>
-
-              <button type="button" class="brief-chip "
-                data-brief-chip="Talent Mentorship" aria-pressed="false">
-                Talent Mentorship
-              </button>
-
-          </div>
-
-          <div class="form-row">
-            <div class="form-field">
-              <label for="client-name">Your Full Name *</label>
-              <input type="text" id="client-name" name="name" placeholder="e.g. Dr. Jane Kiprop" required />
-            </div>
-            <div class="form-field">
-              <label for="client-org">Organization / Entity</label>
-              <input type="text" id="client-org" name="organization" placeholder="e.g. NOREB / Corporate / NGO" />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-field">
-              <label for="client-email">Work Email *</label>
-              <input type="email" id="client-email" name="email" placeholder="name@organization.org" required />
-            </div>
-            <div class="form-field">
-              <label for="client-phone">Phone / WhatsApp</label>
-              <input type="tel" id="client-phone" name="phone" placeholder="+254 7XX XXX XXX" />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-field">
-              <label for="client-sector">Organization Sector</label>
-              <select id="client-sector" name="sector">
-                <option value="Limited Company / Corporate">Limited Company / Corporate</option>
-                <option value="Parliamentary Committee / County Government">Parliamentary Committee / County Govt.
-                </option>
-                <option value="NGO / International Development">NGO / International Development</option>
-                <option value="University / Healthcare / Faith Institution">University / Healthcare / Faith Institution
-                </option>
-                <option value="Private / Individual Production">Private / Individual Production</option>
-              </select>
-            </div>
-
-            <div class="form-field">
-              <label for="event-date">Target Shoot / Event Date</label>
-              <input type="date" id="event-date" name="eventDate" />
-            </div>
-          </div>
-
-          <!-- Interactive Early-Booking Prep Readiness Meter -->
-          <div class="prep-meter" id="prep-meter" aria-live="polite">
-            <div class="prep-meter__header">
-              <span class="prep-meter__title">PRE-PRODUCTION LEAD-TIME READINESS</span>
-              <span class="prep-meter__badge" id="prep-meter-status">Select a target date</span>
-            </div>
-            <div class="prep-meter__bar">
-              <div class="prep-meter__fill" id="prep-meter-fill" style="width: 35%"></div>
-            </div>
-            <p class="prep-meter__hint" id="prep-meter-hint">
-              Early booking gives our DoPs, Producers, and Audio Engineers maximum time for site recce and documentation
-              planning.
-            </p>
-          </div>
-
-          <div class="form-field">
-            <label for="project-brief">Project Objectives, Venue &amp; Deliverables</label>
-            <textarea id="project-brief" name="message" rows="3"
-              placeholder="Tell us about your event, documentary vision, livestream requirements, or communications goals..."></textarea>
-          </div>
-
-          <!-- Serverless Multi-Channel Instant Dispatch -->
-          <div class="dispatch-actions">
-            <button type="submit" class="btn btn--primary btn--lg dispatch-actions__main" data-dispatch="whatsapp">
-              <span>Send Brief via WhatsApp</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
-                aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7" />
-              </svg>
-            </button>
-
-            <button type="button" class="btn btn--glass" id="dispatch-email-btn">
-              Send via Email
-            </button>
-
-            <button type="button" class="btn btn--glass" id="copy-brief-btn">
-              Copy Brief
-            </button>
-          </div>
-        </form>
+        </label>
+        <textarea id="contact-message" rows="4" placeholder="Describe your issue or idea…" aria-describedby="contact-hint"></textarea>
       </div>
+      <div class="contact-us__actions">
+        <a href="https://wa.me/254723340413" class="btn btn--primary btn--lg" data-message-param="text" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#whatsapp-mark"/></svg>
+          WhatsApp
+        </a>
+        <a href="mailto:hzemirah@gmail.com" class="btn btn--white-outline btn--lg" data-message-param="body">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m2 7 9 5.7a2 2 0 0 0 2 0L22 7" />
+          </svg>
+          Email
+        </a>
+      </div>
+      <p id="contact-hint">Review and send in your chosen app.</p>
     </div>
+
+    <address class="contact-us__details">
+      <a href="tel:+254723340413">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        +254 723 340 413
+      </a>
+      <a href="mailto:hzemirah@gmail.com" data-message-param="body">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="m2 7 9 5.7a2 2 0 0 0 2 0L22 7" />
+        </svg>
+        hzemirah@gmail.com
+      </a>
+      <span>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        P.O. Box 7150-30100, Kenya
+      </span>
+    </address>
   </div>
 </section>
+
   </main>
 
   <footer class="site-footer band--black-end">
-  <div class="container site-footer__inner">
-    <div class="site-footer__brand">
-      <img src="assets/images/logo-mashariki.png" alt="Media Mashariki Africa" class="site-footer__logo" width="168" height="56" />
-      <p class="site-footer__copy">
-        © 2026 <strong>Media Mashariki Africa</strong>. Started in 2006 · Registered 4 June 2009 · P.O. Box 7150-30100, Eldoret, Kenya.
-      </p>
+  <div class="container">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <a href="#top" aria-label="Media Mashariki Africa home">
+          <img src="assets/images/logo-mashariki.png" alt="Media Mashariki Africa" class="site-footer__logo" width="168" height="56" />
+        </a>
+        <p>We produce videos and podcasts, cover events and mentor young storytellers across East Africa.</p>
+        <div class="site-footer__actions">
+
+            <a href="https://www.youtube.com/@mediamashariki" target="_blank" rel="noopener noreferrer" aria-label="YouTube (@mediamashariki)" title="YouTube">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+                  <path fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/>
+
+              </svg>
+            </a>
+
+            <a href="https://www.facebook.com/mediamasharikiafricazem" target="_blank" rel="noopener noreferrer" aria-label="Facebook (mediamasharikiafricazem)" title="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+                  <path d="M14 22v-9h3l.5-3.5H14V7c0-1.2.4-2 2-2h1.8V2a23 23 0 0 0-2.9-.2C11.9 1.8 10 3.6 10 7v2.5H7V13h3v9z"/>
+
+              </svg>
+            </a>
+
+            <a href="https://www.linkedin.com/in/zemirah-harrup-b8b261145" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (Zemirah Harrup)" title="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+                  <path d="M3 8h4v13H3zM5 2a2.3 2.3 0 1 0 0 4.6A2.3 2.3 0 0 0 5 2zM10 8h3.8v1.8a4.4 4.4 0 0 1 4-2.1c4 0 4.7 2.6 4.7 6V21h-4v-6.5c0-1.6 0-3.6-2.2-3.6s-2.3 1.8-2.3 3.5V21h-4z"/>
+
+              </svg>
+            </a>
+
+        </div>
+      </div>
+
+      <nav class="site-footer__links" aria-labelledby="footer-explore">
+        <h2 id="footer-explore">Explore</h2>
+        <a href="#pillars">Core Pillars</a>
+        <a href="#impact">Our Impact</a>
+        <a href="#values">Our Approach</a>
+        <a href="#podcast">I TESTIFY! Podcast</a>
+        <a href="#clients">Partnerships</a>
+      </nav>
+
+      <nav class="site-footer__links" aria-labelledby="footer-services">
+        <h2 id="footer-services">Services</h2>
+
+          <a href="#event-coverage">Events Photography</a>
+
+          <a href="#online-content-graphics">Digital, Live &amp; Print</a>
+
+          <a href="#documentary-production">Impact Documentaries</a>
+
+          <a href="#media-liaison-consultancy">Media Liaison &amp; PR</a>
+
+          <a href="#mentorship">Talent Mentorship</a>
+
+      </nav>
+
+      <div class="site-footer__links site-footer__contact">
+        <h2>Get in touch</h2>
+        <a href="tel:+254723340413">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 3h3l2 5-2.5 2.5a16 16 0 0 0 6 6L16 14l5 2v3a2 2 0 0 1-2.2 2A18 18 0 0 1 3 5.2 2 2 0 0 1 5 3Z"/>
+          </svg>
+          +254 723 340 413
+        </a>
+        <a href="mailto:hzemirah@gmail.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6L22 7"/>
+          </svg>
+          hzemirah@gmail.com
+        </a>
+        <a href="https://wa.me/254723340413" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#whatsapp-mark"/></svg>
+          WhatsApp
+        </a>
+        <a class="site-footer__support" href="#contact">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21 3.7 12.5C-1.5 6.7 6 0 11 5l1 1 1-1c5-5 12.5 1.7 7.3 7.5Z"/>
+          </svg>
+          Support Mission
+        </a>
+      </div>
     </div>
 
-    <div class="site-footer__links">
-      <a href="#about">About</a>
-      <a href="#values">Values</a>
-      <a href="#services">Services</a>
-      <a href="#podcast">I TESTIFY! Podcast</a>
-      <a href="#clients">Clients</a>
-      <a href="#top" class="back-to-top">Top ↑</a>
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy">© 2026 Media Mashariki Africa</p>
+      <a href="#top" class="back-to-top">
+        Back to top
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20V4m-7 7 7-7 7 7"/>
+        </svg>
+      </a>
     </div>
   </div>
 </footer>
@@ -2172,14 +1997,14 @@
 
   <!-- Floating Black & Red Studio Quick-Chat (WhatsApp) FAB -->
   <a
-    href="https://wa.me/254723340413?text=Hello%20Media%20Mashariki%20Africa%2C%20I%20would%20like%20to%20inquire%20about%20your%20production%20services."
+    href="https://wa.me/254723340413"
     target="_blank"
     rel="noopener noreferrer"
     class="whatsapp-fab"
     aria-label="Chat with Media Mashariki Africa on WhatsApp"
   >
     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+      <path id="whatsapp-mark" d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
     </svg>
   </a>
 
@@ -2218,12 +2043,13 @@
     </div>
   </dialog>
 
-  <!-- Serverless Action Toast Notification -->
+  <!-- Studio notifications -->
   <div id="studio-toast" class="studio-toast" role="status" aria-live="polite" hidden>
     <span class="studio-toast__dot"></span>
-    <span id="studio-toast-text">Brief ready for dispatch.</span>
+    <span id="studio-toast-text"></span>
   </div>
 
-  <script src="assets/js/app.js?v=ec1d0abe03" defer></script>
+  <script src="assets/js/app.js?v=338b261d4c" defer></script>
+  <script src="assets/js/studio.js?v=c7bab2f5ef" defer></script>
 </body>
 </html>

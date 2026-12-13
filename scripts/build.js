@@ -25,6 +25,7 @@ async function build() {
 
   const cssVersion = fileHash(path.join(rootDir, 'assets', 'css', 'styles.css'));
   const jsVersion = fileHash(path.join(rootDir, 'assets', 'js', 'app.js'));
+  const studioVersion = fileHash(path.join(rootDir, 'assets', 'js', 'studio.js'));
 
   const html = (await ejs.renderFile(
     entryTemplate,
@@ -34,7 +35,8 @@ async function build() {
       buildTimestamp: new Date().toISOString(),
       assetVersions: {
         css: cssVersion,
-        js: jsVersion
+        js: jsVersion,
+        studio: studioVersion
       }
     },
     {

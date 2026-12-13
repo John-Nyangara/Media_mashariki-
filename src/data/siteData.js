@@ -15,12 +15,12 @@ module.exports = {
     ceo: 'Zemirah Harrup',
     ceoTitle: 'Chief Executive Officer',
     city: 'Eldoret, Kenya',
-    postalAddress: 'P.O. Box 7150-30100, Eldoret, Kenya',
+    postalAddress: 'P.O. Box 7150-30100, Kenya',
     coordinates: '0.5143° N, 35.2698° E · North Rift Hub',
     phoneDisplay: '+254 723 340 413',
     phoneRaw: '254723340413',
     email: 'hzemirah@gmail.com',
-    vision: 'To be the preferred corporate communications expert of choice.',
+    vision: 'To Be a Household Name in Media Services.',
     mission: 'To provide unmatched services to all our clients.',
     aboutSummary:
       'Media Mashariki Africa Foundation (MMAF) is a Kenya based not-for-profit foundation established in 2008 as the social arm of Media Mashariki Africa. It seeks to transform the lives and livelihoods of the people of Africa by advancing information literacy through journalism (ICT) to promote an alert and responsive society.',
@@ -83,58 +83,57 @@ module.exports = {
     }
   ],
 
-  metrics: [
-    { value: '2006', label: 'Year Established', detail: 'Registered 4 June 2009' },
-    { value: 'Dolby', label: 'Digital Audio Suites', detail: 'Cinema picture & sound mastering' },
-    { value: '5', label: 'Specialist Divisions', detail: 'Film, Live, Docs, PR & Mentorship' },
-    { value: '15+', label: 'Institutional Clients', detail: 'Global NGOs, Counties & Corporates' }
-  ],
-
-  crewRoles: [
-    'Directors of Photography (DoPs)',
-    'Executive & Field Producers',
-    'Non-Linear Film Editors',
-    'Multi-Cam Operators',
-    'Motion & Print Graphics Designers',
-    'Dolby & Digital Audio Engineers'
-  ],
+  impact: {
+    intro: 'Media Mashariki Africa Foundation helps young people in Kenya tell their own stories and brings communities together to discuss local issues through film.',
+    // These three figures are placeholders. Replace them with verified totals before publishing.
+    stories: [
+      {
+        figure: '250+',
+        title: 'Young people trained',
+        description: 'Working alongside a mentor, young people learn to frame a shot, record clear sound and edit their footage into a story they can share.',
+        image: 'assets/images/work/hero-camera-training.jpg',
+        alt: 'A mentor shows two young people how to use a camera outdoors',
+        caption: 'Camera training'
+      },
+      {
+        figure: '12',
+        title: 'Schools involved',
+        description: 'On the school grounds, students interview their peers on camera. They practise asking follow-up questions and give classmates a chance to speak in their own words.',
+        image: 'assets/images/work/service-documentary.jpg',
+        alt: 'A student operates a camera while a classmate speaks in front of it',
+        caption: 'Student interviews'
+      },
+      {
+        figure: '40+',
+        title: 'Community screenings',
+        description: 'Our mobile cinema brings films to rural and urban neighbourhoods. After a screening, residents compare what they saw with their own experiences and discuss what matters to them.',
+        image: 'assets/images/work/service-media-consultancy.jpg',
+        alt: 'A camera operator records a roadside conversation with local residents',
+        caption: 'Community outreach'
+      }
+    ]
+  },
 
   values: [
     {
-      step: '01',
       title: 'Listen',
-      subtitle: 'Discovery & Advisory',
-      icon: 'ear',
-      description:
-        'We believe in the uniqueness of our clients and how to work with such diversity. We also offer strategic, professional communications advice right where needed.',
-      deliverable: 'Client Brief & Strategic Alignment'
+      icon: 'headphones',
+      description: 'We ask who you want to reach and what you want them to remember.'
     },
     {
-      step: '02',
       title: 'Plan',
-      subtitle: 'Objective Architecture',
-      icon: 'shield',
-      description:
-        'Having taken time to understand our client’s needs, we ensure every element is in place to realize the set objectives through regular meetings and constant communication.',
-      deliverable: 'Production Script, Run-of-Show & Milestones'
+      icon: 'calendar',
+      description: 'Together we agree on the script, schedule and delivery date.'
     },
     {
-      step: '03',
       title: 'Prepare',
-      subtitle: 'Zero-Chance Pre-Production',
-      icon: 'table',
-      description:
-        'The longer the lead time you give us by early booking, the stronger the documentation process becomes—enabling our technical crew to leave nothing to chance.',
-      deliverable: 'Crew Call Sheets, Gear Rigging & Site Recce'
+      icon: 'mixer',
+      description: 'Booking early gives us time to scout locations, brief the crew and test our gear.'
     },
     {
-      step: '04',
       title: 'Get It Done',
-      subtitle: 'Precision Execution & Mastering',
-      icon: 'puzzle',
-      description:
-        'Our ever-growing list of esteemed clientele knows this too well. We are committed to efficiency, timely production of assignments, and unrelenting passion for our craft.',
-      deliverable: 'Mastered Broadcast, Dolby Audio & Print Delivery'
+      icon: 'check',
+      description: 'We deliver your film, audio or print materials on time, ready to share.'
     }
   ],
 
@@ -143,7 +142,7 @@ module.exports = {
       id: 'event-coverage',
       number: '01',
       title: 'Event Video Coverage & Photography',
-      shortTitle: 'Events & Photography',
+      shortTitle: 'Events Photography',
       badge: 'MULTI-CAM 4K',
       featured: true,
       icon: 'camera',
@@ -248,7 +247,7 @@ module.exports = {
     suffix: 'podcast',
     tagline: 'Real Voices. Transformative Stories. Broadcast from East Africa.',
     description:
-      'Produced and published by Media Mashariki Africa, TESTIFY Podcast brings together leaders, changemakers, professionals, and everyday voices sharing powerful lived experiences. Stories we resonate with.',
+      'Guests from across East Africa share the moments that changed their lives and what happened next.',
     highlights: [
       'Multi-camera cinema studio & field episodes',
       'Mastered in Media Mashariki Dolby/digital suites',
@@ -411,6 +410,7 @@ module.exports = {
       name: 'EATI Kenya',
       logo: 'assets/images/client-logos/eati-kenya.jpeg',
       fullName: 'Eldoret Aviation Training Institute',
+      shortNameOnly: true,
       motto: 'The Sky is No Limit...',
       category: 'corporate',
       sectorLabel: 'Aviation & Technical Training'

@@ -6,9 +6,8 @@
 (() => {
   'use strict';
 
-  const STUDIO_WHATSAPP = '254723340413';
-  const STUDIO_EMAIL = 'hzemirah@gmail.com';
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const prefersReducedMotion = motion.matches;
 
   /* --------------------------------------------------------------------------
      Toast Helper
@@ -111,22 +110,50 @@
   }
 
   const heroBackdropEl = document.querySelector('.hero-stage__backdrop');
-  const parallaxWaves = Array.from(document.querySelectorAll('.red-band-wave, .podcast-wave-bg'));
+  const parallaxLayers = document.querySelectorAll('.red-band-wave, .podcast-wave-bg, .podcast-feature');
+  const contactEl = document.getElementById('contact');
+  const podcastContent = document.querySelector('#podcast .container');
+  const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
+  // The podcast shortcut sits outside the main list. Follow the page order.
+  const watchedSections = Array.from(document.querySelectorAll('main section[id]'))
+    .filter((section) => navLinks.some((link) => link.hash === `#${section.id}`))
+    .reverse();
+  let activeSection;
+
+  function updateActiveSection(atBottom) {
+    // The final section can be too short to reach the usual scroll position.
+    const current = atBottom ? watchedSections[0] :
+      watchedSections.find((section) => section.getBoundingClientRect().top <= window.innerHeight * 0.4);
+    if (!current || current === activeSection) return;
+    activeSection = current;
+    navLinks.forEach((link) => {
+      const isActive = link.hash === `#${current.id}`;
+      link.classList.toggle('is-active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
 
   let scrollTicking = false;
   function updateScrollTelemetry() {
     const scrollY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const contactInView = contactEl && contactEl.getBoundingClientRect().top < window.innerHeight - 90;
+    const podcastBounds = podcastContent?.getBoundingClientRect();
+    const coversPodcast = podcastBounds && podcastBounds.top < window.innerHeight && podcastBounds.bottom > window.innerHeight - 90;
+    const hideShortcuts = contactInView || coversPodcast;
+    updateActiveSection(scrollY >= docHeight - 1);
+    document.body.classList.toggle('hide-shortcuts', hideShortcuts);
     if (headerEl) {
       headerEl.classList.toggle('is-scrolled', scrollY > 24);
     }
     if (backToTopBtn) {
-      const showBackToTop = scrollY > 600;
+      const showBackToTop = scrollY > 600 && !hideShortcuts;
       backToTopBtn.classList.toggle('is-visible', showBackToTop);
       backToTopBtn.setAttribute('aria-hidden', String(!showBackToTop));
       backToTopBtn.tabIndex = showBackToTop ? 0 : -1;
     }
     if (playheadBar) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
       playheadBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
@@ -136,61 +163,32 @@
         heroBackdropEl.style.setProperty('--hero-parallax', `${shift.toFixed(1)}px`);
       }
       const vh = window.innerHeight || 1;
-      parallaxWaves.forEach((wave) => {
-        const parent = wave.parentElement;
+      parallaxLayers.forEach((layer) => {
+        const parent = layer.parentElement;
         if (!parent) return;
         const rect = parent.getBoundingClientRect();
         if (rect.bottom < -120 || rect.top > vh + 120) return;
         const progress = ((vh * 0.5 - (rect.top + rect.height * 0.5)) / (vh + rect.height)) * 2;
         const clamped = Math.max(-1, Math.min(1, progress));
-        wave.style.setProperty('--sec-p', clamped.toFixed(3));
+        layer.style.setProperty('--sec-p', clamped.toFixed(3));
       });
     }
     scrollTicking = false;
   }
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!scrollTicking) {
-        window.requestAnimationFrame(updateScrollTelemetry);
-        scrollTicking = true;
-      }
-    },
-    { passive: true }
-  );
-  updateScrollTelemetry();
-
-  // Scroll-Spy for Primary Nav
-  const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
-  const watchedSections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-
-  if ('IntersectionObserver' in window && watchedSections.length) {
-    const spyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = `#${entry.target.id}`;
-            navLinks.forEach((link) => {
-              const isActive = link.getAttribute('href') === id;
-              link.classList.toggle('is-active', isActive);
-              if (isActive) link.setAttribute('aria-current', 'location');
-              else link.removeAttribute('aria-current');
-            });
-          }
-        });
-      },
-      { rootMargin: '-35% 0px -55% 0px' }
-    );
-    watchedSections.forEach((sec) => spyObserver.observe(sec));
+  function scheduleScrollUpdate() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(updateScrollTelemetry);
   }
+  window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+  window.addEventListener('resize', scheduleScrollUpdate);
+  updateScrollTelemetry();
 
   /* --------------------------------------------------------------------------
      3. Cinema-Shutter Scroll Reveal Observer
      -------------------------------------------------------------------------- */
-  const revealEls = document.querySelectorAll('.reveal-up');
+  const revealEls = document.querySelectorAll('.reveal-up, .approach__icon');
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
     const revealObserver = new IntersectionObserver(
       (entries, obs) => {
@@ -223,20 +221,38 @@
   const shutterFlashEl = document.getElementById('vf-shutter-flash');
 
   let activeFeedIndex = 0;
+  let feedPageStart = 0;
   let feedAutoTimer = null;
   let heroIsVisible = !('IntersectionObserver' in window);
   let feedIsHovered = false;
   let feedIsFocused = false;
 
   function updateFeedButtonWindow(index) {
-    const pageStart = Math.floor(index / feedPageSize) * feedPageSize;
-    const pageEnd = Math.min(pageStart + feedPageSize, feedBtns.length);
+    // Overlap the last page with the preceding frames to keep the strip full.
+    if (index < feedPageStart || index >= feedPageStart + feedPageSize) {
+      const page = Math.floor(index / feedPageSize);
+      feedPageStart = Math.min(page * feedPageSize, Math.max(0, feedBtns.length - feedPageSize));
+    }
+    const pageEnd = feedPageStart + feedPageSize;
 
     feedBtns.forEach((btn, btnIndex) => {
-      btn.hidden = btnIndex < pageStart || btnIndex >= pageEnd;
+      btn.hidden = btnIndex < feedPageStart || btnIndex >= pageEnd;
+      btn.tabIndex = btnIndex === index ? 0 : -1;
+      if (btn.hidden || btn.querySelector('img')) return;
+
+      // Share the backdrop's cached photo. Only request previews for the visible strip.
+      const photo = feedImgs.find((img) => img.dataset.feedImg === btn.dataset.feedTarget);
+      if (!photo) return;
+      const frame = new Image();
+      frame.alt = '';
+      frame.decoding = 'async';
+      frame.fetchPriority = 'low';
+      frame.src = photo.getAttribute('src') || photo.dataset.src;
+      btn.setAttribute('aria-label', `${btn.textContent.trim()} · ${btn.dataset.feedHeadline}`);
+      btn.prepend(frame);
     });
 
-    if (feedPagePrevBtn) feedPagePrevBtn.disabled = pageStart === 0;
+    if (feedPagePrevBtn) feedPagePrevBtn.disabled = feedPageStart === 0;
     if (feedPageNextBtn) feedPageNextBtn.disabled = pageEnd >= feedBtns.length;
   }
 
@@ -265,7 +281,7 @@
   }
 
   function triggerShutterFlash() {
-    if (!shutterFlashEl || prefersReducedMotion) return;
+    if (!shutterFlashEl || motion.matches) return;
     shutterFlashEl.classList.remove('is-flashing');
     void shutterFlashEl.offsetWidth;
     shutterFlashEl.classList.add('is-flashing');
@@ -289,7 +305,7 @@
     feedImgs.forEach((img) => {
       const isTarget = img.getAttribute('data-feed-img') === targetKey;
       img.classList.toggle('is-active', isTarget);
-      if (isTarget && !prefersReducedMotion) {
+      if (isTarget && !motion.matches) {
         img.style.animation = 'none';
         void img.offsetWidth;
         img.style.animation = '';
@@ -307,20 +323,20 @@
     if (feedBtns.length > 1) preloadFeedAt((index + 1) % feedBtns.length);
 
     if (camCodeEl) camCodeEl.textContent = btn.getAttribute('data-feed-code') || '';
-    if (vfHeadlineEl) vfHeadlineEl.innerHTML = btn.getAttribute('data-feed-headline') || '';
+    if (vfHeadlineEl) vfHeadlineEl.textContent = btn.getAttribute('data-feed-headline') || '';
     if (vfSubEl) vfSubEl.textContent = btn.getAttribute('data-feed-sub') || '';
   }
 
   function startFeedAutoCycle() {
+    clearInterval(feedAutoTimer);
     if (
-      prefersReducedMotion ||
+      motion.matches ||
       feedBtns.length < 2 ||
       document.hidden ||
       !heroIsVisible ||
       feedIsHovered ||
       feedIsFocused
     ) return;
-    clearInterval(feedAutoTimer);
     feedAutoTimer = setInterval(() => {
       activateFeed((activeFeedIndex + 1) % feedBtns.length, true);
     }, 5200);
@@ -331,23 +347,33 @@
       activateFeed(idx, true);
       clearInterval(feedAutoTimer);
     });
+    btn.addEventListener('keydown', (event) => {
+      const count = feedBtns.length;
+      let next;
+      switch (event.key) {
+        case 'ArrowLeft': next = (idx + count - 1) % count; break;
+        case 'ArrowRight': next = (idx + 1) % count; break;
+        case 'Home': next = 0; break;
+        case 'End': next = count - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      activateFeed(next);
+      feedBtns[next].focus({ preventScroll: true });
+    });
   });
 
   if (feedPagePrevBtn) {
     feedPagePrevBtn.addEventListener('click', () => {
-      const pageStart = Math.floor(activeFeedIndex / feedPageSize) * feedPageSize;
-      if (pageStart <= 0) return;
-      activateFeed(Math.max(0, pageStart - feedPageSize), true);
+      const previousPage = Math.floor((feedPageStart - 1) / feedPageSize);
+      activateFeed(previousPage * feedPageSize);
       clearInterval(feedAutoTimer);
     });
   }
 
   if (feedPageNextBtn) {
     feedPageNextBtn.addEventListener('click', () => {
-      const pageStart = Math.floor(activeFeedIndex / feedPageSize) * feedPageSize;
-      const nextPageStart = pageStart + feedPageSize;
-      if (nextPageStart >= feedBtns.length) return;
-      activateFeed(nextPageStart, true);
+      activateFeed(feedPageStart + feedPageSize);
       clearInterval(feedAutoTimer);
     });
   }
@@ -381,6 +407,7 @@
     heroFeedObserver.observe(viewfinderEl);
   }
   if (feedBtns.length > 1) preloadFeedAt(1);
+  motion.addEventListener('change', startFeedAutoCycle);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) clearInterval(feedAutoTimer);
     else startFeedAutoCycle();
@@ -388,160 +415,7 @@
   startFeedAutoCycle();
 
   /* --------------------------------------------------------------------------
-     4a. I TESTIFY! Episode Thumbnail Carousel
-     -------------------------------------------------------------------------- */
-  const podcastRails = Array.from(document.querySelectorAll('.podcast-episodes__rail'));
-
-  podcastRails.forEach((rail) => {
-    const cards = Array.from(rail.querySelectorAll('.podcast-episode-card'));
-    if (cards.length < 2) return;
-
-    let activeIndex = 0;
-    let isVisible = !('IntersectionObserver' in window);
-    let isHovered = false;
-    let isFocused = false;
-    let isInteracting = false;
-    let isAutoScrolling = false;
-    let autoTimer = null;
-    let scrollEndTimer = null;
-    let interactionTimer = null;
-    let autoScrollTimer = null;
-
-    function setActiveCard(index) {
-      activeIndex = index;
-      cards.forEach((card, cardIndex) => {
-        card.classList.toggle('is-active', cardIndex === index);
-      });
-    }
-
-    function scrollToCard(index) {
-      const card = cards[index];
-      if (!card) return;
-      const railRect = rail.getBoundingClientRect();
-      const cardRect = card.getBoundingClientRect();
-      const left = rail.scrollLeft + cardRect.left - railRect.left - (rail.clientWidth - cardRect.width) / 2;
-
-      isAutoScrolling = true;
-      clearTimeout(autoScrollTimer);
-      rail.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
-      autoScrollTimer = setTimeout(() => {
-        isAutoScrolling = false;
-      }, 900);
-    }
-
-    function nearestCardIndex() {
-      const center = rail.getBoundingClientRect().left + rail.clientWidth / 2;
-      let nearestIndex = 0;
-      let nearestDistance = Infinity;
-
-      cards.forEach((card, index) => {
-        const cardRect = card.getBoundingClientRect();
-        const distance = Math.abs(cardRect.left + cardRect.width / 2 - center);
-        if (distance < nearestDistance) {
-          nearestIndex = index;
-          nearestDistance = distance;
-        }
-      });
-
-      return nearestIndex;
-    }
-
-    function canAutoAdvance() {
-      return !prefersReducedMotion && isVisible && !isHovered && !isFocused && !isInteracting && !document.hidden;
-    }
-
-    function scheduleNextCard() {
-      clearTimeout(autoTimer);
-      if (!canAutoAdvance()) return;
-
-      autoTimer = setTimeout(() => {
-        const nextIndex = (activeIndex + 1) % cards.length;
-        setActiveCard(nextIndex);
-        scrollToCard(nextIndex);
-        scheduleNextCard();
-      }, 4600);
-    }
-
-    setActiveCard(0);
-
-    const sectionRoot = rail.closest('.podcast-band') || document;
-    const prevBtn = sectionRoot.querySelector('[data-podcast-prev]');
-    const nextBtn = sectionRoot.querySelector('[data-podcast-next]');
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        clearTimeout(autoTimer);
-        const step = rail.clientWidth >= 900 ? 2 : 1;
-        const prevIndex = (activeIndex - step + cards.length) % cards.length;
-        setActiveCard(prevIndex);
-        scrollToCard(prevIndex);
-        scheduleNextCard();
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        clearTimeout(autoTimer);
-        const step = rail.clientWidth >= 900 ? 2 : 1;
-        const nextIndex = (activeIndex + step) % cards.length;
-        setActiveCard(nextIndex);
-        scrollToCard(nextIndex);
-        scheduleNextCard();
-      });
-    }
-
-    rail.addEventListener('mouseenter', () => {
-      isHovered = true;
-      clearTimeout(autoTimer);
-    });
-    rail.addEventListener('mouseleave', () => {
-      isHovered = false;
-      scheduleNextCard();
-    });
-    rail.addEventListener('focusin', () => {
-      isFocused = true;
-      clearTimeout(autoTimer);
-    });
-    rail.addEventListener('focusout', () => {
-      window.setTimeout(() => {
-        isFocused = rail.contains(document.activeElement);
-        scheduleNextCard();
-      }, 0);
-    });
-    rail.addEventListener('pointerdown', () => {
-      isInteracting = true;
-      clearTimeout(autoTimer);
-      clearTimeout(interactionTimer);
-    });
-    window.addEventListener('pointerup', () => {
-      if (!isInteracting) return;
-      interactionTimer = setTimeout(() => {
-        isInteracting = false;
-        scheduleNextCard();
-      }, 900);
-    });
-    rail.addEventListener('scroll', () => {
-      if (isAutoScrolling) return;
-      clearTimeout(scrollEndTimer);
-      scrollEndTimer = setTimeout(() => {
-        setActiveCard(nearestCardIndex());
-        scheduleNextCard();
-      }, 160);
-    }, { passive: true });
-    document.addEventListener('visibilitychange', scheduleNextCard);
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        isVisible = entries.some((entry) => entry.isIntersecting);
-        scheduleNextCard();
-      }, { threshold: 0.15 });
-      observer.observe(rail);
-    } else {
-      scheduleNextCard();
-    }
-  });
-
-  /* --------------------------------------------------------------------------
-     4b. In-Page YouTube Episode Player
+     4. In-Page YouTube Episode Player
      -------------------------------------------------------------------------- */
   const podcastVideoModal = document.getElementById('podcast-video-modal');
   const podcastVideoFrame = document.getElementById('podcast-video-frame');
@@ -583,12 +457,12 @@
     if (!videoId || !/^[\w-]{6,}$/.test(videoId)) return false;
 
     const episodeTitle = card.getAttribute('data-video-title') || card.getAttribute('aria-label') || 'I TESTIFY! episode';
-    const episodePoster = card.querySelector('.podcast-episode-card__art img');
+    const episodePoster = card.dataset.videoPoster || card.querySelector('img')?.src;
     lastPodcastVideoTrigger = card;
     if (podcastVideoTitle) podcastVideoTitle.textContent = episodeTitle;
     if (podcastVideoYoutubeLink) podcastVideoYoutubeLink.href = videoUrl;
     podcastVideoFrame.title = `${episodeTitle} — I TESTIFY! video`;
-    if (podcastVideoPoster && episodePoster) podcastVideoPoster.src = episodePoster.currentSrc || episodePoster.src;
+    if (podcastVideoPoster && episodePoster) podcastVideoPoster.src = episodePoster;
     if (podcastVideoLoading) podcastVideoLoading.hidden = false;
     if (podcastVideoLoadingText) podcastVideoLoadingText.textContent = 'Loading video...';
     clearTimeout(podcastVideoLoadingTimeout);
@@ -602,7 +476,7 @@
     return true;
   }
 
-  document.querySelectorAll('.podcast-episode-card').forEach((card) => {
+  document.querySelectorAll('#podcast [data-video-title]').forEach((card) => {
     card.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (openPodcastVideo(card)) event.preventDefault();
@@ -633,106 +507,41 @@
     });
   }
 
+  // Each impact figure and the photo stack select the same field story.
+  const impactStories = Array.from(document.querySelectorAll('[data-impact-story]'));
+  const impactPhotos = document.querySelectorAll('.impact-print');
+  const nextStory = document.querySelector('.impact-next');
+  if (impactStories.length && nextStory) {
+    let current = 0;
+    function showStory(index) {
+      current = index;
+      impactStories.forEach((button, i) => {
+        const selected = i === index;
+        button.setAttribute('aria-expanded', String(selected));
+        button.setAttribute('aria-disabled', String(selected));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+        impactPhotos[i].dataset.depth = (i - index + impactStories.length) % impactStories.length;
+        impactPhotos[i].setAttribute('aria-hidden', String(!selected));
+      });
+    }
+    impactStories.forEach((button, i) => {
+      button.addEventListener('click', () => showStory(i));
+    });
+    nextStory.addEventListener('click', () => showStory((current + 1) % impactStories.length));
+  }
+
   /* --------------------------------------------------------------------------
-     5. 60fps HTML5 Canvas Dolby Oscilloscope + Web Audio Reference Pad
+     5. Web Audio Reference Pad
      -------------------------------------------------------------------------- */
   const audioBtn = document.getElementById('audio-tone-toggle');
   const audioBtnIcon = document.getElementById('audio-btn-icon');
   const audioBtnLabel = document.getElementById('audio-btn-label');
   const eqVisualizer = document.getElementById('eq-visualizer');
-  const oscCanvas = document.getElementById('dolby-waveform-canvas');
 
   let isReferencePlaying = false;
   let audioCtx = null;
   let activeNodes = [];
   let audioStopTimeout = null;
-
-  // Live Multi-Harmonic Oscilloscope Renderer
-  if (oscCanvas && oscCanvas.getContext) {
-    const ctx = oscCanvas.getContext('2d');
-    let phase = 0;
-    let currentAmp = 0.22;
-    let canvasVisible = true;
-    let previousFrameAt = 0;
-
-    function drawOscilloscopeFrame(timestamp = 0) {
-      if (prefersReducedMotion || !canvasVisible || document.hidden) return;
-      if (timestamp - previousFrameAt < 34) {
-        window.requestAnimationFrame(drawOscilloscopeFrame);
-        return;
-      }
-      previousFrameAt = timestamp;
-      const w = oscCanvas.width;
-      const h = oscCanvas.height;
-      const midY = h * 0.5;
-      ctx.clearRect(0, 0, w, h);
-
-      const targetAmp = isReferencePlaying ? 0.85 : 0.24;
-      currentAmp += (targetAmp - currentAmp) * 0.08;
-
-      // Center zero-crossing reference line
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, midY);
-      ctx.lineTo(w, midY);
-      ctx.stroke();
-
-      // Secondary harmonic wave
-      ctx.strokeStyle = 'rgba(255, 138, 117, 0.48)';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      for (let x = 0; x <= w; x += 4) {
-        const env = Math.sin((x / w) * Math.PI);
-        const y =
-          midY +
-          Math.sin(x * 0.036 - phase * 1.6) * (h * 0.34 * currentAmp * env) +
-          Math.cos(x * 0.018 + phase) * (h * 0.12 * currentAmp * env);
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      // Primary Broadcast Vermilion Dolby carrier wave
-      ctx.strokeStyle = '#EA442A';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      for (let x = 0; x <= w; x += 3) {
-        const env = Math.sin((x / w) * Math.PI);
-        const y =
-          midY +
-          Math.sin(x * 0.024 + phase) * (h * 0.38 * currentAmp * env) +
-          Math.sin(x * 0.055 - phase * 1.9) * (h * 0.14 * currentAmp * env);
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      phase += isReferencePlaying ? 0.14 : 0.045;
-      if (!prefersReducedMotion && canvasVisible && !document.hidden) {
-        window.requestAnimationFrame(drawOscilloscopeFrame);
-      }
-    }
-
-    if ('IntersectionObserver' in window && !prefersReducedMotion) {
-      const oscObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          const wasVisible = canvasVisible;
-          canvasVisible = entry.isIntersecting;
-          if (canvasVisible && !wasVisible) {
-            window.requestAnimationFrame(drawOscilloscopeFrame);
-          }
-        });
-      });
-      oscObserver.observe(oscCanvas);
-    }
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && canvasVisible && !prefersReducedMotion) {
-        window.requestAnimationFrame(drawOscilloscopeFrame);
-      }
-    });
-    drawOscilloscopeFrame();
-  }
 
   function stopStudioChord() {
     clearTimeout(audioStopTimeout);
@@ -750,7 +559,7 @@
     activeNodes = [];
     if (audioBtn) audioBtn.setAttribute('aria-pressed', 'false');
     if (audioBtnIcon) audioBtnIcon.textContent = '▶';
-    if (audioBtnLabel) audioBtnLabel.textContent = 'Test Studio Reference';
+    if (audioBtnLabel) audioBtnLabel.textContent = 'Play sound check';
     if (eqVisualizer) eqVisualizer.classList.remove('is-playing');
   }
 
@@ -792,7 +601,7 @@
         isReferencePlaying = true;
         audioBtn.setAttribute('aria-pressed', 'true');
         if (audioBtnIcon) audioBtnIcon.textContent = '■';
-        if (audioBtnLabel) audioBtnLabel.textContent = 'Playing Reference...';
+        if (audioBtnLabel) audioBtnLabel.textContent = 'Stop sound check';
         if (eqVisualizer) eqVisualizer.classList.add('is-playing');
 
         audioStopTimeout = setTimeout(stopStudioChord, 4800);
@@ -803,67 +612,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     6. Interactive + Auto-Stepping 4-Stage Values Pipeline
-     -------------------------------------------------------------------------- */
-  const valueCards = Array.from(document.querySelectorAll('[data-value-card]'));
-  const railFill = document.getElementById('values-rail-fill');
-  const valuesPipelineEl = document.getElementById('values-pipeline');
-  let activeValueIdx = 0;
-  let valueAutoTimer = null;
-  let valuesAreVisible = !('IntersectionObserver' in window);
-
-  function activateValueStep(idx) {
-    activeValueIdx = idx;
-    valueCards.forEach((card, i) => {
-      card.classList.toggle('is-active', i === idx);
-    });
-    if (railFill) {
-      railFill.style.width = `${((idx + 1) / Math.max(valueCards.length, 1)) * 100}%`;
-    }
-  }
-
-  function startValuesAutoCycle() {
-    if (prefersReducedMotion || valueCards.length < 2 || document.hidden || !valuesAreVisible) return;
-    clearInterval(valueAutoTimer);
-    valueAutoTimer = setInterval(() => {
-      activateValueStep((activeValueIdx + 1) % valueCards.length);
-    }, 3600);
-  }
-
-  valueCards.forEach((card, idx) => {
-    card.addEventListener('mouseenter', () => {
-      clearInterval(valueAutoTimer);
-      activateValueStep(idx);
-    });
-    card.addEventListener('focus', () => {
-      clearInterval(valueAutoTimer);
-      activateValueStep(idx);
-    });
-    card.addEventListener('click', () => {
-      clearInterval(valueAutoTimer);
-      activateValueStep(idx);
-    });
-  });
-
-  if (valuesPipelineEl) {
-    valuesPipelineEl.addEventListener('mouseleave', startValuesAutoCycle);
-    if ('IntersectionObserver' in window) {
-      const valuesObserver = new IntersectionObserver((entries) => {
-        valuesAreVisible = entries.some((entry) => entry.isIntersecting);
-        if (valuesAreVisible) startValuesAutoCycle();
-        else clearInterval(valueAutoTimer);
-      }, { threshold: 0.1 });
-      valuesObserver.observe(valuesPipelineEl);
-    }
-  }
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) clearInterval(valueAutoTimer);
-    else startValuesAutoCycle();
-  });
-  startValuesAutoCycle();
-
-  /* --------------------------------------------------------------------------
-     7. Pointer-Tracked Cinema Spotlight & 3D Micro-Tilt on Service Bento Cards
+     6. Pointer tracking for cards and the featured podcast
      -------------------------------------------------------------------------- */
   const tiltCards = Array.from(document.querySelectorAll('[data-tilt-card]'));
   const supportsFinePointer = window.matchMedia('(pointer: fine)').matches;
@@ -908,40 +657,9 @@
   }
 
   /* --------------------------------------------------------------------------
-     8. Whole-Site Cinema Motion Graphics: Key-Light Glow, Stat Counters & Magnetic CTAs
+     7. Stat counters and magnetic hero buttons
      -------------------------------------------------------------------------- */
   if (supportsFinePointer && !prefersReducedMotion) {
-    // Cursor-tracked studio key-light spotlight on narrative & approach cards
-    const glowCards = Array.from(
-      document.querySelectorAll('.value-card, .vm-card, .metric-chip, .about-story-card')
-    );
-    glowCards.forEach((card) => {
-      let rect = null;
-      let frameId = 0;
-      let lastPos = null;
-
-      card.addEventListener('pointerenter', () => {
-        rect = card.getBoundingClientRect();
-      });
-      card.addEventListener('pointermove', (e) => {
-        if (!rect) rect = card.getBoundingClientRect();
-        lastPos = { x: e.clientX, y: e.clientY };
-        if (frameId) return;
-        frameId = window.requestAnimationFrame(() => {
-          frameId = 0;
-          if (!lastPos || !rect) return;
-          card.style.setProperty('--mx', `${(lastPos.x - rect.left).toFixed(0)}px`);
-          card.style.setProperty('--my', `${(lastPos.y - rect.top).toFixed(0)}px`);
-        });
-      });
-      card.addEventListener('pointerleave', () => {
-        rect = null;
-        lastPos = null;
-        if (frameId) window.cancelAnimationFrame(frameId);
-        frameId = 0;
-      });
-    });
-
     // Subtle magnetic micro-follow on hero CTAs
     const magneticBtns = Array.from(document.querySelectorAll('.hero-btn'));
     magneticBtns.forEach((btn) => {
@@ -957,23 +675,22 @@
     });
   }
 
-  // Smooth eased metric counter animation when About highlights scroll into view
-  const metricValues = Array.from(document.querySelectorAll('.metric-chip__value'));
+  // Count up the impact figures once when they enter the viewport.
+  const metricValues = Array.from(document.querySelectorAll('.impact-story__number'));
   if ('IntersectionObserver' in window && metricValues.length && !prefersReducedMotion) {
     const animateMetric = (el) => {
-      const raw = (el.textContent || '').trim();
+      const raw = el.textContent.trim();
+      if (motion.matches) return;
       const match = raw.match(/^(\d+)(.*)$/);
       if (!match) return;
       const target = parseInt(match[1], 10);
       const suffix = match[2] || '';
-      const start = target >= 1900 ? target - 16 : 0;
-      const duration = target >= 1900 ? 950 : 850;
       const startTime = performance.now();
 
       const step = (now) => {
-        const t = Math.min(1, (now - startTime) / duration);
+        const t = motion.matches ? 1 : Math.min(1, (now - startTime) / 850);
         const eased = 1 - Math.pow(1 - t, 3);
-        const current = Math.round(start + (target - start) * eased);
+        const current = Math.round(target * eased);
         el.textContent = `${current}${suffix}`;
         if (t < 1) window.requestAnimationFrame(step);
       };
@@ -994,34 +711,42 @@
     metricValues.forEach((el) => metricObserver.observe(el));
   }
 
-  /* Service cards slide one position at a time, including after a swipe or resize. */
-  const servicesTrack = document.getElementById('services-track');
-  if (servicesTrack && servicesTrack.children.length > 1) {
-    const slider = servicesTrack.closest('.services-slider');
-    const controls = slider.querySelector('.services-slider__controls');
-    const rotationButton = controls.querySelector('[data-service-rotation]');
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Both sliders advance by one card and pause on touch, focus or manual navigation.
+  function setupCarousel(trackId, name) {
+    const track = document.getElementById(trackId);
+    if (!track || track.children.length < 2) return;
+    const slider = track.parentElement;
+    const rotationButton = slider.querySelector(`[data-${name}-rotation]`);
+    const controls = rotationButton.parentElement;
     let rotating = !motion.matches;
     let visible = !('IntersectionObserver' in window);
     let hovering = false;
     let timer;
 
-    function slideService(direction) {
-      const last = servicesTrack.scrollWidth - servicesTrack.clientWidth;
-      const left = servicesTrack.scrollLeft;
-      const step = servicesTrack.children[1].offsetLeft - servicesTrack.children[0].offsetLeft;
-      let target = left + direction * step;
-      if (direction > 0 && left >= last - 1) target = 0;
-      if (direction < 0 && left <= 1) target = last;
-      servicesTrack.scrollTo({ left: target, behavior: motion.matches ? 'instant' : 'smooth' });
+    function advance(direction) {
+      const last = track.scrollWidth - track.clientWidth;
+      const left = track.scrollLeft;
+      const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+      // Jump across the boundary without sweeping through every episode.
+      const wrap = direction > 0 ? left >= last - 1 : left <= 1;
+      const target = wrap ? (direction > 0 ? 0 : last) : left + direction * step;
+      track.scrollTo({ left: target, behavior: wrap || motion.matches ? 'instant' : 'smooth' });
     }
 
     function scheduleRotation() {
       window.clearInterval(timer);
       if (rotating && visible && !hovering && !document.hidden) {
-        timer = window.setInterval(() => slideService(1), 8000);
+        timer = window.setInterval(() => {
+          if (!podcastVideoModal?.open) advance(1);
+        }, 8000);
       }
-      rotationButton.textContent = rotating ? 'Pause slideshow' : 'Play slideshow';
+      const label = rotating ? 'Pause slideshow' : 'Play slideshow';
+      if (rotationButton.hasAttribute('aria-label')) {
+        rotationButton.setAttribute('aria-label', label);
+        rotationButton.classList.toggle('is-paused', !rotating);
+      } else {
+        rotationButton.textContent = label;
+      }
     }
 
     function pauseRotation() {
@@ -1033,17 +758,17 @@
       rotating = !rotating;
       scheduleRotation();
     });
-    controls.querySelector('[data-service-prev]').addEventListener('click', () => {
+    controls.querySelector(`[data-${name}-prev]`).addEventListener('click', () => {
       pauseRotation();
-      slideService(-1);
+      advance(-1);
     });
-    controls.querySelector('[data-service-next]').addEventListener('click', () => {
+    controls.querySelector(`[data-${name}-next]`).addEventListener('click', () => {
       pauseRotation();
-      slideService(1);
+      advance(1);
     });
-    servicesTrack.addEventListener('focusin', pauseRotation);
-    servicesTrack.addEventListener('pointerdown', pauseRotation);
-    servicesTrack.addEventListener('wheel', pauseRotation, { passive: true });
+    track.addEventListener('focusin', pauseRotation);
+    track.addEventListener('pointerdown', pauseRotation);
+    track.addEventListener('wheel', pauseRotation, { passive: true });
     slider.addEventListener('pointerenter', (event) => {
       hovering = event.pointerType === 'mouse';
       scheduleRotation();
@@ -1061,179 +786,78 @@
         visible = entry.isIntersecting;
         scheduleRotation();
       }, { threshold: 0.2 });
-      observer.observe(servicesTrack);
+      observer.observe(track);
     }
     controls.hidden = false;
     scheduleRotation();
   }
 
-  /* --------------------------------------------------------------------------
-     9. Service Chips, Smart Pre-Selection & Lead-Time Readiness Meter
-     -------------------------------------------------------------------------- */
-  const briefChips = Array.from(document.querySelectorAll('[data-brief-chip]'));
-  const serviceSelectBtns = Array.from(document.querySelectorAll('[data-select-service]'));
+  setupCarousel('services-track', 'service');
+  setupCarousel('podcast-episodes-rail', 'podcast');
 
-  function toggleBriefChip(chip, forceState) {
-    const next = typeof forceState === 'boolean' ? forceState : !chip.classList.contains('is-selected');
-    chip.classList.toggle('is-selected', next);
-    chip.setAttribute('aria-pressed', String(next));
-  }
+  // Turn the visible covers toward the centre. Keep the links flat so swiping,
+  // snap positions and keyboard focus don't move with the cover artwork.
+  const episodeRail = document.getElementById('podcast-episodes-rail');
+  if (episodeRail && episodeRail.children.length > 1) {
+    const cards = episodeRail.children;
+    let frame = 0;
 
-  briefChips.forEach((chip) => {
-    chip.addEventListener('click', () => toggleBriefChip(chip));
-  });
-
-  serviceSelectBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const serviceName = btn.getAttribute('data-select-service');
-      const targetChip = briefChips.find((c) => c.getAttribute('data-brief-chip') === serviceName);
-      if (targetChip) {
-        toggleBriefChip(targetChip, true);
+    function turnCovers() {
+      frame = 0;
+      const step = cards[1].offsetLeft - cards[0].offsetLeft;
+      if (motion.matches || step <= 0) return;
+      const halfSpan = (episodeRail.clientWidth - cards[0].offsetWidth) / 2;
+      const centre = (episodeRail.scrollLeft + halfSpan) / step;
+      const radius = Math.max(1, halfSpan / step);
+      const first = Math.max(0, Math.floor(centre - radius));
+      const last = Math.min(cards.length - 1, Math.ceil(centre + radius));
+      for (let i = first; i <= last; i++) {
+        const turn = Math.max(-1, Math.min(1, (centre - i) / radius));
+        cards[i].style.setProperty('--turn', turn.toFixed(3));
       }
-      const contactSec = document.getElementById('contact');
-      if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
-      showToast(`Selected "${serviceName}" in your production brief.`);
-    });
-  });
+    }
 
-  const eventDateInput = document.getElementById('event-date');
-  const meterStatus = document.getElementById('prep-meter-status');
-  const meterFill = document.getElementById('prep-meter-fill');
-  const meterHint = document.getElementById('prep-meter-hint');
+    function scheduleCovers() {
+      if (!frame && !motion.matches) frame = requestAnimationFrame(turnCovers);
+    }
 
-  function getLeadTimeTier() {
-    if (!eventDateInput || !eventDateInput.value) {
-      return { label: 'Flexible / TBD', width: '35%', days: null };
-    }
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const chosen = new Date(`${eventDateInput.value}T00:00:00`);
-    const diffDays = Math.ceil((chosen - today) / (1000 * 60 * 60 * 24));
-
-    if (diffDays < 0) {
-      return {
-        label: 'Past Date Selected',
-        width: '15%',
-        hint: 'Please select an upcoming shoot or event date so we can plan crew availability.',
-        days: diffDays
-      };
-    }
-    if (diffDays <= 7) {
-      return {
-        label: `Rapid-Response (${diffDays}d lead)`,
-        width: '45%',
-        hint: 'Short-notice deployment—dispatch via WhatsApp immediately to lock camera & audio crew.',
-        days: diffDays
-      };
-    }
-    if (diffDays <= 21) {
-      return {
-        label: `Standard Prep (${diffDays}d lead)`,
-        width: '76%',
-        hint: 'Great window for run-of-show alignment, crew call sheets, and multi-cam rigging.',
-        days: diffDays
-      };
-    }
-    return {
-      label: `Optimal Early Booking (${diffDays}d lead)`,
-      width: '100%',
-      hint: 'Maximum readiness unlocked: full site reconnaissance, pre-event scripting, and zero-chance execution.',
-      days: diffDays
-    };
+    episodeRail.addEventListener('scroll', scheduleCovers, { passive: true });
+    window.addEventListener('resize', scheduleCovers);
+    motion.addEventListener('change', scheduleCovers);
+    scheduleCovers();
   }
 
-  if (eventDateInput) {
-    eventDateInput.addEventListener('change', () => {
-      const tier = getLeadTimeTier();
-      if (meterStatus) meterStatus.textContent = tier.label;
-      if (meterFill) meterFill.style.width = tier.width;
-      if (meterHint && tier.hint) meterHint.textContent = tier.hint;
+  // A single control pauses both partner rows without resetting their positions.
+  const partners = document.getElementById('clients');
+  const partnerToggle = partners?.querySelector('.partner-toggle');
+  if (partnerToggle) {
+    partnerToggle.hidden = false;
+    partnerToggle.addEventListener('click', () => {
+      const paused = partners.classList.toggle('is-paused');
+      partnerToggle.querySelector('span').textContent = paused ? 'Resume scrolling' : 'Pause scrolling';
     });
   }
 
-  /* --------------------------------------------------------------------------
-     10. Serverless Brief Formatter & Instant Multi-Channel Dispatch
-     -------------------------------------------------------------------------- */
-  const briefForm = document.getElementById('brief-form');
-  const emailBtn = document.getElementById('dispatch-email-btn');
-  const copyBtn = document.getElementById('copy-brief-btn');
+  // Keep the draft on this page until the visitor opens their chosen app.
+  const draft = document.getElementById('contact-draft');
+  if (draft) {
+    const message = draft.querySelector('textarea');
+    const channels = Array.from(contactEl.querySelectorAll('[data-message-param]'), (link) => ({
+      link,
+      base: link.href,
+      param: link.dataset.messageParam
+    }));
 
-  function collectBriefPayload() {
-    const name = (document.getElementById('client-name')?.value || '').trim();
-    const org = (document.getElementById('client-org')?.value || '').trim();
-    const email = (document.getElementById('client-email')?.value || '').trim();
-    const phone = (document.getElementById('client-phone')?.value || '').trim();
-    const sector = document.getElementById('client-sector')?.value || 'Corporate / Institutional';
-    const eventDate = document.getElementById('event-date')?.value || 'TBD / Flexible';
-    const notes = (document.getElementById('project-brief')?.value || '').trim();
-
-    const selectedServices = briefChips
-      .filter((c) => c.classList.contains('is-selected'))
-      .map((c) => c.getAttribute('data-brief-chip'));
-
-    const refId = `MMA-${Date.now().toString(36).slice(-5).toUpperCase()}`;
-    const tier = getLeadTimeTier();
-
-    const formattedText = [
-      `*MEDIA MASHARIKI AFRICA — PRODUCTION BRIEF (${refId})*`,
-      `-----------------------------------------`,
-      `• *Client:* ${name || 'Not provided'}${org ? ` (${org})` : ''}`,
-      `• *Sector:* ${sector}`,
-      `• *Services:* ${selectedServices.length ? selectedServices.join(', ') : 'General Consultation'}`,
-      `• *Target Date:* ${eventDate} (${tier.label})`,
-      email ? `• *Email:* ${email}` : null,
-      phone ? `• *Phone:* ${phone}` : null,
-      notes ? `\n*Project Objectives & Venue:*\n${notes}` : null
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    return { name, email, refId, selectedServices, formattedText };
-  }
-
-  function validateMinimumFields(payload) {
-    if (!payload.name) {
-      document.getElementById('client-name')?.focus();
-      showToast('Please enter your name before dispatching your brief.');
-      return false;
+    function updateContactLinks() {
+      const text = message.value.trim();
+      channels.forEach(({ link, base, param }) => {
+        const body = param === 'body' ? text.replace(/\n/g, '\r\n') : text;
+        link.href = body ? `${base}?${param}=${encodeURIComponent(body)}` : base;
+      });
     }
-    return true;
-  }
 
-  if (briefForm) {
-    briefForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const payload = collectBriefPayload();
-      if (!validateMinimumFields(payload)) return;
-
-      const waUrl = `https://wa.me/${STUDIO_WHATSAPP}?text=${encodeURIComponent(payload.formattedText)}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-      showToast(`Opening WhatsApp brief (${payload.refId}) for CEO Zemirah Harrup's desk.`);
-    });
-  }
-
-  if (emailBtn) {
-    emailBtn.addEventListener('click', () => {
-      const payload = collectBriefPayload();
-      if (!validateMinimumFields(payload)) return;
-
-      const subject = `Production Brief [${payload.refId}] — ${payload.selectedServices.join(', ') || 'Media Mashariki Africa'}`;
-      const plainBody = payload.formattedText.replace(/\*/g, '');
-      window.location.href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
-      showToast(`Prepared email brief (${payload.refId}) to ${STUDIO_EMAIL}.`);
-    });
-  }
-
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const payload = collectBriefPayload();
-      const plainBody = payload.formattedText.replace(/\*/g, '');
-      try {
-        await navigator.clipboard.writeText(plainBody);
-        showToast(`Copied brief (${payload.refId}) to clipboard.`);
-      } catch {
-        showToast('Could not access clipboard automatically—please use WhatsApp or Email.');
-      }
-    });
+    message.addEventListener('input', updateContactLinks);
+    window.addEventListener('pageshow', updateContactLinks);
+    draft.hidden = false;
   }
 })();

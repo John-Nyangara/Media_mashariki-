@@ -1,0 +1,62 @@
+<section class="section band--black section--impact" id="impact" aria-labelledby="impact-title">
+  <span id="about" aria-hidden="true"></span>
+  <div class="container">
+    <div class="impact-grid">
+      <div class="section-header reveal-up">
+        <span class="section-index">Foundation in action</span>
+        <h2 class="section-title" id="impact-title">Our <span class="text-vermilion">Impact</span></h2>
+        <p class="section-subtitle"><%= site.impact.intro %></p>
+      </div>
+
+      <div class="impact-stories reveal-up">
+        <% site.impact.stories.forEach((story, i) => { %>
+          <article class="impact-story">
+            <h3>
+              <button type="button" data-impact-story aria-expanded="<%= i === 0 %>"
+                aria-disabled="<%= i === 0 %>" aria-controls="impact-description-<%= i %>"
+                aria-label="<%= story.figure %> <%= story.title %>">
+                <span class="impact-story__number" aria-hidden="true"><%= story.figure %></span>
+                <%= story.title %>
+                <span class="impact-story__mark" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <p id="impact-description-<%= i %>"<%= i === 0 ? '' : ' hidden' %>><%= story.description %></p>
+          </article>
+        <% }) %>
+      </div>
+
+      <div class="impact-gallery reveal-up" style="--delay: 120ms">
+        <div class="impact-stack" data-tilt-card aria-live="polite">
+          <% site.impact.stories.forEach((story, i) => { %>
+            <figure class="impact-print" data-depth="<%= i %>" aria-hidden="<%= i !== 0 %>">
+              <img src="<%= story.image %>" alt="<%= story.alt %>" loading="lazy" decoding="async" />
+              <figcaption>
+                <span><%= story.caption %></span>
+                <span><%= String(i + 1).padStart(2, '0') %> / <%= String(site.impact.stories.length).padStart(2, '0') %></span>
+              </figcaption>
+            </figure>
+          <% }) %>
+        </div>
+        <button class="impact-next" type="button" aria-label="Show next impact story">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="impact-audio reveal-up">
+      <div>
+        <h3>Before the first question</h3>
+        <p>A sound check helps student reporters catch problems before an interview. Play a short chord to check your speakers or headphones.</p>
+      </div>
+      <div class="oscilloscope-wrap" id="eq-visualizer">
+        <canvas id="dolby-waveform-canvas" class="oscilloscope-canvas" width="560" height="112" aria-hidden="true"></canvas>
+      </div>
+      <button type="button" class="audio-demo-btn" id="audio-tone-toggle" aria-pressed="false">
+        <span id="audio-btn-icon" aria-hidden="true">▶</span>
+        <span id="audio-btn-label">Play sound check</span>
+      </button>
+    </div>
+  </div>
+</section>
