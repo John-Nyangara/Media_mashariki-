@@ -6767,3 +6767,161 @@ body {
 .vm-card__quote {
   line-height: 1.48;
 }
+
+/* Keep the hero story selector compact while exposing five scenes at a time. */
+.hero-scene-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-scene-tabs {
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+
+.hero-scene-dot[hidden] {
+  display: none;
+}
+
+.hero-scene-page {
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 9px;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.075);
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.hero-scene-page:hover:not(:disabled) {
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+}
+
+.hero-scene-page:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+/* Let the active hero photograph show through the story card. */
+.hero-spotlight-card {
+  background: rgba(12, 9, 8, 0.48);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+
+.hero-spotlight-card::before {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.035), rgba(8, 6, 5, 0.12));
+}
+
+@media (max-width: 580px) {
+  .hero-scene-picker {
+    gap: 3px;
+  }
+
+  .hero-scene-tabs {
+    gap: 2px;
+  }
+
+  .hero-scene-dot {
+    min-width: 29px;
+    min-height: 30px;
+    padding: 4px 3px;
+    font-size: 0.62rem;
+  }
+
+  .hero-scene-page {
+    flex-basis: 24px;
+    width: 24px;
+    height: 30px;
+  }
+}
+
+.pillars-section-header {
+  margin-bottom: 28px;
+}
+
+.pillars-section-header .section-index {
+  margin-bottom: 0;
+}
+
+/* Services share one scrollable row at every screen width. */
+.services-slider__controls:not([hidden]) {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.services-slider__controls button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 2rem;
+  background: var(--espresso);
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+}
+
+.services-slider__controls button:hover {
+  border-color: var(--vermilion);
+}
+
+.services-slider__track {
+  --service-gap: clamp(1.25rem, 2.4vw, 2rem);
+  display: flex;
+  gap: var(--service-gap);
+  overflow-x: auto;
+  padding-block: 0.5rem 1.25rem;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--vermilion) var(--espresso);
+  scrollbar-width: thin;
+}
+
+.services-slider__track > .service-card {
+  flex: 0 0 calc((100% - 2 * var(--service-gap)) / 3);
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  scroll-snap-align: start;
+}
+
+.services-slider .service-card__title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+}
+
+.services-slider .service-card__summary {
+  margin: 0 0 1.75rem;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.services-slider .service-card__footer {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+@media (max-width: 960px) {
+  .services-slider__track > .service-card {
+    flex-basis: calc((100% - var(--service-gap)) / 2);
+  }
+}
+
+@media (max-width: 640px) {
+  .services-slider__track > .service-card {
+    flex-basis: 88%;
+  }
+}

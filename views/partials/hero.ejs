@@ -48,6 +48,46 @@
       loading="lazy"
       decoding="async"
     />
+    <img
+      data-src="assets/images/work/service-content-production.jpg"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="cam-g"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      data-src="assets/images/work/service-event-coverage.jpg"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="cam-i"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      data-src="assets/images/work/service-mentorship.jpg"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="cam-j"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      data-src="assets/images/podcast/i-testify-couch-set.jpg"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="cam-n"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      data-src="assets/images/work/hero-community-stories-collage.jpeg"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="cam-o"
+      loading="lazy"
+      decoding="async"
+    />
 
     <!-- Shutter Flash on Scene Switch -->
     <div class="vf-shutter-flash" id="vf-shutter-flash"></div>
@@ -71,24 +111,28 @@
       </h1>
 
       <p class="hero-stage__lead">
-        Advance information literacy through journalism (ICT) to promote an alert and responsive society.
+        Media Mashariki Africa Foundation (MMAF) is a Kenya based not-for-profit foundation established in 2008 as the social arm of Media Mashariki Africa. It seeks to transform the lives and livelihoods of the people of Africa by advancing information literacy through journalism (ICT) to promote an alert and responsive society.
       </p>
 
       <div class="hero-stage__ctas">
         <a href="#contact" class="hero-btn hero-btn--solid">
-          <span>Start a project</span>
+          <span>Support Mission</span>
         </a>
-        <a href="#services" class="hero-btn hero-btn--outline">
-          <span>Explore services</span>
+        <a href="#pillars" class="hero-btn hero-btn--outline">
+          <span>Pillars</span>
         </a>
       </div>
     </div>
 
-    <!-- Bottom-Right Floating Smoked-Glass Spotlight Card -->
-    <aside class="hero-spotlight-card reveal-up" style="--delay: 140ms" aria-label="Studio Spotlight & Scene Switcher">
+    <!-- Floating image story card and scene switcher -->
+    <aside class="hero-spotlight-card reveal-up" style="--delay: 140ms" aria-label="Hero image story and scene switcher">
       <div class="hero-spotlight-card__top">
         <span class="hero-spotlight-card__sparkle" aria-hidden="true">✦</span>
-        <div class="hero-scene-tabs" role="tablist" aria-label="Switch Hero Studio Backdrop">
+        <div class="hero-scene-picker" role="group" aria-label="Hero story navigation">
+          <button type="button" class="hero-scene-page" data-feed-page-prev aria-label="Show previous five stories" title="Previous five stories" disabled>
+            <span aria-hidden="true">&lsaquo;</span>
+          </button>
+          <div class="hero-scene-tabs" role="tablist" aria-label="Select a hero story">
           <button
             type="button"
             role="tab"
@@ -97,7 +141,7 @@
             data-feed-target="cam-a"
             data-feed-code="MEDIA MENTORSHIP"
             data-feed-headline="Passing the camera forward"
-            data-feed-sub="Practical training for new storytellers"
+            data-feed-sub="A young storyteller learns behind the camera"
             title="Media mentorship"
           >01</button>
           <button
@@ -107,8 +151,8 @@
             class="hero-scene-dot"
             data-feed-target="cam-b"
             data-feed-code="COMMUNITY EVENT COVERAGE"
-            data-feed-headline="Every gathering has a story"
-            data-feed-sub="Field video &amp; photography"
+            data-feed-headline="Stories from the school grounds"
+            data-feed-sub="A camera operator records a student gathering"
             title="Community event filming"
           >02</button>
           <button
@@ -117,9 +161,9 @@
             aria-selected="false"
             class="hero-scene-dot"
             data-feed-target="cam-c"
-            data-feed-code="ONLINE CONTENT &amp; BROADCAST"
-            data-feed-headline="Stories made for every screen"
-            data-feed-sub="Interviews · livestreams · digital"
+            data-feed-code="FIELD CREW"
+            data-feed-headline="A field crew, working as one"
+            data-feed-sub="People and cameras come together to tell the story"
             title="Online content production"
           >03</button>
           <button
@@ -128,9 +172,9 @@
             aria-selected="false"
             class="hero-scene-dot"
             data-feed-target="cam-d"
-            data-feed-code="DOCUMENTARY STORYTELLING"
-            data-feed-headline="Real voices. Real impact."
-            data-feed-sub="Field research · filming · edit"
+            data-feed-code="FILM PRODUCTION"
+            data-feed-headline="Production begins with the right tools"
+            data-feed-sub="A cinema camera set up for the next shot"
             title="Documentary production"
           >04</button>
           <button
@@ -140,8 +184,8 @@
             class="hero-scene-dot"
             data-feed-target="cam-e"
             data-feed-code="COMMUNITY OUTREACH"
-            data-feed-headline="Media that brings people in"
-            data-feed-sub="Listening · dialogue · engagement"
+            data-feed-headline="Listening in the community"
+            data-feed-sub="Field conversations bring local perspectives forward"
             title="Community outreach"
           >05</button>
           <button
@@ -149,19 +193,84 @@
             role="tab"
             aria-selected="false"
             class="hero-scene-dot"
+            hidden
             data-feed-target="cam-f"
             data-feed-code="FIELD TRAINING"
-            data-feed-headline="Hands-on camera training"
-            data-feed-sub="Building practical media skills"
+            data-feed-headline="Learning the camera together"
+            data-feed-sub="Hands-on guidance for emerging storytellers"
             title="Field camera training"
           >06</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            hidden
+            data-feed-target="cam-g"
+            data-feed-code="CONTENT PRODUCTION"
+            data-feed-headline="Conversations captured with care"
+            data-feed-sub="An interview setup brings a speaker's story to the screen"
+            title="Interview content production"
+          >07</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            hidden
+            data-feed-target="cam-i"
+            data-feed-code="EVENT COVERAGE"
+            data-feed-headline="A community gathering, remembered"
+            data-feed-sub="Event filming shares the moment with a wider audience"
+            title="Community event coverage"
+          >08</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            hidden
+            data-feed-target="cam-j"
+            data-feed-code="MEDIA MENTORSHIP"
+            data-feed-headline="Skills passed to the next generation"
+            data-feed-sub="A mentor guides a young learner on a camera"
+            title="One-to-one camera mentorship"
+          >09</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            hidden
+            data-feed-target="cam-n"
+            data-feed-code="I TESTIFY! PODCAST"
+            data-feed-headline="A seat for honest conversations"
+            data-feed-sub="The podcast set is ready to welcome its next guest"
+            title="I TESTIFY! podcast set"
+          >10</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            hidden
+            data-feed-target="cam-o"
+            data-feed-code="COMMUNITY MEDIA TRAINING"
+            data-feed-headline="Media skills in the classroom and field"
+            data-feed-sub="Young people learn, ask questions, and share local stories on camera"
+            title="Community media training"
+          >11</button>
+          </div>
+          <button type="button" class="hero-scene-page" data-feed-page-next aria-label="Show next five stories" title="Next five stories">
+            <span aria-hidden="true">&rsaquo;</span>
+          </button>
         </div>
       </div>
 
       <p class="hero-spotlight-card__kicker" id="vf-cam-code">MEDIA MENTORSHIP</p>
       <h2 class="hero-spotlight-card__headline" id="vf-headline">Passing the camera forward</h2>
       <p class="hero-spotlight-card__meta" id="vf-sub">
-        Practical training for new storytellers
+        A young storyteller learns behind the camera
       </p>
     </aside>
   </div>

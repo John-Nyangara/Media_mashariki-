@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=89ae131c7b" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=edd8035169" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -146,6 +146,46 @@
       loading="lazy"
       decoding="async"
     />
+    <img
+      data-src="assets/images/work/service-content-production.jpg"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="cam-g"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      data-src="assets/images/work/service-event-coverage.jpg"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="cam-i"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      data-src="assets/images/work/service-mentorship.jpg"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="cam-j"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      data-src="assets/images/podcast/i-testify-couch-set.jpg"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="cam-n"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      data-src="assets/images/work/hero-community-stories-collage.jpeg"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="cam-o"
+      loading="lazy"
+      decoding="async"
+    />
 
     <!-- Shutter Flash on Scene Switch -->
     <div class="vf-shutter-flash" id="vf-shutter-flash"></div>
@@ -172,21 +212,25 @@
         Media Mashariki Africa Foundation (MMAF) is a Kenya based not-for-profit foundation established in 2008 as the social arm of Media Mashariki Africa. It seeks to transform the lives and livelihoods of the people of Africa by advancing information literacy through journalism (ICT) to promote an alert and responsive society.
       </p>
 
-      <div class="hero-stage__ctas">  
+      <div class="hero-stage__ctas">
         <a href="#contact" class="hero-btn hero-btn--solid">
           <span>Support Mission</span>
         </a>
         <a href="#pillars" class="hero-btn hero-btn--outline">
-          <span>Core Pillars</span>
+          <span>Pillars</span>
         </a>
       </div>
     </div>
 
-    <!-- Bottom-Right Floating Smoked-Glass Spotlight Card -->
-    <aside class="hero-spotlight-card reveal-up" style="--delay: 140ms" aria-label="Studio Spotlight & Scene Switcher">
+    <!-- Floating image story card and scene switcher -->
+    <aside class="hero-spotlight-card reveal-up" style="--delay: 140ms" aria-label="Hero image story and scene switcher">
       <div class="hero-spotlight-card__top">
         <span class="hero-spotlight-card__sparkle" aria-hidden="true">✦</span>
-        <div class="hero-scene-tabs" role="tablist" aria-label="Switch Hero Studio Backdrop">
+        <div class="hero-scene-picker" role="group" aria-label="Hero story navigation">
+          <button type="button" class="hero-scene-page" data-feed-page-prev aria-label="Show previous five stories" title="Previous five stories" disabled>
+            <span aria-hidden="true">&lsaquo;</span>
+          </button>
+          <div class="hero-scene-tabs" role="tablist" aria-label="Select a hero story">
           <button
             type="button"
             role="tab"
@@ -195,7 +239,7 @@
             data-feed-target="cam-a"
             data-feed-code="MEDIA MENTORSHIP"
             data-feed-headline="Passing the camera forward"
-            data-feed-sub="Practical training for new storytellers"
+            data-feed-sub="A young storyteller learns behind the camera"
             title="Media mentorship"
           >01</button>
           <button
@@ -205,8 +249,8 @@
             class="hero-scene-dot"
             data-feed-target="cam-b"
             data-feed-code="COMMUNITY EVENT COVERAGE"
-            data-feed-headline="Every gathering has a story"
-            data-feed-sub="Field video &amp; photography"
+            data-feed-headline="Stories from the school grounds"
+            data-feed-sub="A camera operator records a student gathering"
             title="Community event filming"
           >02</button>
           <button
@@ -215,9 +259,9 @@
             aria-selected="false"
             class="hero-scene-dot"
             data-feed-target="cam-c"
-            data-feed-code="ONLINE CONTENT &amp; BROADCAST"
-            data-feed-headline="Stories made for every screen"
-            data-feed-sub="Interviews · livestreams · digital"
+            data-feed-code="FIELD CREW"
+            data-feed-headline="A field crew, working as one"
+            data-feed-sub="People and cameras come together to tell the story"
             title="Online content production"
           >03</button>
           <button
@@ -226,9 +270,9 @@
             aria-selected="false"
             class="hero-scene-dot"
             data-feed-target="cam-d"
-            data-feed-code="DOCUMENTARY STORYTELLING"
-            data-feed-headline="Real voices. Real impact."
-            data-feed-sub="Field research · filming · edit"
+            data-feed-code="FILM PRODUCTION"
+            data-feed-headline="Production begins with the right tools"
+            data-feed-sub="A cinema camera set up for the next shot"
             title="Documentary production"
           >04</button>
           <button
@@ -238,8 +282,8 @@
             class="hero-scene-dot"
             data-feed-target="cam-e"
             data-feed-code="COMMUNITY OUTREACH"
-            data-feed-headline="Media that brings people in"
-            data-feed-sub="Listening · dialogue · engagement"
+            data-feed-headline="Listening in the community"
+            data-feed-sub="Field conversations bring local perspectives forward"
             title="Community outreach"
           >05</button>
           <button
@@ -247,19 +291,84 @@
             role="tab"
             aria-selected="false"
             class="hero-scene-dot"
+            hidden
             data-feed-target="cam-f"
             data-feed-code="FIELD TRAINING"
-            data-feed-headline="Hands-on camera training"
-            data-feed-sub="Building practical media skills"
+            data-feed-headline="Learning the camera together"
+            data-feed-sub="Hands-on guidance for emerging storytellers"
             title="Field camera training"
           >06</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            hidden
+            data-feed-target="cam-g"
+            data-feed-code="CONTENT PRODUCTION"
+            data-feed-headline="Conversations captured with care"
+            data-feed-sub="An interview setup brings a speaker's story to the screen"
+            title="Interview content production"
+          >07</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            hidden
+            data-feed-target="cam-i"
+            data-feed-code="EVENT COVERAGE"
+            data-feed-headline="A community gathering, remembered"
+            data-feed-sub="Event filming shares the moment with a wider audience"
+            title="Community event coverage"
+          >08</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            hidden
+            data-feed-target="cam-j"
+            data-feed-code="MEDIA MENTORSHIP"
+            data-feed-headline="Skills passed to the next generation"
+            data-feed-sub="A mentor guides a young learner on a camera"
+            title="One-to-one camera mentorship"
+          >09</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            hidden
+            data-feed-target="cam-n"
+            data-feed-code="I TESTIFY! PODCAST"
+            data-feed-headline="A seat for honest conversations"
+            data-feed-sub="The podcast set is ready to welcome its next guest"
+            title="I TESTIFY! podcast set"
+          >10</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            hidden
+            data-feed-target="cam-o"
+            data-feed-code="COMMUNITY MEDIA TRAINING"
+            data-feed-headline="Media skills in the classroom and field"
+            data-feed-sub="Young people learn, ask questions, and share local stories on camera"
+            title="Community media training"
+          >11</button>
+          </div>
+          <button type="button" class="hero-scene-page" data-feed-page-next aria-label="Show next five stories" title="Next five stories">
+            <span aria-hidden="true">&rsaquo;</span>
+          </button>
         </div>
       </div>
 
       <p class="hero-spotlight-card__kicker" id="vf-cam-code">MEDIA MENTORSHIP</p>
       <h2 class="hero-spotlight-card__headline" id="vf-headline">Passing the camera forward</h2>
       <p class="hero-spotlight-card__meta" id="vf-sub">
-        Practical training for new storytellers
+        A young storyteller learns behind the camera
       </p>
     </aside>
   </div>
@@ -275,15 +384,8 @@
   </svg>
 
   <div class="container">
-    <div class="section-header reveal-up">
-      <span class="section-index">CORE STRATEGIC PILLARS</span>
-      <h2 class="section-title">
-        Insight, outreach &amp;<br />
-        <span class="text-accent-contrast">measurable impact.</span>
-      </h2>
-      <p class="section-subtitle">
-        Four foundational pillars driving Media Mashariki Africa’s evidence-led messaging, citizen engagement, grassroots cinema outreach, and institutional capacity building.
-      </p>
+    <div class="section-header pillars-section-header reveal-up">
+      <span class="section-index">CORE PILLARS</span>
     </div>
 
     <div class="pillars-grid">
@@ -747,597 +849,77 @@
   <div class="container">
     <div class="section-header reveal-up">
       <span class="section-index">03 · SERVICES OFFERED</span>
-      <h2 class="section-title">
+      <h2 class="section-title" id="services-title">
         Five specialist<br />
         <span class="text-vermilion">production divisions.</span>
       </h2>
-      <p class="section-subtitle">
-        Explore our five services. Open any card for full capabilities or add it directly to your project brief.
-      </p>
     </div>
 
-    <div class="services-bento">
+    <div class="services-slider">
+      <div class="services-slider__controls" hidden>
+        <button type="button" data-service-rotation aria-controls="services-track">Pause slideshow</button>
+        <button type="button" data-service-prev aria-label="Previous service" aria-controls="services-track">&#8592;</button>
+        <button type="button" data-service-next aria-label="Next service" aria-controls="services-track">&#8594;</button>
+      </div>
 
-        <article
-          class="service-card service-card--wide reveal-up"
-          style="--delay: 0ms"
-          data-tilt-card
-          data-service-card
-        >
-          <div class="service-card__spotlight" aria-hidden="true"></div>
+      <div class="services-slider__track" id="services-track" role="region" aria-labelledby="services-title" tabindex="0">
 
-          <div class="service-card__head">
-            <div class="service-card__icon-wrap" aria-hidden="true">
-
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg>
-
-            </div>
-            <div class="service-card__badges">
-              <span class="service-card__badge">MULTI-CAM 4K</span>
-              <span class="service-card__num">01</span>
-            </div>
-          </div>
-
-          <img
-            class="service-card__image"
-            src="assets/images/work/service-event-coverage.jpg"
-            alt="A camera crew records a community event under a tent"
-            loading="lazy"
-            decoding="async"
-          />
-
-          <h3 class="service-card__title">Event Video Coverage &amp; Photography</h3>
-          <p class="service-card__summary">Photo and video coverage for events, forums and public gatherings.</p>
-
-          <div class="service-card__footer">
-            <button
-              type="button"
-              class="service-info-btn"
-              data-service-drawer-open
-              aria-expanded="false"
-              aria-controls="service-drawer-event-coverage"
-            >
-              <span>More details</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            </button>
-
-            <button
-              type="button"
-              class="service-select-btn"
-              data-select-service="Events &amp; Photography"
-            >
-              <span>Add to Project Brief</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-
-          <!-- Zero-Layout-Shift In-Card Glassmorphic Detail Sheet -->
-          <div
-            class="service-card__drawer"
-            id="service-drawer-event-coverage"
-            role="region"
-            aria-label="Event Video Coverage &amp; Photography details"
-            aria-hidden="true"
-          >
-            <div class="service-card__drawer-head">
-              <span class="service-card__badge">MULTI-CAM 4K · 01</span>
-              <button
-                type="button"
-                class="service-drawer-close"
-                data-service-drawer-close
-                aria-label="Close Event Video Coverage &amp; Photography details"
-                tabindex="-1"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <article class="service-card">
+            <h3 class="service-card__title">Event Video Coverage &amp; Photography</h3>
+            <p class="service-card__summary">We film and photograph your event, from the speeches to the moments between sessions. You get photos and a highlight video to share with guests and the press.</p>
+            <div class="service-card__footer">
+              <button type="button" class="service-select-btn" data-select-service="Events &amp; Photography"
+                aria-label="Add Event Video Coverage &amp; Photography to project brief">
+                Add to Project Brief <span aria-hidden="true">&#8599;</span>
               </button>
             </div>
+          </article>
 
-            <div class="service-card__drawer-body">
-              <h4 class="service-card__drawer-title">Event Video Coverage &amp; Photography</h4>
-              <p class="service-card__detail-copy">End-to-end multi-camera cinema video coverage and high-resolution editorial still photography for corporate summits, parliamentary sittings, county forums, and milestone institutional events.</p>
-              <ul class="service-card__list">
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Multi-camera switched cinema coverage</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Executive portraits &amp; press photography</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Same-day highlight reels &amp; media kits</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Crisp digital &amp; Dolby audio capture</span>
-                  </li>
-
-              </ul>
-            </div>
-
-            <div class="service-card__drawer-foot">
-              <button
-                type="button"
-                class="service-select-btn"
-                data-select-service="Events &amp; Photography"
-                tabindex="-1"
-              >
-                <span>Add to Project Brief</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <article class="service-card">
+            <h3 class="service-card__title">Online Content Production, Graphics &amp; Print</h3>
+            <p class="service-card__summary">We stream your events live, record podcasts and create videos for social media. We also design brochures, reports and graphics for print or online use.</p>
+            <div class="service-card__footer">
+              <button type="button" class="service-select-btn" data-select-service="Digital, Live &amp; Print"
+                aria-label="Add Online Content Production, Graphics &amp; Print to project brief">
+                Add to Project Brief <span aria-hidden="true">&#8599;</span>
               </button>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article
-          class="service-card service-card--wide reveal-up"
-          style="--delay: 60ms"
-          data-tilt-card
-          data-service-card
-        >
-          <div class="service-card__spotlight" aria-hidden="true"></div>
-
-          <div class="service-card__head">
-            <div class="service-card__icon-wrap" aria-hidden="true">
-
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="8" cy="12" r="2.2" fill="currentColor"/><path d="M13 10v4M16 10l2 4M18 10l-2 4"/></svg>
-
-            </div>
-            <div class="service-card__badges">
-              <span class="service-card__badge">LIVE &amp; DIGITAL</span>
-              <span class="service-card__num">02</span>
-            </div>
-          </div>
-
-          <img
-            class="service-card__image"
-            src="assets/images/work/service-content-production.jpg"
-            alt="A presenter speaks on camera during a media production"
-            loading="lazy"
-            decoding="async"
-          />
-
-          <h3 class="service-card__title">Online Content Production, Graphics &amp; Print</h3>
-          <p class="service-card__summary">Livestreams, podcasts, graphics and print content for your brand.</p>
-
-          <div class="service-card__footer">
-            <button
-              type="button"
-              class="service-info-btn"
-              data-service-drawer-open
-              aria-expanded="false"
-              aria-controls="service-drawer-online-content-graphics"
-            >
-              <span>More details</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            </button>
-
-            <button
-              type="button"
-              class="service-select-btn"
-              data-select-service="Digital, Live &amp; Print"
-            >
-              <span>Add to Project Brief</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-
-          <!-- Zero-Layout-Shift In-Card Glassmorphic Detail Sheet -->
-          <div
-            class="service-card__drawer"
-            id="service-drawer-online-content-graphics"
-            role="region"
-            aria-label="Online Content Production, Graphics &amp; Print details"
-            aria-hidden="true"
-          >
-            <div class="service-card__drawer-head">
-              <span class="service-card__badge">LIVE &amp; DIGITAL · 02</span>
-              <button
-                type="button"
-                class="service-drawer-close"
-                data-service-drawer-close
-                aria-label="Close Online Content Production, Graphics &amp; Print details"
-                tabindex="-1"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <article class="service-card">
+            <h3 class="service-card__title">Documentary Production</h3>
+            <p class="service-card__summary">We turn real stories into documentary films. We research the subject, film interviews on location and edit the footage into a story your audience can follow.</p>
+            <div class="service-card__footer">
+              <button type="button" class="service-select-btn" data-select-service="Impact Documentaries"
+                aria-label="Add Documentary Production to project brief">
+                Add to Project Brief <span aria-hidden="true">&#8599;</span>
               </button>
             </div>
+          </article>
 
-            <div class="service-card__drawer-body">
-              <h4 class="service-card__drawer-title">Online Content Production, Graphics &amp; Print</h4>
-              <p class="service-card__detail-copy">Broadcast livestreaming, flagship video podcasting (home of I TESTIFY! podcast), social-first digital campaigns, corporate brand design, and precision print packaging.</p>
-              <ul class="service-card__list">
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Multi-platform HD/4K livestream production</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Turnkey video &amp; audio podcast production</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Corporate reports, brochures &amp; brand identity</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Motion graphics, lower-thirds &amp; broadcast packaging</span>
-                  </li>
-
-              </ul>
-            </div>
-
-            <div class="service-card__drawer-foot">
-              <button
-                type="button"
-                class="service-select-btn"
-                data-select-service="Digital, Live &amp; Print"
-                tabindex="-1"
-              >
-                <span>Add to Project Brief</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <article class="service-card">
+            <h3 class="service-card__title">Media Liaison &amp; Consultancy Services</h3>
+            <p class="service-card__summary">We help your team explain its work to the public. We plan what to say, connect you with journalists and help you prepare for interviews and press briefings.</p>
+            <div class="service-card__footer">
+              <button type="button" class="service-select-btn" data-select-service="Media Liaison &amp; PR"
+                aria-label="Add Media Liaison &amp; Consultancy Services to project brief">
+                Add to Project Brief <span aria-hidden="true">&#8599;</span>
               </button>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article
-          class="service-card  reveal-up"
-          style="--delay: 120ms"
-          data-tilt-card
-          data-service-card
-        >
-          <div class="service-card__spotlight" aria-hidden="true"></div>
-
-          <div class="service-card__head">
-            <div class="service-card__icon-wrap" aria-hidden="true">
-
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="7" r="3"/><circle cx="15" cy="7" r="3"/><rect x="4" y="10" width="14" height="8" rx="2"/><path d="m18 12 4-2v8l-4-2M9 18l-3 4M14 18l3 4"/></svg>
-
-            </div>
-            <div class="service-card__badges">
-              <span class="service-card__badge">CINEMA STORYTELLING</span>
-              <span class="service-card__num">03</span>
-            </div>
-          </div>
-
-          <img
-            class="service-card__image"
-            src="assets/images/work/service-documentary.jpg"
-            alt="A field video crew films a student interview outdoors"
-            loading="lazy"
-            decoding="async"
-          />
-
-          <h3 class="service-card__title">Documentary Production</h3>
-          <p class="service-card__summary">Documentary films from research through final edit and mastering.</p>
-
-          <div class="service-card__footer">
-            <button
-              type="button"
-              class="service-info-btn"
-              data-service-drawer-open
-              aria-expanded="false"
-              aria-controls="service-drawer-documentary-production"
-            >
-              <span>More details</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            </button>
-
-            <button
-              type="button"
-              class="service-select-btn"
-              data-select-service="Impact Documentaries"
-            >
-              <span>Add to Project Brief</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-
-          <!-- Zero-Layout-Shift In-Card Glassmorphic Detail Sheet -->
-          <div
-            class="service-card__drawer"
-            id="service-drawer-documentary-production"
-            role="region"
-            aria-label="Documentary Production details"
-            aria-hidden="true"
-          >
-            <div class="service-card__drawer-head">
-              <span class="service-card__badge">CINEMA STORYTELLING · 03</span>
-              <button
-                type="button"
-                class="service-drawer-close"
-                data-service-drawer-close
-                aria-label="Close Documentary Production details"
-                tabindex="-1"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <article class="service-card">
+            <h3 class="service-card__title">Media Mentorship</h3>
+            <p class="service-card__summary">We teach new filmmakers and communications teams how to use cameras, set up lighting, record sound and edit footage. You practise each skill with guidance from a mentor.</p>
+            <div class="service-card__footer">
+              <button type="button" class="service-select-btn" data-select-service="Talent Mentorship"
+                aria-label="Add Media Mentorship to project brief">
+                Add to Project Brief <span aria-hidden="true">&#8599;</span>
               </button>
             </div>
+          </article>
 
-            <div class="service-card__drawer-body">
-              <h4 class="service-card__drawer-title">Documentary Production</h4>
-              <p class="service-card__detail-copy">Research-driven institutional, humanitarian, and corporate documentaries crafted from field story development through color grading and theatrical/broadcast sound mastering.</p>
-              <ul class="service-card__list">
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Field research, scripting &amp; storyboarding</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Cinema camera &amp; aerial field cinematography</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Multilingual subtitling &amp; voiceover mastering</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Donor impact &amp; legacy archive films</span>
-                  </li>
-
-              </ul>
-            </div>
-
-            <div class="service-card__drawer-foot">
-              <button
-                type="button"
-                class="service-select-btn"
-                data-select-service="Impact Documentaries"
-                tabindex="-1"
-              >
-                <span>Add to Project Brief</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="service-card  reveal-up"
-          style="--delay: 180ms"
-          data-tilt-card
-          data-service-card
-        >
-          <div class="service-card__spotlight" aria-hidden="true"></div>
-
-          <div class="service-card__head">
-            <div class="service-card__icon-wrap" aria-hidden="true">
-
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 12h20"/></svg>
-
-            </div>
-            <div class="service-card__badges">
-              <span class="service-card__badge">STRATEGIC COMMS</span>
-              <span class="service-card__num">04</span>
-            </div>
-          </div>
-
-          <img
-            class="service-card__image"
-            src="assets/images/work/service-media-consultancy.jpg"
-            alt="A community discussion is recorded during field outreach"
-            loading="lazy"
-            decoding="async"
-          />
-
-          <h3 class="service-card__title">Media Liaison &amp; Consultancy Services</h3>
-          <p class="service-card__summary">Communications advice, press liaison and public messaging for organizations.</p>
-
-          <div class="service-card__footer">
-            <button
-              type="button"
-              class="service-info-btn"
-              data-service-drawer-open
-              aria-expanded="false"
-              aria-controls="service-drawer-media-liaison-consultancy"
-            >
-              <span>More details</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            </button>
-
-            <button
-              type="button"
-              class="service-select-btn"
-              data-select-service="Media Liaison &amp; PR"
-            >
-              <span>Add to Project Brief</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-
-          <!-- Zero-Layout-Shift In-Card Glassmorphic Detail Sheet -->
-          <div
-            class="service-card__drawer"
-            id="service-drawer-media-liaison-consultancy"
-            role="region"
-            aria-label="Media Liaison &amp; Consultancy Services details"
-            aria-hidden="true"
-          >
-            <div class="service-card__drawer-head">
-              <span class="service-card__badge">STRATEGIC COMMS · 04</span>
-              <button
-                type="button"
-                class="service-drawer-close"
-                data-service-drawer-close
-                aria-label="Close Media Liaison &amp; Consultancy Services details"
-                tabindex="-1"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-              </button>
-            </div>
-
-            <div class="service-card__drawer-body">
-              <h4 class="service-card__drawer-title">Media Liaison &amp; Consultancy Services</h4>
-              <p class="service-card__detail-copy">Trusted corporate communications consulting since 2006—guiding leadership teams on press relations, media mobilization, public messaging, and stakeholder visibility.</p>
-              <ul class="service-card__list">
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>National &amp; regional press liaison</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Corporate communications strategy</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Press conferences &amp; media briefings</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Institutional visibility &amp; crisis advisory</span>
-                  </li>
-
-              </ul>
-            </div>
-
-            <div class="service-card__drawer-foot">
-              <button
-                type="button"
-                class="service-select-btn"
-                data-select-service="Media Liaison &amp; PR"
-                tabindex="-1"
-              >
-                <span>Add to Project Brief</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="service-card  reveal-up"
-          style="--delay: 240ms"
-          data-tilt-card
-          data-service-card
-        >
-          <div class="service-card__spotlight" aria-hidden="true"></div>
-
-          <div class="service-card__head">
-            <div class="service-card__icon-wrap" aria-hidden="true">
-
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-
-            </div>
-            <div class="service-card__badges">
-              <span class="service-card__badge">CAPACITY BUILDING</span>
-              <span class="service-card__num">05</span>
-            </div>
-          </div>
-
-          <img
-            class="service-card__image"
-            src="assets/images/work/service-mentorship.jpg"
-            alt="A mentor guides a young trainee operating a video camera"
-            loading="lazy"
-            decoding="async"
-          />
-
-          <h3 class="service-card__title">Media Mentorship</h3>
-          <p class="service-card__summary">Practical media training for emerging creators and in-house teams.</p>
-
-          <div class="service-card__footer">
-            <button
-              type="button"
-              class="service-info-btn"
-              data-service-drawer-open
-              aria-expanded="false"
-              aria-controls="service-drawer-mentorship"
-            >
-              <span>More details</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            </button>
-
-            <button
-              type="button"
-              class="service-select-btn"
-              data-select-service="Talent Mentorship"
-            >
-              <span>Add to Project Brief</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-
-          <!-- Zero-Layout-Shift In-Card Glassmorphic Detail Sheet -->
-          <div
-            class="service-card__drawer"
-            id="service-drawer-mentorship"
-            role="region"
-            aria-label="Media Mentorship details"
-            aria-hidden="true"
-          >
-            <div class="service-card__drawer-head">
-              <span class="service-card__badge">CAPACITY BUILDING · 05</span>
-              <button
-                type="button"
-                class="service-drawer-close"
-                data-service-drawer-close
-                aria-label="Close Media Mentorship details"
-                tabindex="-1"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-              </button>
-            </div>
-
-            <div class="service-card__drawer-body">
-              <h4 class="service-card__drawer-title">Media Mentorship</h4>
-              <p class="service-card__detail-copy">Hands-on industry mentorship and technical capacity building equipping emerging filmmakers, editors, camera operators, and institutional comms teams across Africa.</p>
-              <ul class="service-card__list">
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Practical camera &amp; lighting intensives</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Non-linear editing &amp; audio post-production labs</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>In-house corporate media team training</span>
-                  </li>
-
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA442A" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                    <span>Career coaching for emerging creatives</span>
-                  </li>
-
-              </ul>
-            </div>
-
-            <div class="service-card__drawer-foot">
-              <button
-                type="button"
-                class="service-select-btn"
-                data-select-service="Talent Mentorship"
-                tabindex="-1"
-              >
-                <span>Add to Project Brief</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </div>
-          </div>
-        </article>
-
+      </div>
     </div>
   </div>
 </section>
@@ -1375,8 +957,8 @@
           Real Voices. Transformative Stories. Broadcast from East Africa.
         </p>
         <p class="podcast-band__desc">
-            Produced and published by Media Mashariki Africa,  TESTIFY Podcast brings together leaders, changemakers, professionals, and everyday voices sharing powerful lived experiences. Stories we resoante with.     
-          </p>
+          Produced and published by Media Mashariki Africa, TESTIFY Podcast brings together leaders, changemakers, professionals, and everyday voices sharing powerful lived experiences. Stories we resonate with.
+        </p>
 
         <!-- <ul class="podcast-highlights">
 
@@ -2642,6 +2224,6 @@
     <span id="studio-toast-text">Brief ready for dispatch.</span>
   </div>
 
-  <script src="assets/js/app.js?v=883f754045" defer></script>
+  <script src="assets/js/app.js?v=ec1d0abe03" defer></script>
 </body>
 </html>

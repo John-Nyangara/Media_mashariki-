@@ -213,6 +213,9 @@
      -------------------------------------------------------------------------- */
   const feedBtns = Array.from(document.querySelectorAll('[data-feed-target]'));
   const feedImgs = Array.from(document.querySelectorAll('[data-feed-img]'));
+  const feedPageSize = 5;
+  const feedPagePrevBtn = document.querySelector('[data-feed-page-prev]');
+  const feedPageNextBtn = document.querySelector('[data-feed-page-next]');
   const camCodeEl = document.getElementById('vf-cam-code');
   const vfHeadlineEl = document.getElementById('vf-headline');
   const vfSubEl = document.getElementById('vf-sub');
@@ -224,6 +227,20 @@
   let heroIsVisible = !('IntersectionObserver' in window);
   let feedIsHovered = false;
   let feedIsFocused = false;
+
+  function updateFeedButtonWindow(index) {
+    const pageStart = Math.floor(index / feedPageSize) * feedPageSize;
+    const pageEnd = Math.min(pageStart + feedPageSize, feedBtns.length);
+
+    feedBtns.forEach((btn, btnIndex) => {
+      btn.hidden = btnIndex < pageStart || btnIndex >= pageEnd;
+    });
+
+    if (feedPagePrevBtn) feedPagePrevBtn.disabled = pageStart === 0;
+    if (feedPageNextBtn) feedPageNextBtn.disabled = pageEnd >= feedBtns.length;
+  }
+
+  updateFeedButtonWindow(activeFeedIndex);
 
   function loadFeedImage(img) {
     if (!img) return '';
@@ -261,6 +278,7 @@
 
     activeFeedIndex = index;
     const targetKey = btn.getAttribute('data-feed-target');
+    updateFeedButtonWindow(index);
 
     feedBtns.forEach((b, i) => {
       const selected = i === index;
@@ -314,6 +332,25 @@
       clearInterval(feedAutoTimer);
     });
   });
+
+  if (feedPagePrevBtn) {
+    feedPagePrevBtn.addEventListener('click', () => {
+      const pageStart = Math.floor(activeFeedIndex / feedPageSize) * feedPageSize;
+      if (pageStart <= 0) return;
+      activateFeed(Math.max(0, pageStart - feedPageSize), true);
+      clearInterval(feedAutoTimer);
+    });
+  }
+
+  if (feedPageNextBtn) {
+    feedPageNextBtn.addEventListener('click', () => {
+      const pageStart = Math.floor(activeFeedIndex / feedPageSize) * feedPageSize;
+      const nextPageStart = pageStart + feedPageSize;
+      if (nextPageStart >= feedBtns.length) return;
+      activateFeed(nextPageStart, true);
+      clearInterval(feedAutoTimer);
+    });
+  }
 
   if (viewfinderEl) {
     viewfinderEl.addEventListener('mouseenter', () => {
@@ -957,51 +994,78 @@
     metricValues.forEach((el) => metricObserver.observe(el));
   }
 
-  /* --------------------------------------------------------------------------
-     8b. Zero-Layout-Shift In-Card Service Detail Sheets
-     -------------------------------------------------------------------------- */
-  const serviceCards = Array.from(document.querySelectorAll('[data-service-card]'));
+  /* Service cards slide one position at a time, including after a swipe or resize. */
+  const servicesTrack = document.getElementById('services-track');
+  if (servicesTrack && servicesTrack.children.length > 1) {
+    const slider = servicesTrack.closest('.services-slider');
+    const controls = slider.querySelector('.services-slider__controls');
+    const rotationButton = controls.querySelector('[data-service-rotation]');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rotating = !motion.matches;
+    let visible = !('IntersectionObserver' in window);
+    let hovering = false;
+    let timer;
 
-  function setServiceDrawerState(card, open, restoreFocus = false) {
-    const openBtn = card.querySelector('[data-service-drawer-open]');
-    const drawer = card.querySelector('.service-card__drawer');
-    const closeBtn = card.querySelector('[data-service-drawer-close]');
-    if (!drawer) return;
-
-    card.classList.toggle('is-drawer-open', open);
-    if (openBtn) openBtn.setAttribute('aria-expanded', String(open));
-    drawer.setAttribute('aria-hidden', String(!open));
-
-    drawer.querySelectorAll('button, a').forEach((el) => {
-      el.tabIndex = open ? 0 : -1;
-    });
-
-    if (open && closeBtn) {
-      closeBtn.focus({ preventScroll: true });
-    } else if (!open && restoreFocus && openBtn) {
-      openBtn.focus({ preventScroll: true });
+    function slideService(direction) {
+      const last = servicesTrack.scrollWidth - servicesTrack.clientWidth;
+      const left = servicesTrack.scrollLeft;
+      const step = servicesTrack.children[1].offsetLeft - servicesTrack.children[0].offsetLeft;
+      let target = left + direction * step;
+      if (direction > 0 && left >= last - 1) target = 0;
+      if (direction < 0 && left <= 1) target = last;
+      servicesTrack.scrollTo({ left: target, behavior: motion.matches ? 'instant' : 'smooth' });
     }
-  }
 
-  serviceCards.forEach((card) => {
-    const openBtn = card.querySelector('[data-service-drawer-open]');
-    const closeBtn = card.querySelector('[data-service-drawer-close]');
-    if (openBtn) {
-      openBtn.addEventListener('click', () => setServiceDrawerState(card, true));
-    }
-    if (closeBtn) {
-      closeBtn.addEventListener('click', () => setServiceDrawerState(card, false, true));
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    serviceCards.forEach((card) => {
-      if (card.classList.contains('is-drawer-open')) {
-        setServiceDrawerState(card, false, true);
+    function scheduleRotation() {
+      window.clearInterval(timer);
+      if (rotating && visible && !hovering && !document.hidden) {
+        timer = window.setInterval(() => slideService(1), 8000);
       }
+      rotationButton.textContent = rotating ? 'Pause slideshow' : 'Play slideshow';
+    }
+
+    function pauseRotation() {
+      rotating = false;
+      scheduleRotation();
+    }
+
+    rotationButton.addEventListener('click', () => {
+      rotating = !rotating;
+      scheduleRotation();
     });
-  });
+    controls.querySelector('[data-service-prev]').addEventListener('click', () => {
+      pauseRotation();
+      slideService(-1);
+    });
+    controls.querySelector('[data-service-next]').addEventListener('click', () => {
+      pauseRotation();
+      slideService(1);
+    });
+    servicesTrack.addEventListener('focusin', pauseRotation);
+    servicesTrack.addEventListener('pointerdown', pauseRotation);
+    servicesTrack.addEventListener('wheel', pauseRotation, { passive: true });
+    slider.addEventListener('pointerenter', (event) => {
+      hovering = event.pointerType === 'mouse';
+      scheduleRotation();
+    });
+    slider.addEventListener('pointerleave', () => {
+      hovering = false;
+      scheduleRotation();
+    });
+    document.addEventListener('visibilitychange', scheduleRotation);
+    motion.addEventListener('change', () => {
+      if (motion.matches) pauseRotation();
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        scheduleRotation();
+      }, { threshold: 0.2 });
+      observer.observe(servicesTrack);
+    }
+    controls.hidden = false;
+    scheduleRotation();
+  }
 
   /* --------------------------------------------------------------------------
      9. Service Chips, Smart Pre-Selection & Lead-Time Readiness Meter
@@ -1021,10 +1085,6 @@
 
   serviceSelectBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const parentCard = btn.closest('[data-service-card]');
-      if (parentCard && parentCard.classList.contains('is-drawer-open')) {
-        setServiceDrawerState(parentCard, false);
-      }
       const serviceName = btn.getAttribute('data-select-service');
       const targetChip = briefChips.find((c) => c.getAttribute('data-brief-chip') === serviceName);
       if (targetChip) {

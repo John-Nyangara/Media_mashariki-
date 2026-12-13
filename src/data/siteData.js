@@ -149,7 +149,7 @@ module.exports = {
       icon: 'camera',
       image: 'assets/images/work/service-event-coverage.jpg',
       imageAlt: 'A camera crew records a community event under a tent',
-      summary: 'Photo and video coverage for events, forums and public gatherings.',
+      summary: 'We film and photograph your event, from the speeches to the moments between sessions. You get photos and a highlight video to share with guests and the press.',
       details:
         'End-to-end multi-camera cinema video coverage and high-resolution editorial still photography for corporate summits, parliamentary sittings, county forums, and milestone institutional events.',
       capabilities: [
@@ -169,7 +169,7 @@ module.exports = {
       icon: 'live',
       image: 'assets/images/work/service-content-production.jpg',
       imageAlt: 'A presenter speaks on camera during a media production',
-      summary: 'Livestreams, podcasts, graphics and print content for your brand.',
+      summary: 'We stream your events live, record podcasts and create videos for social media. We also design brochures, reports and graphics for print or online use.',
       details:
         'Broadcast livestreaming, flagship video podcasting (home of I TESTIFY! podcast), social-first digital campaigns, corporate brand design, and precision print packaging.',
       capabilities: [
@@ -189,7 +189,7 @@ module.exports = {
       icon: 'film',
       image: 'assets/images/work/service-documentary.jpg',
       imageAlt: 'A field video crew films a student interview outdoors',
-      summary: 'Documentary films from research through final edit and mastering.',
+      summary: 'We turn real stories into documentary films. We research the subject, film interviews on location and edit the footage into a story your audience can follow.',
       details:
         'Research-driven institutional, humanitarian, and corporate documentaries crafted from field story development through color grading and theatrical/broadcast sound mastering.',
       capabilities: [
@@ -209,7 +209,7 @@ module.exports = {
       icon: 'briefcase',
       image: 'assets/images/work/service-media-consultancy.jpg',
       imageAlt: 'A community discussion is recorded during field outreach',
-      summary: 'Communications advice, press liaison and public messaging for organizations.',
+      summary: 'We help your team explain its work to the public. We plan what to say, connect you with journalists and help you prepare for interviews and press briefings.',
       details:
         'Trusted corporate communications consulting since 2006—guiding leadership teams on press relations, media mobilization, public messaging, and stakeholder visibility.',
       capabilities: [
@@ -229,7 +229,7 @@ module.exports = {
       icon: 'mentorship',
       image: 'assets/images/work/service-mentorship.jpg',
       imageAlt: 'A mentor guides a young trainee operating a video camera',
-      summary: 'Practical media training for emerging creators and in-house teams.',
+      summary: 'We teach new filmmakers and communications teams how to use cameras, set up lighting, record sound and edit footage. You practise each skill with guidance from a mentor.',
       details:
         'Hands-on industry mentorship and technical capacity building equipping emerging filmmakers, editors, camera operators, and institutional comms teams across Africa.',
       capabilities: [
