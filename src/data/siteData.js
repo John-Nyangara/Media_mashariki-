@@ -116,6 +116,14 @@ module.exports = {
         image: 'assets/images/work/service-media-consultancy.jpg',
         alt: 'A camera operator records a roadside conversation with local residents',
         caption: 'Community outreach'
+      },
+       {
+        figure: '1+',
+        title: 'Community Screenings',
+        description: 'Our mobile cinema brings films to rural and urban neighbourhoods.',
+        image: 'assets/images/work/zemirah_tukuza',
+        alt: 'A camera operator records a roadside conversation with local residents',
+        caption: 'Community outreach'
       }
     ]
   },
