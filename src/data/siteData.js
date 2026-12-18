@@ -84,13 +84,19 @@ module.exports = {
   ],
 
   impact: {
-    intro: 'Media Mashariki Africa Foundation helps young people in Kenya tell their own stories and brings communities together to discuss local issues through film.',
+    intro: 'Media Mashariki Africa Foundation helps Kenyans tell their own stories and brings communities together to discuss local issues through film.',
+    supporter: {
+      program: 'DYJ program',
+      name: 'The Pollination Project',
+      logo: 'assets/brand/logos/the-pollination-project.jpg',
+      url: 'https://thepollinationproject.org/'
+    },
     // These three figures are placeholders. Replace them with verified totals before publishing.
     stories: [
       {
         figure: '250+',
         title: 'Mentees',
-        description: 'Working alongside a mentor, kenyans learn to frame a shot, record clear sound and edit their footage into a story they can share.',
+        description: 'Working alongside a mentor, Kenyans learn to frame a shot, record clear sound and edit their footage into a story they can share.',
         image: 'assets/images/work/hero-camera-training.jpg',
         alt: 'A mentor shows two young people how to use a camera outdoors',
         caption: 'Camera training'
@@ -98,14 +104,14 @@ module.exports = {
       {
         figure: '12',
         title: 'Journalism Clubs in Schools',
-        description: 'Digital Young Journalst (DYJ) program supported by The Pollination Project aimed at working with journalism clubs.',
+        description: 'The Digital Young Journalist (DYJ) program works with school journalism clubs to help students tell their own stories.',
         image: 'assets/images/work/service-documentary.jpg',
         alt: 'A student operates a camera while a classmate speaks in front of it',
         caption: 'Student interviews'
       },
       {
         figure: '40+',
-        title: 'Community screenings',
+        title: 'Community Screenings',
         description: 'Our mobile cinema brings films to rural and urban neighbourhoods.',
         image: 'assets/images/work/service-media-consultancy.jpg',
         alt: 'A camera operator records a roadside conversation with local residents',
@@ -241,10 +247,8 @@ module.exports = {
   ],
 
   podcast: {
-    prefix: 'I',
-    title: 'TESTIFY',
-    punctuation: '!',
-    suffix: 'podcast',
+    title: 'I TESTIFY! podcast',
+    logo: 'assets/brand/logos/i-testify-podcast.png',
     tagline: 'Real Voices. Transformative Stories. Broadcast from East Africa.',
     description:
       'Guests from across East Africa share the moments that changed their lives and what happened next.',
@@ -255,7 +259,7 @@ module.exports = {
     ],
     youtubeUrl: 'https://www.youtube.com/@testifypodcastmediamashariki',
     featuredStory: {
-      title: 'TESTIFY wins Podcast Station of the Year',
+      title: 'I TESTIFY! wins Podcast Station of the Year',
       image: 'assets/images/podcast/tukuza-awards-2026.jpg',
       youtubeUrl: 'https://youtu.be/aPedzr3gSNA'
     },

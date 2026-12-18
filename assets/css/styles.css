@@ -29,9 +29,7 @@
   /* Typography Families (Unified Hero Editorial System) */
   --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-display: 'Anton', Impact, sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-script: 'Caveat Brush', cursive;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Architectural Clip-Path Polygon Tokens */
@@ -1309,31 +1307,51 @@ textarea {
   background: var(--vermilion-deep);
 }
 
-.impact-audio {
-  margin-top: clamp(38px, 5vw, 70px);
-  display: grid;
-  grid-template-columns: 1.1fr 1fr 11rem;
-  gap: clamp(20px, 3vw, 40px);
+.impact-supporter {
+  display: flex;
+  width: fit-content;
   align-items: center;
-  padding: clamp(20px, 3vw, 34px);
-  background: var(--glass-fill);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
+  gap: clamp(12px, 1.4vw, 20px);
+  margin-top: clamp(22px, 2.2vw, 32px);
+  border-radius: 12px;
 }
 
-.impact-audio h3 {
-  margin: 0 0 8px;
-  font: 700 1.5rem/1.25 var(--font-serif);
+.impact-supporter img {
+  flex: none;
+  width: clamp(72px, 7vw, 96px);
+  height: auto;
+  border-radius: inherit;
 }
 
-.impact-audio p {
-  margin: 0;
-  font-size: 0.93rem;
+.impact-supporter__label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: clamp(0.625rem, 1vw, 0.72rem);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-wrap: balance;
+  text-transform: uppercase;
   color: var(--text-secondary);
 }
 
+.impact-supporter strong {
+  display: block;
+  font: 700 clamp(1.15rem, 1.9vw, 1.6rem)/1.25 var(--font-serif);
+  text-wrap: balance;
+}
+
+.impact-supporter .arrow-icon {
+  color: var(--vermilion-bright);
+}
+
+.impact-supporter:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 @media (max-width: 860px) {
-  .impact-grid, .impact-audio {
+  .impact-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1347,6 +1365,24 @@ textarea {
   .impact-story button {
     grid-template-columns: 76px 1fr 16px;
     gap: 8px;
+  }
+}
+
+@media (max-width: 359px) {
+  .impact-supporter {
+    gap: 10px;
+  }
+
+  .impact-supporter img {
+    width: 64px;
+  }
+
+  .impact-supporter__label {
+    letter-spacing: 0.08em;
+  }
+
+  .impact-supporter strong {
+    font-size: 1.05rem;
   }
 }
 
@@ -1915,40 +1951,18 @@ textarea {
   gap: clamp(2rem, 5vw, 5.5rem);
 }
 
-.podcast-band__content {
-  container-type: inline-size;
-}
-
 .podcast-band .section-index {
   color: var(--white);
 }
 
 .podcast-lockup {
-  display: flex;
-  align-items: center;
-  gap: 0.22em;
+  width: min(88%, 25rem);
   margin: 0;
-  font: 400 min(12.8cqw, 4.75rem)/1.1 var(--font-display);
-  white-space: nowrap;
 }
 
-.podcast-lockup__name span {
-  color: var(--obsidian);
-}
-
-.podcast-lockup__name::after {
-  display: block;
-  content: '';
-  width: 0.92em;
-  height: 0.055em;
-  border-radius: 50%;
-  background: var(--obsidian);
-  transform: rotate(-3deg);
-}
-
-.podcast-lockup__script {
-  font: 400 0.83em/1 var(--font-script);
-  transform: rotate(-4deg);
+.podcast-lockup img {
+  width: 100%;
+  height: auto;
 }
 
 .podcast-band__desc {
@@ -2248,12 +2262,26 @@ textarea {
     gap: 1.75rem;
   }
 
+  .podcast-band__content {
+    text-align: center;
+  }
+
+  .podcast-lockup {
+    width: min(92%, 21rem);
+    margin-inline: auto;
+  }
+
+  .podcast-band__actions {
+    justify-content: center;
+  }
+
   .podcast-episodes__rail {
     --episode-count: 2;
   }
 
   .podcast-band__desc {
-    margin-block: 1rem;
+    margin: 1rem auto;
+    text-wrap: balance;
   }
 }
 
@@ -4380,7 +4408,7 @@ body {
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
-/* Leave the podcast controls and contact links unobstructed. */
+/* Keep floating shortcuts clear of interactive sections. */
 .hide-shortcuts .whatsapp-fab {
   visibility: hidden;
 }

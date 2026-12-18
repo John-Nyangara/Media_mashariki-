@@ -113,6 +113,7 @@
   const parallaxLayers = document.querySelectorAll('.red-band-wave, .podcast-wave-bg, .podcast-feature');
   const contactEl = document.getElementById('contact');
   const podcastContent = document.querySelector('#podcast .container');
+  const impactContent = document.querySelector('.impact-stories');
   const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
   // The podcast shortcut sits outside the main list. Follow the page order.
   const watchedSections = Array.from(document.querySelectorAll('main section[id]'))
@@ -134,14 +135,18 @@
     });
   }
 
+  function overlapsShortcuts(element) {
+    const bounds = element?.getBoundingClientRect();
+    return bounds && bounds.top < window.innerHeight && bounds.bottom > window.innerHeight - 90;
+  }
+
   let scrollTicking = false;
   function updateScrollTelemetry() {
     const scrollY = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const contactInView = contactEl && contactEl.getBoundingClientRect().top < window.innerHeight - 90;
-    const podcastBounds = podcastContent?.getBoundingClientRect();
-    const coversPodcast = podcastBounds && podcastBounds.top < window.innerHeight && podcastBounds.bottom > window.innerHeight - 90;
-    const hideShortcuts = contactInView || coversPodcast;
+    const hideShortcuts = contactInView || overlapsShortcuts(podcastContent) ||
+      (window.innerWidth <= 860 && overlapsShortcuts(impactContent));
     updateActiveSection(scrollY >= docHeight - 1);
     document.body.classList.toggle('hide-shortcuts', hideShortcuts);
     if (headerEl) {
@@ -523,6 +528,7 @@
         impactPhotos[i].dataset.depth = (i - index + impactStories.length) % impactStories.length;
         impactPhotos[i].setAttribute('aria-hidden', String(!selected));
       });
+      scheduleScrollUpdate();
     }
     impactStories.forEach((button, i) => {
       button.addEventListener('click', () => showStory(i));

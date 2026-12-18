@@ -15,9 +15,8 @@
     <div class="podcast-band__grid">
       <div class="podcast-band__content">
         <span class="section-index">Media Mashariki presents</span>
-        <h2 class="podcast-lockup" id="podcast-title" aria-label="I TESTIFY! podcast">
-          <span class="podcast-lockup__name"><span><%= show.prefix %></span> <%= show.title %><span><%= show.punctuation %></span></span>
-          <span class="podcast-lockup__script"><%= show.suffix %></span>
+        <h2 class="podcast-lockup" id="podcast-title">
+          <img src="<%= show.logo %>" alt="<%= show.title %>" width="1424" height="560" loading="lazy" decoding="async" />
         </h2>
         <p class="podcast-band__desc"><%= show.description %></p>
         <div class="podcast-band__actions">
@@ -27,7 +26,7 @@
             </svg>
             YouTube
           </a>
-          <a href="#contact" class="podcast-contact arrow-link">Start a podcast <%- include('arrow', { direction: 'right' }) %></a>
+          <a href="#contact" class="podcast-contact arrow-link">Be our guest <%- include('arrow', { direction: 'right' }) %></a>
         </div>
       </div>
 
