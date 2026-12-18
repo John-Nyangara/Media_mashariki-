@@ -23,7 +23,7 @@ module.exports = {
     vision: 'To Be a Household Name in Media Services.',
     mission: 'To provide unmatched services to all our clients.',
     aboutSummary:
-      'Media Mashariki Africa Foundation (MMAF) is a Kenya based not-for-profit foundation established in 2008 as the social arm of Media Mashariki Africa. It seeks to transform the lives and livelihoods of the people of Africa by advancing information literacy through journalism (ICT) to promote an alert and responsive society.',
+      'Media Mashariki Africa Foundation (MMAF) is a Kenya based not-for-profit foundation established in 2017 as the social arm of Media Mashariki Africa. It seeks to transform the lives and livelihoods of the people of Africa by advancing information literacy through journalism (ICT) to promote an alert and responsive society.',
     aboutDetail:
       'Our edge lies in blending bold creativity, precision cinematography, editorial storytelling, and broadcast-grade packaging—engineered inside digital editing and mastering suites delivering crisp picture quality and immersive digital & Dolby audio.',
     socials: [
