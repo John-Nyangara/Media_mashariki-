@@ -365,13 +365,15 @@ module.exports = {
       category: 'government',
       sectorLabel: 'Regional Economic Bloc'
     },
-    {
-      name: 'County Govt. of Nandi',
-      fullName: 'County Government of Nandi',
-      motto: 'The Source of Champions',
-      category: 'government',
-      sectorLabel: 'County Government'
-    },
+
+    //not needed at the moment
+    // {
+    //   name: 'County Govt. of Nandi',
+    //   fullName: 'County Government of Nandi',
+    //   motto: 'The Source of Champions',
+    //   category: 'government',
+    //   sectorLabel: 'County Government'
+    // },
     {
       name: 'Mercy Corps',
       logo: 'assets/images/client-logos/mercy-corps.jpeg',
