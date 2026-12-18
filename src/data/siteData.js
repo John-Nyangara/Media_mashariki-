@@ -89,16 +89,16 @@ module.exports = {
     stories: [
       {
         figure: '250+',
-        title: 'Young people trained',
-        description: 'Working alongside a mentor, young people learn to frame a shot, record clear sound and edit their footage into a story they can share.',
+        title: 'Mentees',
+        description: 'Working alongside a mentor, kenyans learn to frame a shot, record clear sound and edit their footage into a story they can share.',
         image: 'assets/images/work/hero-camera-training.jpg',
         alt: 'A mentor shows two young people how to use a camera outdoors',
         caption: 'Camera training'
       },
       {
         figure: '12',
-        title: 'Schools involved',
-        description: 'On the school grounds, students interview their peers on camera. They practise asking follow-up questions and give classmates a chance to speak in their own words.',
+        title: 'Journalism Clubs in Schools',
+        description: 'Digital Young Journalst (DYJ) program supported by The Pollination Project aimed at working with journalism clubs.',
         image: 'assets/images/work/service-documentary.jpg',
         alt: 'A student operates a camera while a classmate speaks in front of it',
         caption: 'Student interviews'
@@ -106,7 +106,7 @@ module.exports = {
       {
         figure: '40+',
         title: 'Community screenings',
-        description: 'Our mobile cinema brings films to rural and urban neighbourhoods. After a screening, residents compare what they saw with their own experiences and discuss what matters to them.',
+        description: 'Our mobile cinema brings films to rural and urban neighbourhoods.',
         image: 'assets/images/work/service-media-consultancy.jpg',
         alt: 'A camera operator records a roadside conversation with local residents',
         caption: 'Community outreach'
