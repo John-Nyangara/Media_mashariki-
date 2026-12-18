@@ -251,9 +251,14 @@ module.exports = {
     highlights: [
       'Multi-camera cinema studio & field episodes',
       'Mastered in Media Mashariki Dolby/digital suites',
-      'Streaming on YouTube (@mediamashariki) & social channels'
+      'Streaming on YouTube (@testifypodcastmediamashariki) & social channels'
     ],
-    youtubeUrl: 'https://www.youtube.com/@mediamashariki',
+    youtubeUrl: 'https://www.youtube.com/@testifypodcastmediamashariki',
+    featuredStory: {
+      title: 'I TESTIFY! wins Podcast Station of the Year',
+      image: 'assets/images/podcast/tukuza-awards-2026.jpg',
+      youtubeUrl: 'https://youtu.be/aPedzr3gSNA'
+    },
     episodes: [
       { number: 1, guest: 'Ian Sigei', image: 'assets/images/podcast/episode-01-ian-sigei.jpeg',youtubeUrl:'https://youtu.be/Fdi2Ezt3cFQ' },
       { number: 3, guest: 'Ibra and Christabel', image: 'assets/images/podcast/episode-03-ibra-and-christabel.jpeg',youtubeUrl:'https://youtu.be/NvhNNu_BGU0' },
@@ -293,7 +298,8 @@ module.exports = {
       { number: 40, guest: 'Dad Enosh', title: 'Redigging the Wells', image: 'assets/images/podcast/episode-40-dad-enosh.jpeg', youtubeUrl: 'https://youtu.be/PeM0YIRxc6c' },
       { number: 41, guest: 'Simon Rose', image: 'assets/images/podcast/episode-41-simon-rose.jpeg', youtubeUrl: 'https://youtu.be/hLlR2dKuPTE' },
       { number: 42, guest: 'Linder Aluoch', image: 'assets/images/podcast/episode-42-linder-aluoch.jpeg', youtubeUrl: 'https://youtu.be/I-QCEZtz8Ck' },
-      { number: 43, guest: 'Scott G', image: 'assets/images/podcast/episode-43-scott-g.jpeg', youtubeUrl: 'https://youtu.be/pDpP1-9ksuQ' }
+      { number: 43, guest: 'Scott G', image: 'assets/images/podcast/episode-43-scott-g.jpeg', youtubeUrl: 'https://youtu.be/pDpP1-9ksuQ' },
+      { number: 44, guest: 'Judith Odhiambo', title: 'Two Surgeries, Both Knees Replaced', image: 'assets/images/podcast/episode-44-both-knees-replaced.jpeg', youtubeUrl: 'https://youtu.be/D6ESeCRWI4M' }
     ]
   },
 

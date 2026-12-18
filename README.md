@@ -24,7 +24,7 @@ This project uses **modular EJS templates** (`views/`) compiled statically via `
 2. **Dolby & Digital Audio Mastering Console:** Interactive Web Audio API studio reference pad demo paired with live animated equalizer spectrum bars.
 3. **Our approach** presents the mission and vision alongside four values that guide each production.
 4. **Services** includes a Contact Us link on each of the five service cards.
-5. **I TESTIFY! podcast** features the highest-numbered episode in a layered player. Episode covers turn toward the centre as visitors swipe or use the carousel controls. Reduced motion disables the 3D effects and automatic scrolling.
+5. **I TESTIFY! podcast** keeps the Tukuza Awards story pinned through `podcast.featuredStory` in `src/data/siteData.js`. New entries in `podcast.episodes` appear under “More episodes” in descending episode order. Reduced motion disables the 3D effects and automatic scrolling.
 6. **Experience & Partnerships** shows partners in two rows that scroll in opposite directions. Visitors can pause both rows, and those who prefer reduced motion see a stationary list.
 7. **Contact Us** lets visitors describe an issue and open a draft in WhatsApp or their email app for review and sending. The Support Mission button leads here. Contact details come from `siteData.js`.
 8. **Footer** links directly to each service card using its ID in `siteData.js`. It also includes site navigation, social profiles and direct contact options.

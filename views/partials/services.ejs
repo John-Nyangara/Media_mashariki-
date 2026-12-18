@@ -17,8 +17,12 @@
     <div class="services-slider">
       <div class="services-slider__controls" hidden>
         <button type="button" data-service-rotation aria-controls="services-track">Pause slideshow</button>
-        <button type="button" data-service-prev aria-label="Previous service" aria-controls="services-track">&#8592;</button>
-        <button type="button" data-service-next aria-label="Next service" aria-controls="services-track">&#8594;</button>
+        <button type="button" class="carousel-control" data-service-prev aria-label="Previous service" aria-controls="services-track">
+          <%- include('arrow', { direction: 'left' }) %>
+        </button>
+        <button type="button" class="carousel-control" data-service-next aria-label="Next service" aria-controls="services-track">
+          <%- include('arrow', { direction: 'right' }) %>
+        </button>
       </div>
 
       <div class="services-slider__track" id="services-track" role="region" aria-labelledby="services-title" tabindex="0">
@@ -27,8 +31,8 @@
             <h3 class="service-card__title"><%= srv.title %></h3>
             <p class="service-card__summary"><%= srv.summary %></p>
             <div class="service-card__footer">
-              <a href="#contact" class="service-select-btn" aria-label="Contact us about <%= srv.title %>">
-                Contact Us <span aria-hidden="true">→</span>
+              <a href="#contact" class="service-select-btn arrow-link" aria-label="Contact us about <%= srv.title %>">
+                Contact Us <%- include('arrow', { direction: 'right' }) %>
               </a>
             </div>
           </article>

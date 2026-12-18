@@ -48,7 +48,7 @@
   <%- include('partials/footer', { site, currentYear }) %>
 
   <a href="#top" class="back-to-top-fab" id="back-to-top" aria-label="Back to top" aria-hidden="true" tabindex="-1">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/><path d="M12 9v11"/></svg>
+    <%- include('partials/arrow', { direction: 'up' }) %>
   </a>
 
   <!-- Floating Black & Red Studio Quick-Chat (WhatsApp) FAB -->
@@ -92,8 +92,8 @@
       </div>
       <div class="podcast-video-modal__footer">
         <span>Having trouble playing? Watch on YouTube.</span>
-        <a id="podcast-video-youtube-link" href="https://www.youtube.com/@mediamashariki" target="_blank" rel="noopener noreferrer">
-          Open on YouTube <span aria-hidden="true">&#8599;</span>
+        <a id="podcast-video-youtube-link" class="arrow-link" href="<%= site.podcast.youtubeUrl %>" target="_blank" rel="noopener noreferrer">
+          Open on YouTube <%- include('partials/arrow', { direction: 'external' }) %>
         </a>
       </div>
     </div>

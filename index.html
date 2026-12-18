@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=7a82f7a21f" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=1c45ee5a6b" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -46,7 +46,7 @@
           <li><a href="#pillars" class="primary-nav__link" data-nav-link>Expertise</a></li>
           <li><a href="#impact" class="primary-nav__link" data-nav-link>Our Impact</a></li>
           <li><a href="#values" class="primary-nav__link" data-nav-link>Our approach</a></li>
-          <li><a href="#services" class="primary-nav__link" data-nav-link>Services <span class="nav-caret" aria-hidden="true">▾</span></a></li>
+          <li><a href="#services" class="primary-nav__link" data-nav-link>Services</a></li>
           <li><a href="#clients" class="primary-nav__link" data-nav-link>Clients</a></li>
           <li><a href="#contact" class="primary-nav__link" data-nav-link>Contact Us</a></li>
         </ul>
@@ -84,7 +84,13 @@
       <a href="#services" class="mobile-drawer__link" data-mobile-link>Services</a>
       <a href="#podcast" class="mobile-drawer__link" data-mobile-link>I TESTIFY! Podcast</a>
       <a href="#clients" class="mobile-drawer__link" data-mobile-link>Clients</a>
-      <a href="#contact" class="btn btn--primary btn--full" data-mobile-link>Contact Us →</a>
+      <a href="#contact" class="btn btn--primary btn--full arrow-link" data-mobile-link>
+        Contact Us <svg class="arrow-icon arrow-icon--right" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
+      </a>
     </nav>
   </div>
 
@@ -105,6 +111,22 @@
       class="hero-stage__bg is-active"
       data-feed-img="cam-a"
       fetchpriority="high"
+    />
+    <img
+      data-src="assets/images/work/hero-tukuza-2026-award.webp"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="tukuza-award"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      data-src="assets/images/work/hero-tukuza-2026-audience.webp"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="tukuza-audience"
+      loading="lazy"
+      decoding="async"
     />
     <img
       data-src="assets/images/work/hero-school-event.jpg"
@@ -143,22 +165,6 @@
       alt=""
       class="hero-stage__bg"
       data-feed-img="cam-f"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      data-src="assets/images/work/service-content-production.jpg"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="cam-g"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      data-src="assets/images/work/service-event-coverage.jpg"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="cam-i"
       loading="lazy"
       decoding="async"
     />
@@ -225,8 +231,12 @@
     <!-- A strip of five frames from the current page of stories -->
     <aside class="hero-spotlight-card reveal-up" style="--delay: 140ms" aria-label="Hero image story and scene switcher">
         <div class="hero-scene-picker" role="group" aria-label="Hero story navigation">
-          <button type="button" class="hero-scene-page" data-feed-page-prev aria-label="Show previous five stories" title="Previous five stories" disabled>
-            <span aria-hidden="true">&lsaquo;</span>
+          <button type="button" class="carousel-control hero-scene-page" data-feed-page-prev aria-label="Show previous five stories" title="Previous five stories" disabled>
+            <svg class="arrow-icon arrow-icon--left" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
           </button>
           <div class="hero-scene-tabs" role="tablist" aria-label="Select a hero story">
           <button
@@ -245,12 +255,34 @@
             role="tab"
             aria-selected="false"
             class="hero-scene-dot"
+            data-feed-target="tukuza-award"
+            data-feed-code="TUKUZA AWARDS 2026"
+            data-feed-headline="Podcast Station of the Year"
+            data-feed-sub="I TESTIFY! Podcast takes home the trophy"
+            title="I TESTIFY! Podcast at the Tukuza Awards 2026"
+          >02</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            data-feed-target="tukuza-audience"
+            data-feed-code="TUKUZA AWARDS 2026"
+            data-feed-headline="A full house for the ceremony"
+            data-feed-sub="Guests gather to celebrate gospel artists and broadcasters"
+            title="The audience at the Tukuza Awards 2026"
+          >03</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
             data-feed-target="cam-b"
             data-feed-code="COMMUNITY EVENT COVERAGE"
             data-feed-headline="Stories from the school grounds"
             data-feed-sub="A camera operator records a student gathering"
             title="Community event filming"
-          >02</button>
+          >04</button>
           <button
             type="button"
             role="tab"
@@ -261,29 +293,31 @@
             data-feed-headline="A field crew, working as one"
             data-feed-sub="People and cameras come together to tell the story"
             title="Online content production"
-          >03</button>
+          >05</button>
           <button
             type="button"
             role="tab"
             aria-selected="false"
             class="hero-scene-dot"
+            hidden
             data-feed-target="cam-d"
             data-feed-code="FILM PRODUCTION"
             data-feed-headline="Production begins with the right tools"
             data-feed-sub="A cinema camera set up for the next shot"
             title="Documentary production"
-          >04</button>
+          >06</button>
           <button
             type="button"
             role="tab"
             aria-selected="false"
             class="hero-scene-dot"
+            hidden
             data-feed-target="cam-e"
             data-feed-code="COMMUNITY OUTREACH"
             data-feed-headline="Listening in the community"
             data-feed-sub="Field conversations bring local perspectives forward"
             title="Community outreach"
-          >05</button>
+          >07</button>
           <button
             type="button"
             role="tab"
@@ -295,30 +329,6 @@
             data-feed-headline="Learning the camera together"
             data-feed-sub="Hands-on guidance for emerging storytellers"
             title="Field camera training"
-          >06</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            hidden
-            data-feed-target="cam-g"
-            data-feed-code="CONTENT PRODUCTION"
-            data-feed-headline="Conversations captured with care"
-            data-feed-sub="An interview setup brings a speaker's story to the screen"
-            title="Interview content production"
-          >07</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            hidden
-            data-feed-target="cam-i"
-            data-feed-code="EVENT COVERAGE"
-            data-feed-headline="A community gathering, remembered"
-            data-feed-sub="Event filming shares the moment with a wider audience"
-            title="Community event coverage"
           >08</button>
           <button
             type="button"
@@ -357,8 +367,12 @@
             title="Community media training"
           >11</button>
           </div>
-          <button type="button" class="hero-scene-page" data-feed-page-next aria-label="Show next five stories" title="Next five stories">
-            <span aria-hidden="true">&rsaquo;</span>
+          <button type="button" class="carousel-control hero-scene-page" data-feed-page-next aria-label="Show next five stories" title="Next five stories">
+            <svg class="arrow-icon arrow-icon--right" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
           </button>
         </div>
 
@@ -565,9 +579,11 @@
 
         </div>
         <button class="impact-next" type="button" aria-label="Show next impact story">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 12h16m-7-7 7 7-7 7"/>
-          </svg>
+          <svg class="arrow-icon arrow-icon--right" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
         </button>
       </div>
     </div>
@@ -743,8 +759,20 @@
     <div class="services-slider">
       <div class="services-slider__controls" hidden>
         <button type="button" data-service-rotation aria-controls="services-track">Pause slideshow</button>
-        <button type="button" data-service-prev aria-label="Previous service" aria-controls="services-track">&#8592;</button>
-        <button type="button" data-service-next aria-label="Next service" aria-controls="services-track">&#8594;</button>
+        <button type="button" class="carousel-control" data-service-prev aria-label="Previous service" aria-controls="services-track">
+          <svg class="arrow-icon arrow-icon--left" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
+        </button>
+        <button type="button" class="carousel-control" data-service-next aria-label="Next service" aria-controls="services-track">
+          <svg class="arrow-icon arrow-icon--right" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
+        </button>
       </div>
 
       <div class="services-slider__track" id="services-track" role="region" aria-labelledby="services-title" tabindex="0">
@@ -753,8 +781,12 @@
             <h3 class="service-card__title">Event Video Coverage &amp; Photography</h3>
             <p class="service-card__summary">We film and photograph your event, from the speeches to the moments between sessions. You get photos and a highlight video to share with guests and the press.</p>
             <div class="service-card__footer">
-              <a href="#contact" class="service-select-btn" aria-label="Contact us about Event Video Coverage &amp; Photography">
-                Contact Us <span aria-hidden="true">→</span>
+              <a href="#contact" class="service-select-btn arrow-link" aria-label="Contact us about Event Video Coverage &amp; Photography">
+                Contact Us <svg class="arrow-icon arrow-icon--right" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
               </a>
             </div>
           </article>
@@ -763,8 +795,12 @@
             <h3 class="service-card__title">Online Content Production, Graphics &amp; Print</h3>
             <p class="service-card__summary">We stream your events live, record podcasts and create videos for social media. We also design brochures, reports and graphics for print or online use.</p>
             <div class="service-card__footer">
-              <a href="#contact" class="service-select-btn" aria-label="Contact us about Online Content Production, Graphics &amp; Print">
-                Contact Us <span aria-hidden="true">→</span>
+              <a href="#contact" class="service-select-btn arrow-link" aria-label="Contact us about Online Content Production, Graphics &amp; Print">
+                Contact Us <svg class="arrow-icon arrow-icon--right" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
               </a>
             </div>
           </article>
@@ -773,8 +809,12 @@
             <h3 class="service-card__title">Documentary Production</h3>
             <p class="service-card__summary">We turn real stories into documentary films. We research the subject, film interviews on location and edit the footage into a story your audience can follow.</p>
             <div class="service-card__footer">
-              <a href="#contact" class="service-select-btn" aria-label="Contact us about Documentary Production">
-                Contact Us <span aria-hidden="true">→</span>
+              <a href="#contact" class="service-select-btn arrow-link" aria-label="Contact us about Documentary Production">
+                Contact Us <svg class="arrow-icon arrow-icon--right" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
               </a>
             </div>
           </article>
@@ -783,8 +823,12 @@
             <h3 class="service-card__title">Media Liaison &amp; Consultancy Services</h3>
             <p class="service-card__summary">We help your team explain its work to the public. We plan what to say, connect you with journalists and help you prepare for interviews and press briefings.</p>
             <div class="service-card__footer">
-              <a href="#contact" class="service-select-btn" aria-label="Contact us about Media Liaison &amp; Consultancy Services">
-                Contact Us <span aria-hidden="true">→</span>
+              <a href="#contact" class="service-select-btn arrow-link" aria-label="Contact us about Media Liaison &amp; Consultancy Services">
+                Contact Us <svg class="arrow-icon arrow-icon--right" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
               </a>
             </div>
           </article>
@@ -793,8 +837,12 @@
             <h3 class="service-card__title">Media Mentorship</h3>
             <p class="service-card__summary">We teach new filmmakers and communications teams how to use cameras, set up lighting, record sound and edit footage. You practise each skill with guidance from a mentor.</p>
             <div class="service-card__footer">
-              <a href="#contact" class="service-select-btn" aria-label="Contact us about Media Mentorship">
-                Contact Us <span aria-hidden="true">→</span>
+              <a href="#contact" class="service-select-btn arrow-link" aria-label="Contact us about Media Mentorship">
+                Contact Us <svg class="arrow-icon arrow-icon--right" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
               </a>
             </div>
           </article>
@@ -856,28 +904,31 @@
         </h2>
         <p class="podcast-band__desc">Guests from across East Africa share the moments that changed their lives and what happened next.</p>
         <div class="podcast-band__actions">
-          <a href="https://www.youtube.com/@mediamashariki" target="_blank" rel="noopener noreferrer" class="btn btn--obsidian btn--lg" aria-label="Watch I TESTIFY! on YouTube">
+          <a href="https://www.youtube.com/@testifypodcastmediamashariki" target="_blank" rel="noopener noreferrer" class="btn btn--obsidian btn--lg" aria-label="Watch I TESTIFY! on YouTube">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/>
             </svg>
             YouTube
           </a>
-          <a href="#contact" class="podcast-contact">Start a podcast <span aria-hidden="true">→</span></a>
+          <a href="#contact" class="podcast-contact arrow-link">Start a podcast <svg class="arrow-icon arrow-icon--right" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+</a>
         </div>
       </div>
 
 
-        <a class="podcast-feature" data-tilt-card href="https://youtu.be/pDpP1-9ksuQ" target="_blank" rel="noopener noreferrer"
-          data-video-title="Episode 43 · Scott G" data-video-poster="assets/images/podcast/episode-43-scott-g.jpeg"
-          aria-label="Watch Episode 43 · Scott G">
+        <a class="podcast-feature" data-tilt-card href="https://youtu.be/aPedzr3gSNA" target="_blank" rel="noopener noreferrer"
+          data-video-title="I TESTIFY! wins Podcast Station of the Year" data-video-poster="assets/images/podcast/tukuza-awards-2026.jpg"
+          aria-label="Watch the featured story “I TESTIFY! wins Podcast Station of the Year”">
           <span class="podcast-feature__scene">
-            <img src="assets/images/podcast-studio.jpg" width="1280" height="720" alt="" loading="lazy" />
-            <span class="podcast-feature__label">Featured episode</span>
+            <img src="assets/images/podcast/tukuza-awards-2026.jpg" width="1280" height="720" alt="" />
             <span class="podcast-feature__caption">
               <span class="podcast-play" aria-hidden="true"></span>
               <span>
-                <span class="podcast-episode-number">Episode 43</span>
-                <strong>Scott G</strong>
+                <span class="podcast-episode-number">Featured story</span>
+                <strong>I TESTIFY! wins Podcast Station of the Year</strong>
               </span>
               <svg viewBox="0 0 144 40" width="144" height="40" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-width="2.5">
 
@@ -951,22 +1002,54 @@
         <div class="podcast-episodes__header">
           <h3 id="episodes-title">More episodes</h3>
           <div class="podcast-episodes__controls" hidden>
-            <button type="button" data-podcast-prev aria-controls="podcast-episodes-rail" aria-label="Previous episodes">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            <button type="button" class="carousel-control" data-podcast-prev aria-controls="podcast-episodes-rail" aria-label="Previous episodes">
+              <svg class="arrow-icon arrow-icon--left" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
             </button>
-            <button type="button" data-podcast-rotation aria-controls="podcast-episodes-rail" aria-label="Pause slideshow">
+            <button type="button" class="carousel-control" data-podcast-rotation aria-controls="podcast-episodes-rail" aria-label="Pause slideshow">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path class="podcast-pause-icon" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
                 <path class="podcast-play-icon" d="M4 1.5 14 8 4 14.5Z"/>
               </svg>
             </button>
-            <button type="button" data-podcast-next aria-controls="podcast-episodes-rail" aria-label="Next episodes">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <button type="button" class="carousel-control" data-podcast-next aria-controls="podcast-episodes-rail" aria-label="Next episodes">
+              <svg class="arrow-icon arrow-icon--right" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
             </button>
           </div>
         </div>
 
         <div class="podcast-episodes__rail" id="podcast-episodes-rail" role="region" aria-roledescription="carousel" aria-labelledby="episodes-title" tabindex="0">
+
+            <a class="podcast-episode-card" href="https://youtu.be/D6ESeCRWI4M" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 44 · Judith Odhiambo · Two Surgeries, Both Knees Replaced" aria-label="Watch Episode 44 · Judith Odhiambo · Two Surgeries, Both Knees Replaced">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-44-both-knees-replaced.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 44</span>
+                  <strong>Two Surgeries, Both Knees Replaced</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
+
+            <a class="podcast-episode-card" href="https://youtu.be/pDpP1-9ksuQ" target="_blank" rel="noopener noreferrer"
+              data-video-title="Episode 43 · Scott G" aria-label="Watch Episode 43 · Scott G">
+              <span class="podcast-episode-card__face">
+                <img src="assets/images/podcast/episode-43-scott-g.jpeg" width="640" height="360" alt="" loading="lazy" decoding="async" />
+                <span class="podcast-episode-card__caption">
+                  <span class="podcast-episode-number">Episode 43</span>
+                  <strong>Scott G</strong>
+                  <span class="podcast-play" aria-hidden="true"></span>
+                </span>
+              </span>
+            </a>
 
             <a class="podcast-episode-card" href="https://youtu.be/I-QCEZtz8Ck" target="_blank" rel="noopener noreferrer"
               data-video-title="Episode 42 · Linder Aluoch" aria-label="Watch Episode 42 · Linder Aluoch">
@@ -1980,11 +2063,13 @@
 
     <div class="site-footer__bottom">
       <p class="site-footer__copy">© 2026 Media Mashariki Africa</p>
-      <a href="#top" class="back-to-top">
+      <a href="#top" class="back-to-top arrow-link">
         Back to top
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 20V4m-7 7 7-7 7 7"/>
-        </svg>
+        <svg class="arrow-icon arrow-icon--up" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
       </a>
     </div>
   </div>
@@ -1992,7 +2077,11 @@
 
 
   <a href="#top" class="back-to-top-fab" id="back-to-top" aria-label="Back to top" aria-hidden="true" tabindex="-1">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/><path d="M12 9v11"/></svg>
+    <svg class="arrow-icon arrow-icon--up" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
   </a>
 
   <!-- Floating Black & Red Studio Quick-Chat (WhatsApp) FAB -->
@@ -2036,8 +2125,12 @@
       </div>
       <div class="podcast-video-modal__footer">
         <span>Having trouble playing? Watch on YouTube.</span>
-        <a id="podcast-video-youtube-link" href="https://www.youtube.com/@mediamashariki" target="_blank" rel="noopener noreferrer">
-          Open on YouTube <span aria-hidden="true">&#8599;</span>
+        <a id="podcast-video-youtube-link" class="arrow-link" href="https://www.youtube.com/@testifypodcastmediamashariki" target="_blank" rel="noopener noreferrer">
+          Open on YouTube <svg class="arrow-icon arrow-icon--external" width="20" height="20" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h18m-8-8 8 8-8 8"/>
+</svg>
+
         </a>
       </div>
     </div>
@@ -2050,6 +2143,6 @@
   </div>
 
   <script src="assets/js/app.js?v=338b261d4c" defer></script>
-  <script src="assets/js/studio.js?v=c7bab2f5ef" defer></script>
+  <script src="assets/js/studio.js?v=b86b93168c" defer></script>
 </body>
 </html>

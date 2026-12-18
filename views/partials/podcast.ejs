@@ -1,7 +1,8 @@
 <section class="section band--red podcast-band" id="podcast" aria-labelledby="podcast-title">
   <%
     const show = site.podcast;
-    const [featured, ...episodes] = [...show.episodes].sort((a, b) => b.number - a.number);
+    const featured = show.featuredStory;
+    const episodes = [...show.episodes].sort((a, b) => b.number - a.number);
     const videoTitle = (episode) => [`Episode ${episode.number}`, episode.guest, episode.title].filter(Boolean).join(' · ');
   %>
   <svg class="podcast-wave-bg" viewBox="0 0 1440 240" fill="none" preserveAspectRatio="none" aria-hidden="true">
@@ -26,22 +27,21 @@
             </svg>
             YouTube
           </a>
-          <a href="#contact" class="podcast-contact">Start a podcast <span aria-hidden="true">→</span></a>
+          <a href="#contact" class="podcast-contact arrow-link">Start a podcast <%- include('arrow', { direction: 'right' }) %></a>
         </div>
       </div>
 
       <% if (featured) { %>
         <a class="podcast-feature" data-tilt-card href="<%= featured.youtubeUrl %>" target="_blank" rel="noopener noreferrer"
-          data-video-title="<%= videoTitle(featured) %>" data-video-poster="<%= featured.image %>"
-          aria-label="Watch <%= videoTitle(featured) %>">
+          data-video-title="<%= featured.title %>" data-video-poster="<%= featured.image %>"
+          aria-label="Watch the featured story “<%= featured.title %>”">
           <span class="podcast-feature__scene">
-            <img src="assets/images/podcast-studio.jpg" width="1280" height="720" alt="" loading="lazy" />
-            <span class="podcast-feature__label">Featured episode</span>
+            <img src="<%= featured.image %>" width="1280" height="720" alt="" />
             <span class="podcast-feature__caption">
               <span class="podcast-play" aria-hidden="true"></span>
               <span>
-                <span class="podcast-episode-number">Episode <%= featured.number %></span>
-                <strong><%= featured.title || featured.guest %></strong>
+                <span class="podcast-episode-number">Featured story</span>
+                <strong><%= featured.title %></strong>
               </span>
               <svg viewBox="0 0 144 40" width="144" height="40" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-width="2.5">
                 <% [2, 4, 8, 5, 12, 18, 11, 4, 7, 14, 8, 3, 10, 6, 14, 9, 4, 7, 12, 17, 9, 4, 7, 13, 8, 4, 6, 3, 1].forEach((level, i) => { %>
@@ -59,17 +59,17 @@
         <div class="podcast-episodes__header">
           <h3 id="episodes-title">More episodes</h3>
           <div class="podcast-episodes__controls" hidden>
-            <button type="button" data-podcast-prev aria-controls="podcast-episodes-rail" aria-label="Previous episodes">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            <button type="button" class="carousel-control" data-podcast-prev aria-controls="podcast-episodes-rail" aria-label="Previous episodes">
+              <%- include('arrow', { direction: 'left' }) %>
             </button>
-            <button type="button" data-podcast-rotation aria-controls="podcast-episodes-rail" aria-label="Pause slideshow">
+            <button type="button" class="carousel-control" data-podcast-rotation aria-controls="podcast-episodes-rail" aria-label="Pause slideshow">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path class="podcast-pause-icon" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
                 <path class="podcast-play-icon" d="M4 1.5 14 8 4 14.5Z"/>
               </svg>
             </button>
-            <button type="button" data-podcast-next aria-controls="podcast-episodes-rail" aria-label="Next episodes">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <button type="button" class="carousel-control" data-podcast-next aria-controls="podcast-episodes-rail" aria-label="Next episodes">
+              <%- include('arrow', { direction: 'right' }) %>
             </button>
           </div>
         </div>

@@ -12,7 +12,7 @@
           <li><a href="#pillars" class="primary-nav__link" data-nav-link>Expertise</a></li>
           <li><a href="#impact" class="primary-nav__link" data-nav-link>Our Impact</a></li>
           <li><a href="#values" class="primary-nav__link" data-nav-link>Our approach</a></li>
-          <li><a href="#services" class="primary-nav__link" data-nav-link>Services <span class="nav-caret" aria-hidden="true">▾</span></a></li>
+          <li><a href="#services" class="primary-nav__link" data-nav-link>Services</a></li>
           <li><a href="#clients" class="primary-nav__link" data-nav-link>Clients</a></li>
           <li><a href="#contact" class="primary-nav__link" data-nav-link>Contact Us</a></li>
         </ul>
@@ -50,7 +50,9 @@
       <a href="#services" class="mobile-drawer__link" data-mobile-link>Services</a>
       <a href="#podcast" class="mobile-drawer__link" data-mobile-link>I TESTIFY! Podcast</a>
       <a href="#clients" class="mobile-drawer__link" data-mobile-link>Clients</a>
-      <a href="#contact" class="btn btn--primary btn--full" data-mobile-link>Contact Us →</a>
+      <a href="#contact" class="btn btn--primary btn--full arrow-link" data-mobile-link>
+        Contact Us <%- include('arrow', { direction: 'right' }) %>
+      </a>
     </nav>
   </div>
 

@@ -5,7 +5,7 @@
         <a href="#top" aria-label="<%= site.company.name %> home">
           <img src="assets/images/logo-mashariki.png" alt="<%= site.company.name %>" class="site-footer__logo" width="168" height="56" />
         </a>
-        <p>We produce videos and podcasts, cover <e></e>vents and mentor young storytellers across East Africa.</p>
+        <p>We produce videos and podcasts, cover events and mentor young storytellers across East Africa.</p>
         <div class="site-footer__actions">
           <% site.company.socials.forEach((social) => { %>
             <a href="<%= social.url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= social.platform %> (<%= social.handle %>)" title="<%= social.platform %>">
@@ -68,11 +68,9 @@
 
     <div class="site-footer__bottom">
       <p class="site-footer__copy">© <%= currentYear %> <%= site.company.name %></p>
-      <a href="#top" class="back-to-top">
+      <a href="#top" class="back-to-top arrow-link">
         Back to top
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 20V4m-7 7 7-7 7 7"/>
-        </svg>
+        <%- include('arrow', { direction: 'up' }) %>
       </a>
     </div>
   </div>

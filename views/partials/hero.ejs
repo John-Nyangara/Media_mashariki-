@@ -9,6 +9,22 @@
       fetchpriority="high"
     />
     <img
+      data-src="assets/images/work/hero-tukuza-2026-award.webp"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="tukuza-award"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      data-src="assets/images/work/hero-tukuza-2026-audience.webp"
+      alt=""
+      class="hero-stage__bg"
+      data-feed-img="tukuza-audience"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
       data-src="assets/images/work/hero-school-event.jpg"
       alt=""
       class="hero-stage__bg"
@@ -45,22 +61,6 @@
       alt=""
       class="hero-stage__bg"
       data-feed-img="cam-f"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      data-src="assets/images/work/service-content-production.jpg"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="cam-g"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      data-src="assets/images/work/service-event-coverage.jpg"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="cam-i"
       loading="lazy"
       decoding="async"
     />
@@ -119,7 +119,7 @@
           <span>Support Mission</span>
         </a>
         <a href="#pillars" class="hero-btn hero-btn--outline">
-          <span>Pillars</span>
+          <span>Core Pillars</span>
         </a>
       </div>
     </div>
@@ -127,8 +127,8 @@
     <!-- A strip of five frames from the current page of stories -->
     <aside class="hero-spotlight-card reveal-up" style="--delay: 140ms" aria-label="Hero image story and scene switcher">
         <div class="hero-scene-picker" role="group" aria-label="Hero story navigation">
-          <button type="button" class="hero-scene-page" data-feed-page-prev aria-label="Show previous five stories" title="Previous five stories" disabled>
-            <span aria-hidden="true">&lsaquo;</span>
+          <button type="button" class="carousel-control hero-scene-page" data-feed-page-prev aria-label="Show previous five stories" title="Previous five stories" disabled>
+            <%- include('arrow', { direction: 'left' }) %>
           </button>
           <div class="hero-scene-tabs" role="tablist" aria-label="Select a hero story">
           <button
@@ -147,12 +147,34 @@
             role="tab"
             aria-selected="false"
             class="hero-scene-dot"
+            data-feed-target="tukuza-award"
+            data-feed-code="TUKUZA AWARDS 2026"
+            data-feed-headline="Podcast Station of the Year"
+            data-feed-sub="I TESTIFY! Podcast takes home the trophy"
+            title="I TESTIFY! Podcast at the Tukuza Awards 2026"
+          >02</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
+            data-feed-target="tukuza-audience"
+            data-feed-code="TUKUZA AWARDS 2026"
+            data-feed-headline="A full house for the ceremony"
+            data-feed-sub="Guests gather to celebrate gospel artists and broadcasters"
+            title="The audience at the Tukuza Awards 2026"
+          >03</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="hero-scene-dot"
             data-feed-target="cam-b"
             data-feed-code="COMMUNITY EVENT COVERAGE"
             data-feed-headline="Stories from the school grounds"
             data-feed-sub="A camera operator records a student gathering"
             title="Community event filming"
-          >02</button>
+          >04</button>
           <button
             type="button"
             role="tab"
@@ -163,29 +185,31 @@
             data-feed-headline="A field crew, working as one"
             data-feed-sub="People and cameras come together to tell the story"
             title="Online content production"
-          >03</button>
+          >05</button>
           <button
             type="button"
             role="tab"
             aria-selected="false"
             class="hero-scene-dot"
+            hidden
             data-feed-target="cam-d"
             data-feed-code="FILM PRODUCTION"
             data-feed-headline="Production begins with the right tools"
             data-feed-sub="A cinema camera set up for the next shot"
             title="Documentary production"
-          >04</button>
+          >06</button>
           <button
             type="button"
             role="tab"
             aria-selected="false"
             class="hero-scene-dot"
+            hidden
             data-feed-target="cam-e"
             data-feed-code="COMMUNITY OUTREACH"
             data-feed-headline="Listening in the community"
             data-feed-sub="Field conversations bring local perspectives forward"
             title="Community outreach"
-          >05</button>
+          >07</button>
           <button
             type="button"
             role="tab"
@@ -197,30 +221,6 @@
             data-feed-headline="Learning the camera together"
             data-feed-sub="Hands-on guidance for emerging storytellers"
             title="Field camera training"
-          >06</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            hidden
-            data-feed-target="cam-g"
-            data-feed-code="CONTENT PRODUCTION"
-            data-feed-headline="Conversations captured with care"
-            data-feed-sub="An interview setup brings a speaker's story to the screen"
-            title="Interview content production"
-          >07</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            hidden
-            data-feed-target="cam-i"
-            data-feed-code="EVENT COVERAGE"
-            data-feed-headline="A community gathering, remembered"
-            data-feed-sub="Event filming shares the moment with a wider audience"
-            title="Community event coverage"
           >08</button>
           <button
             type="button"
@@ -259,8 +259,8 @@
             title="Community media training"
           >11</button>
           </div>
-          <button type="button" class="hero-scene-page" data-feed-page-next aria-label="Show next five stories" title="Next five stories">
-            <span aria-hidden="true">&rsaquo;</span>
+          <button type="button" class="carousel-control hero-scene-page" data-feed-page-next aria-label="Show next five stories" title="Next five stories">
+            <%- include('arrow', { direction: 'right' }) %>
           </button>
         </div>
 
