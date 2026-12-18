@@ -255,7 +255,7 @@ module.exports = {
     ],
     youtubeUrl: 'https://www.youtube.com/@testifypodcastmediamashariki',
     featuredStory: {
-      title: 'I TESTIFY! wins Podcast Station of the Year',
+      title: 'TESTIFY wins Podcast Station of the Year',
       image: 'assets/images/podcast/tukuza-awards-2026.jpg',
       youtubeUrl: 'https://youtu.be/aPedzr3gSNA'
     },
