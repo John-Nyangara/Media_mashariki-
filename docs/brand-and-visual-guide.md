@@ -68,15 +68,16 @@ Sampled directly from the **I TESTIFY! podcast** banner (`#EA442A` background, `
 
 ## 3. Typography System
 
-Combines luxury high-contrast editorial serif headlines with clean modern sans-serif UI controls and the signature *I TESTIFY! podcast* show lockup:
+The site uses two Google Fonts. Playfair Display sets the headlines. Plus Jakarta Sans carries the body text, navigation and photo labels. The *I TESTIFY! podcast* wordmark is a separate image.
 
-| Element | Visual Character | Google Fonts Used | Weight & Styling |
-| :--- | :--- | :--- | :--- |
-| **Hero & Section Display Titles** | High-contrast editorial serif (`Stories built to resonate.`) | **Playfair Display** | Bold (`700`) / SemiBold Italic (`600i`), `-0.02em` tracking, two-tone White + `#EA442A` |
-| **Card Titles & Vision/Mission Quotes** | Refined editorial serif headings & italic pull-quotes | **Playfair Display** | Bold (`700`) for titles; SemiBold Italic (`600i`) for Vision/Mission & taglines |
-| **Eyebrows, Buttons & Body Copy** | Clean humanist-geometric sans with wide-tracked uppercase eyebrows | **Plus Jakarta Sans** | Regular (`400`)–ExtraBold (`800`), `0.22em` eyebrow tracking, `1.72` body line-height |
-| **Podcast Wordmark Lockup** | Tall condensed uppercase + slanted brush script (`I TESTIFY! podcast`) | **Anton** + **Caveat Brush** | Reserved strictly for the *I TESTIFY! podcast* brand lockup |
-| **Studio Telemetry & Badges** | Technical timecodes, audio specs & step indices | **JetBrains Mono** | Medium (`500`) / Bold (`700`) |
+| Element | Typeface | Weight and styling |
+| :--- | :--- | :--- |
+| Hero and section titles | Playfair Display | Bold (`700`) with semibold italic (`600i`) for emphasis |
+| Hero story and service card titles | Playfair Display | Semibold (`600`) with `1.25` line height |
+| Body text, navigation and buttons | Plus Jakarta Sans | Regular (`400`) to extra bold (`800`) |
+| Photo captions, slide numbers and labels | Plus Jakarta Sans | Medium (`500`) to bold (`700`) with tabular numbers for counters |
+
+The podcast artwork pairs **Anton** with **Caveat Brush**. Keep this lettering within the wordmark.
 
 ---
 

@@ -4,7 +4,7 @@
   "description": "Serverless EJS-compiled futuristic one-pager website for Media Mashariki Africa (Eldoret, Kenya)",
   "scripts": {
     "build": "node scripts/build.js",
-    "dev": "node --watch-path=src --watch-path=views --watch-path=assets --watch-path=scripts scripts/build.js",
+    "dev": "node --watch-path=src --watch-path=views --watch-path=assets/css --watch-path=assets/js --watch-path=assets/images --watch-path=assets/brand --watch-path=scripts scripts/build.js",
     "test": "node --test"
   },
   "keywords": [
@@ -20,6 +20,7 @@
   "author": "Media Mashariki Africa",
   "license": "ISC",
   "dependencies": {
-    "ejs": "^3.1.10"
+    "ejs": "^3.1.10",
+    "sharp": "0.34.5"
   }
 }

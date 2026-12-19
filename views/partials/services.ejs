@@ -14,30 +14,21 @@
       <canvas class="cinema-lens" width="480" height="360" aria-hidden="true"></canvas>
     </div>
 
-    <div class="services-slider">
-      <div class="services-slider__controls" hidden>
-        <button type="button" data-service-rotation aria-controls="services-track">Pause slideshow</button>
-        <button type="button" class="carousel-control" data-service-prev aria-label="Previous service" aria-controls="services-track">
-          <%- include('arrow', { direction: 'left' }) %>
-        </button>
-        <button type="button" class="carousel-control" data-service-next aria-label="Next service" aria-controls="services-track">
-          <%- include('arrow', { direction: 'right' }) %>
-        </button>
-      </div>
-
-      <div class="services-slider__track" id="services-track" role="region" aria-labelledby="services-title" tabindex="0">
-        <% site.services.forEach((srv) => { %>
-          <article id="<%= srv.id %>" class="service-card" tabindex="-1">
-            <h3 class="service-card__title"><%= srv.title %></h3>
-            <p class="service-card__summary"><%= srv.summary %></p>
-            <div class="service-card__footer">
-              <a href="#contact" class="service-select-btn arrow-link" aria-label="<%= site.navigation.contact.label %> about <%= srv.title %>">
-                <%= site.navigation.contact.label %> <%- include('arrow', { direction: 'right' }) %>
-              </a>
-            </div>
-          </article>
-        <% }) %>
-      </div>
+    <div class="services-grid">
+      <% site.services.forEach((service) => { %>
+        <article id="<%= service.id %>" class="service-card" tabindex="-1">
+          <% if (service.photo) { %>
+            <img class="service-card__photo" src="<%= service.photo %>" alt="<%= service.imageAlt || '' %>"
+              <% if (Number.isFinite(service.imageFocusY)) { %>style="object-position: 50% <%= service.imageFocusY %>%"<% } %>
+              loading="lazy" decoding="async" />
+          <% } %>
+          <h3 class="service-card__title"><%= service.title %></h3>
+          <p class="service-card__summary"><%= service.summary %></p>
+          <a href="#contact" class="service-select-btn arrow-link" data-enquiry="<%= service.id %>" aria-label="<%= site.navigation.contact.label %> about <%= service.title %>">
+            <%= site.navigation.contact.label %> <%- include('arrow', { direction: 'right' }) %>
+          </a>
+        </article>
+      <% }) %>
     </div>
   </div>
 </section>

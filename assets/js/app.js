@@ -21,6 +21,7 @@
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Open navigation menu');
     drawerEl.hidden = true;
+    scheduleScrollUpdate();
     if (restoreFocus) menuBtn.focus();
   }
 
@@ -30,10 +31,11 @@
       menuBtn.setAttribute('aria-expanded', String(!isOpen));
       menuBtn.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
       drawerEl.hidden = isOpen;
+      scheduleScrollUpdate();
     });
 
     drawerEl.querySelectorAll('[data-mobile-link]').forEach((link) => {
-      link.addEventListener('click', closeMobileDrawer);
+      link.addEventListener('click', () => closeMobileDrawer());
     });
 
     document.addEventListener('keydown', (e) => {
@@ -56,11 +58,13 @@
   const heroBackdropEl = document.querySelector('.hero-stage__backdrop');
   const heroContent = document.querySelector('.hero-stage__container');
   const mobileHero = window.matchMedia('(max-width: 860px)');
+  mobileHero.addEventListener('change', () => closeMobileDrawer());
   const parallaxLayers = document.querySelectorAll('.red-band-wave, .podcast-wave-bg, .podcast-feature');
   const contactEl = document.getElementById('contact');
   const podcastContent = document.querySelector('#podcast .container');
+  const serviceContent = document.querySelector('.services-grid');
   const impactContent = document.querySelector('.impact-stories');
-  const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
+  const navLinks = Array.from(document.querySelectorAll('[data-nav-link], [data-mobile-link]'));
   // The podcast shortcut sits outside the main list. Follow the page order.
   const watchedSections = Array.from(document.querySelectorAll('main section[id]'))
     .filter((section) => navLinks.some((link) => link.hash === `#${section.id}`))
@@ -91,7 +95,7 @@
     const scrollY = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const contactInView = contactEl && contactEl.getBoundingClientRect().top < window.innerHeight - 90;
-    const hideShortcuts = contactInView || overlapsShortcuts(podcastContent) ||
+    const hideShortcuts = drawerEl?.hidden === false || contactInView || overlapsShortcuts(podcastContent) || overlapsShortcuts(serviceContent) ||
       (mobileHero.matches && (overlapsShortcuts(heroContent) || overlapsShortcuts(impactContent)));
     updateActiveSection(scrollY >= docHeight - 1);
     document.body.classList.toggle('hide-shortcuts', hideShortcuts);
@@ -136,7 +140,7 @@
   window.addEventListener('resize', scheduleScrollUpdate);
   updateScrollTelemetry();
 
-  // Cinema-Shutter Scroll Reveal Observer
+  // Reveal each section once, just before it comes into view.
   const revealEls = document.querySelectorAll('.reveal-up, .approach__icon');
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
     const revealObserver = new IntersectionObserver(
@@ -148,7 +152,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { rootMargin: '0px 0px 60px' }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
   } else {
@@ -184,9 +188,9 @@
   // The hero images and tabs are rendered from the same ordered stories.
   const feedBtns = Array.from(document.querySelectorAll('[data-feed-target]'));
   const feedImgs = document.querySelectorAll('[data-feed-img]');
-  const feedPageSize = Number(document.querySelector('[data-page-size]')?.dataset.pageSize);
-  const feedPagePrevBtn = document.querySelector('[data-feed-page-prev]');
-  const feedPageNextBtn = document.querySelector('[data-feed-page-next]');
+  const feedPageSize = Number(document.querySelector('[data-page-size]')?.dataset.pageSize) || 1;
+  const feedNumber = document.querySelector('[data-feed-number]');
+  const feedCaption = document.querySelector('.hero-caption');
   const feedRotation = document.querySelector('.hero-rotation');
   const camCodeEl = document.getElementById('vf-cam-code');
   const vfHeadlineEl = document.getElementById('vf-headline');
@@ -198,9 +202,8 @@
   let feedPageStart = 0;
   let feedAutoTimer = null;
   let heroIsVisible = false;
-  let feedIsHovered = false;
-  let feedIsFocused = false;
-  let mobilePaused = motion.matches;
+  const saveData = navigator.connection?.saveData;
+  let feedPaused = motion.matches || saveData === true;
   let swipeStart = null;
 
   function updateFeedButtonWindow(index) {
@@ -216,36 +219,35 @@
       btn.tabIndex = btnIndex === index ? 0 : -1;
       if (btn.hidden || btn.querySelector('img')) return;
 
-      // Share the backdrop's cached photo. Only request previews for the visible strip.
+      // The filmstrip uses previews instead of downloading every full-size photo.
       const photo = feedImgs[btnIndex];
       if (!photo) return;
       const frame = new Image();
       frame.alt = '';
       frame.decoding = 'async';
       frame.fetchPriority = 'low';
-      frame.src = photo.getAttribute('src') || photo.dataset.src;
+      frame.src = photo.dataset.preview;
       btn.setAttribute('aria-label', `${btn.textContent.trim()} · ${btn.dataset.feedHeadline}`);
       btn.prepend(frame);
     });
 
-    if (feedPagePrevBtn) feedPagePrevBtn.disabled = feedPageStart === 0;
-    if (feedPageNextBtn) feedPageNextBtn.disabled = pageEnd >= feedBtns.length;
+    if (feedNumber) feedNumber.textContent = String(index + 1).padStart(2, '0');
   }
 
   function loadFeedImage(img) {
-    if (!img.hasAttribute('src') && img.dataset.src) {
+    if (img.dataset.src) {
+      img.srcset = img.dataset.srcset;
       img.src = img.dataset.src;
-      img.removeAttribute('data-src');
+      delete img.dataset.src;
+      delete img.dataset.srcset;
     }
-    // The backdrop URL is used by an external stylesheet, so resolve it against the page first.
-    return img.src;
   }
 
   function preloadFeedAt(index) {
     const img = feedImgs[index];
     if (!img || img.getAttribute('src')) return;
     const preload = () => {
-      if (!document.hidden) loadFeedImage(img);
+      if (!document.hidden && !feedPaused && heroIsVisible && index === (activeFeedIndex + 1) % feedImgs.length) loadFeedImage(img);
     };
     if ('requestIdleCallback' in window) window.requestIdleCallback(preload, { timeout: 1400 });
     else window.setTimeout(preload, 650);
@@ -284,12 +286,13 @@
 
     const activeImage = feedImgs[index];
     if (activeImage && heroBackdropEl) {
-      const source = loadFeedImage(activeImage);
-      if (source) heroBackdropEl.style.setProperty('--hero-backdrop-image', `url("${source}")`);
+      loadFeedImage(activeImage);
+      // Reuse the preview behind uncropped photos for the blurred background.
+      const preview = new URL(activeImage.dataset.preview, document.baseURI);
+      heroBackdropEl.style.setProperty('--hero-backdrop-image', 'url("' + preview.href + '")');
       heroBackdropEl.classList.toggle('has-backdrop-fill', !activeImage.hasAttribute('data-no-blur'));
     }
 
-    if (feedBtns.length > 1) preloadFeedAt((index + 1) % feedBtns.length);
 
     if (camCodeEl) camCodeEl.textContent = btn.dataset.feedCode || '';
     if (vfHeadlineEl) vfHeadlineEl.textContent = btn.dataset.feedHeadline || '';
@@ -298,25 +301,26 @@
   }
 
   function startFeedAutoCycle() {
-    clearInterval(feedAutoTimer);
-    setRotationLabel(feedRotation, mobilePaused, 'hero slideshow');
-    const paused = mobileHero.matches
-      ? mobilePaused || swipeStart !== null
-      : motion.matches || feedIsHovered || feedIsFocused;
-    if (paused || feedBtns.length < 2 || document.hidden || !heroIsVisible) return;
-    feedAutoTimer = setInterval(() => {
-      activateFeed((activeFeedIndex + 1) % feedBtns.length, true);
-    }, 5200);
+    clearTimeout(feedAutoTimer);
+    setRotationLabel(feedRotation, feedPaused, 'hero slideshow');
+    if (feedCaption) feedCaption.setAttribute('aria-live', feedPaused ? 'polite' : 'off');
+    if (feedPaused || swipeStart || feedBtns.length < 2 || !heroIsVisible) return;
+    const next = (activeFeedIndex + 1) % feedBtns.length;
+    if (!saveData) preloadFeedAt(next);
+    feedAutoTimer = setTimeout(() => {
+      activateFeed(next);
+      startFeedAutoCycle();
+    }, 7000);
   }
 
   function selectFeed(index) {
-    activateFeed(index);
-    if (mobileHero.matches) mobilePaused = true;
+    feedPaused = true;
     startFeedAutoCycle();
+    activateFeed(index);
   }
 
   feedRotation?.addEventListener('click', () => {
-    mobilePaused = !mobilePaused;
+    feedPaused = !feedPaused;
     startFeedAutoCycle();
   });
 
@@ -324,7 +328,7 @@
   heroBackdropEl?.addEventListener('pointerdown', (event) => {
     if (!mobileHero.matches || !event.isPrimary || event.pointerType === 'mouse' || !feedBtns.length) return;
     swipeStart = { x: event.clientX, y: event.clientY };
-    clearInterval(feedAutoTimer);
+    clearTimeout(feedAutoTimer);
   });
   heroBackdropEl?.addEventListener('pointerup', (event) => {
     if (!swipeStart || !event.isPrimary) return;
@@ -361,50 +365,28 @@
     });
   });
 
-  if (feedPagePrevBtn) {
-    feedPagePrevBtn.addEventListener('click', () => {
-      const previousPage = Math.floor((feedPageStart - 1) / feedPageSize);
-      selectFeed(previousPage * feedPageSize);
-    });
-  }
+  document.querySelector('[data-feed-prev]')?.addEventListener('click', () => {
+    selectFeed((activeFeedIndex + feedBtns.length - 1) % feedBtns.length);
+  });
+  document.querySelector('[data-feed-next]')?.addEventListener('click', () => {
+    selectFeed((activeFeedIndex + 1) % feedBtns.length);
+  });
 
-  if (feedPageNextBtn) {
-    feedPageNextBtn.addEventListener('click', () => {
-      selectFeed(feedPageStart + feedPageSize);
-    });
-  }
-
+  activateFeed(0, false);
   if (viewfinderEl) {
-    viewfinderEl.addEventListener('mouseenter', () => {
-      feedIsHovered = true;
-      if (!mobileHero.matches) clearInterval(feedAutoTimer);
-    });
-    viewfinderEl.addEventListener('mouseleave', () => {
-      feedIsHovered = false;
-      startFeedAutoCycle();
-    });
-    viewfinderEl.addEventListener('focusin', (event) => {
-      feedIsFocused = true;
-      if (mobileHero.matches && event.target !== feedRotation) mobilePaused = true;
-      startFeedAutoCycle();
-    });
-    viewfinderEl.addEventListener('focusout', () => {
-      window.setTimeout(() => {
-        feedIsFocused = viewfinderEl.contains(document.activeElement);
+    viewfinderEl.addEventListener('focusin', event => {
+      if (event.target !== feedRotation) {
+        feedPaused = true;
         startFeedAutoCycle();
-      }, 0);
+      }
     });
-  }
-  if (viewfinderEl) {
     watchSlideshow(viewfinderEl, (visible) => {
       heroIsVisible = visible;
       startFeedAutoCycle();
     }, 0.05);
   }
-  activateFeed(0, false);
-  mobileHero.addEventListener('change', startFeedAutoCycle);
   motion.addEventListener('change', () => {
-    mobilePaused = motion.matches;
+    if (motion.matches) feedPaused = true;
     startFeedAutoCycle();
   });
 
@@ -621,14 +603,14 @@
     metricValues.forEach((el) => metricObserver.observe(el));
   }
 
-  // Both sliders advance by one card and pause on touch, focus or manual navigation.
+  // Episode rotation starts only when requested.
   function setupCarousel(trackId, name) {
     const track = document.getElementById(trackId);
     if (!track || track.children.length < 2) return;
     const slider = track.parentElement;
     const rotationButton = slider.querySelector(`[data-${name}-rotation]`);
     const controls = rotationButton.parentElement;
-    let rotating = !motion.matches;
+    let rotating = false;
     let visible = false;
     let hovering = false;
     let timer;
@@ -699,7 +681,6 @@
     updateControls();
   }
 
-  setupCarousel('services-track', 'service');
   setupCarousel('podcast-episodes-rail', 'podcast');
 
   // Turn the visible covers toward the centre. Keep the links flat so swiping,
@@ -749,6 +730,7 @@
   const draft = document.getElementById('contact-draft');
   if (draft) {
     const message = draft.querySelector('textarea');
+    const topic = document.getElementById('contact-topic');
     const channels = Array.from(contactEl.querySelectorAll('[data-message-param]'), (link) => ({
       link,
       base: link.href,
@@ -756,13 +738,26 @@
     }));
 
     function updateContactLinks() {
+      const subject = topic.value ? topic.selectedOptions[0].textContent : '';
       const text = message.value.trim();
       channels.forEach(({ link, base, param }) => {
-        const body = param === 'body' ? text.replace(/\n/g, '\r\n') : text;
-        link.href = body ? `${base}?${param}=${encodeURIComponent(body)}` : base;
+        const email = param === 'body';
+        const body = email ? text.replace(/\n/g, '\r\n') : [subject, text].filter(Boolean).join('\n\n');
+        const fields = [];
+        if (email && subject) fields.push('subject=' + encodeURIComponent(subject));
+        if (body) fields.push(param + '=' + encodeURIComponent(body));
+        link.href = fields.length ? base + '?' + fields.join('&') : base;
       });
     }
 
+    // Changing the subject never overwrites the visitor's own words.
+    document.querySelectorAll('a[href="#contact"]').forEach(link => {
+      link.addEventListener('click', () => {
+        topic.value = link.dataset.enquiry || '';
+        updateContactLinks();
+      });
+    });
+    topic.addEventListener('change', updateContactLinks);
     message.addEventListener('input', updateContactLinks);
     window.addEventListener('pageshow', updateContactLinks);
     draft.hidden = false;

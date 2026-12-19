@@ -9,11 +9,13 @@
     <% stories.forEach((story, i) => { %>
       <img
         <% if (i === 0) { %>
-          src="<%= story.image %>" fetchpriority="high"
+          src="<%= story.desktop %>" fetchpriority="high"
+          srcset="<%= story.srcset %>"
         <% } else { %>
-          data-src="<%= story.image %>" loading="lazy" decoding="async"
+          data-src="<%= story.desktop %>" decoding="async"
+          data-srcset="<%= story.srcset %>"
         <% } %>
-        alt=""
+        alt="" sizes="100vw" data-preview="<%= story.preview %>"
         class="hero-stage__bg<%= story.field ? ' hero-stage__bg--field' : '' %><%= i === 0 ? ' is-active' : '' %>"
         data-feed-img="<%= story.id %>"<% if (story.blur === false) { %> data-no-blur<% } %>
       />
@@ -41,26 +43,44 @@
       </p>
 
       <div class="hero-stage__ctas">
-        <a href="#contact" class="hero-btn hero-btn--solid">
+        <a href="#contact" class="hero-btn hero-btn--solid" data-enquiry="support">
           <span><%= site.company.supportLabel %></span>
         </a>
-        <% if (site.corePillars.length) { %>
-          <a href="#pillars" class="hero-btn hero-btn--outline">
-            <span><%= site.navigation.pillars.footerLabel || site.navigation.pillars.label %></span>
+        <% if (site.services.length) { %>
+          <a href="#services" class="hero-btn hero-btn--outline">
+            <span><%= site.hero.servicesLabel %></span>
+          </a>
+        <% } %>
+        <% if (site.services.some(service => service.id === 'mentorship')) { %>
+          <a href="#contact" class="hero-mentorship" data-enquiry="mentorship">
+            <%= site.hero.mentorshipLabel %> <%- include('arrow', { direction: 'external' }) %>
           </a>
         <% } %>
       </div>
     </div>
 
     <% if (first) { %>
-    <aside class="hero-spotlight-card reveal-up" style="--delay: 140ms" aria-label="Hero image story and scene switcher">
+    <aside class="hero-spotlight-card reveal-up" aria-label="Hero image story and scene switcher">
+      <div class="hero-caption" aria-live="off" aria-atomic="true">
+        <% if (stories.length > 1) { %>
+          <button class="hero-rotation carousel-control" type="button" aria-label="Pause hero slideshow">
+            <%- include('rotation-icon', { size: 14 }) %>
+          </button>
+        <% } %>
+        <div class="hero-caption__line">
+          <span class="hero-counter"><span data-feed-number>01</span> / <%= String(stories.length).padStart(2, '0') %></span>
+          <span class="hero-spotlight-card__kicker" id="vf-cam-code"><%= first.category %></span>
+        </div>
+        <h2 class="hero-spotlight-card__headline" id="vf-headline"><%= first.title %></h2>
+        <p class="hero-spotlight-card__meta" id="vf-sub"><%= first.description %></p>
+      </div>
       <div class="hero-scene-picker" role="group"<% if (stories.length === 1) { %> hidden<% } %> aria-label="Hero story navigation" data-page-size="<%= pageSize %>">
-        <% if (stories.length > pageSize) { %>
-          <button type="button" class="carousel-control hero-scene-page" data-feed-page-prev aria-label="Show previous <%= pageSize %> stories" title="Previous <%= pageSize %> stories" disabled>
+        <% if (stories.length > 1) { %>
+          <button type="button" class="carousel-control hero-scene-page" data-feed-prev aria-label="Previous story">
             <%- include('arrow', { direction: 'left' }) %>
           </button>
         <% } %>
-        <div class="hero-scene-tabs" role="tablist" aria-label="Select a hero story" style="--frame-count: <%= pageSize %>">
+        <div class="hero-scene-tabs" role="tablist" aria-label="Select a hero story" style="--frame-count: <%= Math.min(stories.length, pageSize) %>">
           <% stories.forEach((story, i) => { %>
             <button
               type="button"
@@ -76,22 +96,11 @@
             ><%= String(i + 1).padStart(2, '0') %></button>
           <% }) %>
         </div>
-        <% if (stories.length > pageSize) { %>
-          <button type="button" class="carousel-control hero-scene-page" data-feed-page-next aria-label="Show next <%= pageSize %> stories" title="Next <%= pageSize %> stories">
+        <% if (stories.length > 1) { %>
+          <button type="button" class="carousel-control hero-scene-page" data-feed-next aria-label="Next story">
             <%- include('arrow', { direction: 'right' }) %>
           </button>
         <% } %>
-      </div>
-
-      <div class="hero-caption">
-        <% if (stories.length > 1) { %>
-          <button class="hero-rotation carousel-control" type="button" aria-label="Pause hero slideshow">
-            <%- include('rotation-icon', { size: 14 }) %>
-          </button>
-        <% } %>
-        <p class="hero-spotlight-card__kicker" id="vf-cam-code"><%= first.category %></p>
-        <h2 class="hero-spotlight-card__headline" id="vf-headline"><%= first.title %></h2>
-        <p class="hero-spotlight-card__meta" id="vf-sub"><%= first.description %></p>
       </div>
     </aside>
     <% } %>

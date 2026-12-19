@@ -10,13 +10,17 @@
 
       <div class="impact-stories reveal-up">
         <% site.impact.stories.forEach((story, i) => {
-          if (story.poster) return; %>
+          if (story.poster) return;
+          const showFigure = site.impact.showFigures && story.figure;
+        %>
           <article class="impact-story">
             <h3>
               <button type="button" data-impact-story="<%= i %>" aria-expanded="<%= i === 0 %>"
                 aria-disabled="<%= i === 0 %>" aria-controls="impact-description-<%= i %>"
-                aria-label="<%= story.figure %> <%= story.title %>">
-                <span class="impact-story__number" aria-hidden="true"><%= story.figure %></span>
+                aria-label="<%= showFigure ? story.figure + ' ' : '' %><%= story.title %>">
+                <% if (showFigure) { %>
+                  <span class="impact-story__number" aria-hidden="true"><%= story.figure %></span>
+                <% } %>
                 <%= story.title %>
                 <span class="impact-story__mark" aria-hidden="true"></span>
               </button>

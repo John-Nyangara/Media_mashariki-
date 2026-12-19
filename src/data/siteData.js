@@ -10,6 +10,8 @@ const podcastName = 'I TESTIFY!';
 const photos = {
   cameraTraining: 'assets/images/work/hero-camera-training.jpg',
   communityOutreach: 'assets/images/work/service-media-consultancy.jpg',
+  hopeAliveOutreach: 'assets/images/work/hero-hope-alive-outreach.jpg',
+  testifyTent: 'assets/images/work/hero-i-testify-tent.jpg',
   studentInterview: 'assets/images/work/service-documentary.jpg',
   mentorship: 'assets/images/work/service-mentorship.jpg',
   cinemaRig: 'assets/images/hero-cinema-rig.jpg'
@@ -23,7 +25,7 @@ module.exports = {
     shareImage: photos.cinemaRig,
     shareDescription: 'Event 4K Video & Photography, Documentary Production, Live & Online Content (' + podcastName + ' Podcast), Dolby Audio Mastering, and Media Consultancy.',
     footerSummary: 'We produce videos and podcasts, cover events and mentor young storytellers across East Africa.',
-    supportLabel: 'Support Mission',
+    supportLabel: 'Support Our Mission',
     brandPrefix: 'Zemirah Harrup',
     brandWordmark: 'MEDIA MASHARIKI',
     brandSuffix: 'Africa',
@@ -68,7 +70,7 @@ module.exports = {
   // The order here is also the order of the sections on the page.
   navigation: {
     top: { label: 'Home' },
-    pillars: { label: 'Expertise', footerLabel: 'Core Pillars' },
+    pillars: { label: 'Core Pillars', footer: true },
     impact: { label: 'Our Impact', footer: true },
     values: { label: 'Our approach', footerLabel: 'Our Approach' },
     services: { label: 'Services' },
@@ -78,6 +80,8 @@ module.exports = {
   },
 
   hero: {
+    servicesLabel: 'Explore Services',
+    mentorshipLabel: 'Get Mentorship',
     opening: 'We believe in',
     emphasis: 'MEDIA',
     closing: 'for development',
@@ -98,7 +102,7 @@ module.exports = {
         category: 'TUKUZA AWARDS 2026',
         title: 'Podcast Station of the Year',
         description: 'I TESTIFY! Podcast takes home the trophy',
-        tooltip: 'I TESTIFY! Podcast at the Tukuza Awards 2026'
+        tooltip: 'TESTIFY Podcast at the Tukuza Awards 2026'
       },
       {
         id: 'tukuza-audience',
@@ -134,7 +138,7 @@ module.exports = {
       },
       {
         id: 'hope-alive',
-        image: 'assets/images/work/hero-hope-alive-outreach.jpg',
+        image: photos.hopeAliveOutreach,
         category: 'ON THE GROUND',
         title: 'Hope Alive Outreach',
         description: 'Our camera operator films the stage from the crowd',
@@ -143,7 +147,7 @@ module.exports = {
       },
       {
         id: 'testify-tent',
-        image: 'assets/images/work/hero-i-testify-tent.jpg',
+        image: photos.testifyTent,
         category: 'ON THE GROUND',
         title: 'I TESTIFY! beyond the studio',
         description: 'Look for our red flags by the big white tent',
@@ -234,7 +238,8 @@ module.exports = {
       logo: 'assets/brand/logos/the-pollination-project.jpg',
       url: 'https://thepollinationproject.org/'
     },
-    // These three figures are placeholders. Replace them with verified totals before publishing.
+    // These figures are placeholders. Replace them with verified totals before enabling them.
+    showFigures: false,
     stories: [
       {
         figure: '250+',
@@ -314,8 +319,9 @@ module.exports = {
       badge: 'MULTI-CAM 4K',
       featured: true,
       icon: 'camera',
-      image: 'assets/images/work/service-event-coverage.jpg',
-      imageAlt: 'A camera crew records a community event under a tent',
+      image: photos.testifyTent,
+      imageAlt: 'Red I TESTIFY! Podcast banners beside a large white event tent',
+      imageFocusY: 22,
       summary: 'We film and photograph your event, from the speeches to the moments between sessions. You get photos and a highlight video to share with guests and the press.',
       details:
         'End-to-end multi-camera cinema video coverage and high-resolution editorial still photography for corporate summits, parliamentary sittings, county forums, and milestone institutional events.',
@@ -353,8 +359,9 @@ module.exports = {
       badge: 'CINEMA STORYTELLING',
       featured: false,
       icon: 'film',
-      image: photos.studentInterview,
-      imageAlt: 'A field video crew films a student interview outdoors',
+      image: 'assets/images/work/service-documentary-interview.jpeg',
+      imageAlt: 'A film crew records a seated interview with two cameras and a studio light',
+      imageFocusY: 43,
       summary: 'We turn real stories into documentary films. We research the subject, film interviews on location and edit the footage into a story your audience can follow.',
       details:
         'Research-driven institutional, humanitarian, and corporate documentaries crafted from field story development through color grading and theatrical/broadcast sound mastering.',
@@ -372,8 +379,9 @@ module.exports = {
       badge: 'STRATEGIC COMMS',
       featured: false,
       icon: 'briefcase',
-      image: photos.communityOutreach,
-      imageAlt: 'A community discussion is recorded during field outreach',
+      image: 'assets/images/work/service-media-liaison.jpeg',
+      imageAlt: 'A speaker addresses community members and a media crew at an outdoor gathering',
+      imageFocusY: 65,
       summary: 'We help your team explain its work to the public. We plan what to say, connect you with journalists and help you prepare for interviews and press briefings.',
       details:
         'Trusted corporate communications consulting since 2006—guiding leadership teams on press relations, media mobilization, public messaging, and stakeholder visibility.',
@@ -494,9 +502,13 @@ module.exports = {
 
   contact: {
     label: 'Get in touch',
+    topicLabel: 'Enquiry topic',
+    generalTopic: 'General enquiry',
+    supportTopic: 'Support & partnerships',
+    guestTopic: 'Be a podcast guest',
     description: 'Ask a question, discuss a project or find out how to support our mission.',
     prompt: 'How can we help?',
-    placeholder: 'Describe your issue or idea…',
+    placeholder: 'Tell us a little about your plans…',
     hint: 'Review and send in your chosen app.'
   },
 

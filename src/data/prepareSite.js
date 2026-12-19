@@ -7,7 +7,7 @@ function prepareSite(data) {
     ...story,
     id: story.id || 'story-' + (i + 1)
   }));
-  const services = data.services.filter(visible);
+  const services = data.services.filter(visible).map(service => ({ ...service }));
   const clients = data.clients.filter(visible);
   const corePillars = data.corePillars.filter(visible);
   const impact = { ...data.impact, stories: data.impact.stories.filter(visible) };

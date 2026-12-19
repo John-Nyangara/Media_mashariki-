@@ -26,7 +26,7 @@
             </svg>
             YouTube
           </a>
-          <a href="#contact" class="podcast-contact arrow-link"><%= show.guestLabel %> <%- include('arrow', { direction: 'right' }) %></a>
+          <a href="#contact" data-enquiry="guest" class="podcast-contact arrow-link"><%= show.guestLabel %> <%- include('arrow', { direction: 'right' }) %></a>
         </div>
       </div>
 
@@ -61,7 +61,7 @@
             <button type="button" class="carousel-control" data-podcast-prev aria-controls="podcast-episodes-rail" aria-label="Previous episodes">
               <%- include('arrow', { direction: 'left' }) %>
             </button>
-            <button type="button" class="carousel-control" data-podcast-rotation aria-controls="podcast-episodes-rail" aria-label="Pause slideshow">
+            <button type="button" class="carousel-control is-paused" data-podcast-rotation aria-controls="podcast-episodes-rail" aria-label="Play slideshow">
               <%- include('rotation-icon', { size: 16 }) %>
             </button>
             <button type="button" class="carousel-control" data-podcast-next aria-controls="podcast-episodes-rail" aria-label="Next episodes">

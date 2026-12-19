@@ -14,13 +14,23 @@
 
     <div class="contact-us__compose">
       <div id="contact-draft" hidden>
-        <label for="contact-message">
+        <label for="contact-topic">
           <%= site.contact.prompt %>
           <svg class="contact-us__waveform" viewBox="0 0 82 32" width="82" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
             <path d="M1 15v2m5 -5v8M11 9v14M16 13v6M21 6v20M26 2v28M31 9v14M36 12v8M41 7v18M46 11v10M51 4v24M56 9v14M61 13v6M66 10v12M71 12v8M76 14v4M81 15v2"/>
           </svg>
         </label>
-        <textarea id="contact-message" rows="4" placeholder="<%= site.contact.placeholder %>" aria-describedby="contact-hint"></textarea>
+        <select id="contact-topic" aria-label="<%= site.contact.topicLabel %>">
+          <option value=""><%= site.contact.generalTopic %></option>
+          <option value="support"><%= site.contact.supportTopic %></option>
+          <% site.services.forEach(service => { %>
+            <option value="<%= service.id %>"><%= service.title %></option>
+          <% }) %>
+          <% if (site.podcast) { %>
+            <option value="guest"><%= site.contact.guestTopic %></option>
+          <% } %>
+        </select>
+        <textarea id="contact-message" aria-label="Your message" rows="3" placeholder="<%= site.contact.placeholder %>" aria-describedby="contact-hint"></textarea>
       </div>
       <div class="contact-us__actions">
         <a href="https://wa.me/<%= site.company.phoneRaw %>" class="btn btn--primary btn--lg" data-message-param="text" target="_blank" rel="noopener noreferrer">

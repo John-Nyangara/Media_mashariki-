@@ -10,6 +10,7 @@ const path = require('path');
 const ejs = require('ejs');
 const siteData = require('../src/data/siteData');
 const prepareSite = require('../src/data/prepareSite');
+const preparePhotos = require('./images');
 const rootDir = path.resolve(__dirname, '..');
 
 function fileHash(filePath) {
@@ -22,6 +23,8 @@ function fileHash(filePath) {
 
 async function renderSite(data = siteData) {
   const entryTemplate = path.join(rootDir, 'views', 'index.ejs');
+  const site = prepareSite(data);
+  await preparePhotos(site);
 
   const cssVersion = fileHash(path.join(rootDir, 'assets', 'css', 'styles.css'));
   const jsVersion = fileHash(path.join(rootDir, 'assets', 'js', 'app.js'));
@@ -30,7 +33,7 @@ async function renderSite(data = siteData) {
   return (await ejs.renderFile(
     entryTemplate,
     {
-      site: prepareSite(data),
+      site,
       currentYear: new Date().getFullYear(),
       assetVersions: {
         css: cssVersion,
@@ -53,9 +56,12 @@ function validatePage(html) {
   for (const [, target] of html.matchAll(/\shref="#([^"]+)"/g)) {
     if (!ids.has(target)) throw new Error(`Missing link target: #${target}`);
   }
-  const assetMatches = [...html.matchAll(/(?:src|href|content)="(assets\/[^"]+)"/g)].map((m) =>
+  const assetMatches = [...html.matchAll(/(?:src|href|content|data-preview)="(assets\/[^"]+)"/g)].map((m) =>
     m[1].split('?')[0]
   );
+  for (const [, sources] of html.matchAll(/srcset="([^"]+)"/g)) {
+    for (const source of sources.split(',')) assetMatches.push(source.trim().split(/\s+/)[0]);
+  }
   const uniqueAssets = [...new Set(assetMatches)];
   const missing = uniqueAssets.filter((relPath) => {
     const full = path.join(rootDir, relPath);
