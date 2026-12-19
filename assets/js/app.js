@@ -9,63 +9,7 @@
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const prefersReducedMotion = motion.matches;
 
-  /* --------------------------------------------------------------------------
-     Toast Helper
-     -------------------------------------------------------------------------- */
-  const toastEl = document.getElementById('studio-toast');
-  const toastTextEl = document.getElementById('studio-toast-text');
-  let toastTimer = null;
-
-  function showToast(message) {
-    if (!toastEl || !toastTextEl) return;
-    toastTextEl.textContent = message;
-    toastEl.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
-    }, 4200);
-  }
-
-  /* --------------------------------------------------------------------------
-     1. Live Eldoret (EAT) Clock & Viewfinder Timecode
-     -------------------------------------------------------------------------- */
-  const eatClockEl = document.getElementById('eat-clock');
-  const timecodeEl = document.getElementById('vf-timecode');
-
-  function updateClock() {
-    if (!eatClockEl) return;
-    try {
-      const now = new Date();
-      const formatted = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Africa/Nairobi',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      }).format(now);
-      eatClockEl.textContent = `${formatted} EAT`;
-    } catch {
-      eatClockEl.textContent = 'EAT UTC+3';
-    }
-  }
-  updateClock();
-  setInterval(updateClock, 1000);
-
-  if (timecodeEl && !prefersReducedMotion) {
-    let frame = 9;
-    let sec = 6;
-    setInterval(() => {
-      frame = (frame + 1) % 24;
-      if (frame === 0) sec = (sec + 1) % 60;
-      const ss = String(sec).padStart(2, '0');
-      const ff = String(frame).padStart(2, '0');
-      timecodeEl.textContent = `00:20:${ss}:${ff}`;
-    }, 125);
-  }
-
-  /* --------------------------------------------------------------------------
-     2. Sticky Header, Scroll-Linked Playhead, Mobile Drawer & Scroll-Spy
-     -------------------------------------------------------------------------- */
+  // Sticky header, scroll progress and mobile navigation.
   const headerEl = document.getElementById('site-header');
   const playheadBar = document.getElementById('scroll-playhead-bar');
   const menuBtn = document.getElementById('mobile-menu-toggle');
@@ -110,6 +54,8 @@
   }
 
   const heroBackdropEl = document.querySelector('.hero-stage__backdrop');
+  const heroContent = document.querySelector('.hero-stage__container');
+  const mobileHero = window.matchMedia('(max-width: 860px)');
   const parallaxLayers = document.querySelectorAll('.red-band-wave, .podcast-wave-bg, .podcast-feature');
   const contactEl = document.getElementById('contact');
   const podcastContent = document.querySelector('#podcast .container');
@@ -146,7 +92,7 @@
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const contactInView = contactEl && contactEl.getBoundingClientRect().top < window.innerHeight - 90;
     const hideShortcuts = contactInView || overlapsShortcuts(podcastContent) ||
-      (window.innerWidth <= 860 && overlapsShortcuts(impactContent));
+      (mobileHero.matches && (overlapsShortcuts(heroContent) || overlapsShortcuts(impactContent)));
     updateActiveSection(scrollY >= docHeight - 1);
     document.body.classList.toggle('hide-shortcuts', hideShortcuts);
     if (headerEl) {
@@ -163,7 +109,7 @@
       playheadBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
     if (!prefersReducedMotion) {
-      if (heroBackdropEl && scrollY < window.innerHeight * 1.4) {
+      if (heroBackdropEl && !mobileHero.matches && scrollY < window.innerHeight * 1.4) {
         const shift = Math.min(scrollY * 0.2, 130);
         heroBackdropEl.style.setProperty('--hero-parallax', `${shift.toFixed(1)}px`);
       }
@@ -190,9 +136,7 @@
   window.addEventListener('resize', scheduleScrollUpdate);
   updateScrollTelemetry();
 
-  /* --------------------------------------------------------------------------
-     3. Cinema-Shutter Scroll Reveal Observer
-     -------------------------------------------------------------------------- */
+  // Cinema-Shutter Scroll Reveal Observer
   const revealEls = document.querySelectorAll('.reveal-up, .approach__icon');
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
     const revealObserver = new IntersectionObserver(
@@ -211,14 +155,39 @@
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* --------------------------------------------------------------------------
-     4. Hero Live Broadcast Switcher + Shutter Wipe Stinger
-     -------------------------------------------------------------------------- */
+  // Pause each slideshow while its section or the browser tab is out of view.
+  function watchSlideshow(element, update, threshold) {
+    let visible = !('IntersectionObserver' in window);
+    const refresh = () => update(visible && !document.hidden);
+    if (!visible) {
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        refresh();
+      }, { threshold });
+      observer.observe(element);
+    }
+    document.addEventListener('visibilitychange', refresh);
+    refresh();
+  }
+
+  function setRotationLabel(button, paused, name = 'slideshow') {
+    if (!button) return;
+    const label = (paused ? 'Play ' : 'Pause ') + name;
+    if (button.hasAttribute('aria-label')) {
+      button.setAttribute('aria-label', label);
+      button.classList.toggle('is-paused', paused);
+    } else {
+      button.textContent = label;
+    }
+  }
+
+  // The hero images and tabs are rendered from the same ordered stories.
   const feedBtns = Array.from(document.querySelectorAll('[data-feed-target]'));
-  const feedImgs = Array.from(document.querySelectorAll('[data-feed-img]'));
-  const feedPageSize = 5;
+  const feedImgs = document.querySelectorAll('[data-feed-img]');
+  const feedPageSize = Number(document.querySelector('[data-page-size]')?.dataset.pageSize);
   const feedPagePrevBtn = document.querySelector('[data-feed-page-prev]');
   const feedPageNextBtn = document.querySelector('[data-feed-page-next]');
+  const feedRotation = document.querySelector('.hero-rotation');
   const camCodeEl = document.getElementById('vf-cam-code');
   const vfHeadlineEl = document.getElementById('vf-headline');
   const vfSubEl = document.getElementById('vf-sub');
@@ -228,9 +197,11 @@
   let activeFeedIndex = 0;
   let feedPageStart = 0;
   let feedAutoTimer = null;
-  let heroIsVisible = !('IntersectionObserver' in window);
+  let heroIsVisible = false;
   let feedIsHovered = false;
   let feedIsFocused = false;
+  let mobilePaused = motion.matches;
+  let swipeStart = null;
 
   function updateFeedButtonWindow(index) {
     // Overlap the last page with the preceding frames to keep the strip full.
@@ -246,7 +217,7 @@
       if (btn.hidden || btn.querySelector('img')) return;
 
       // Share the backdrop's cached photo. Only request previews for the visible strip.
-      const photo = feedImgs.find((img) => img.dataset.feedImg === btn.dataset.feedTarget);
+      const photo = feedImgs[btnIndex];
       if (!photo) return;
       const frame = new Image();
       frame.alt = '';
@@ -261,22 +232,17 @@
     if (feedPageNextBtn) feedPageNextBtn.disabled = pageEnd >= feedBtns.length;
   }
 
-  updateFeedButtonWindow(activeFeedIndex);
-
   function loadFeedImage(img) {
-    if (!img) return '';
-    const loadedSource = img.getAttribute('src');
-    if (loadedSource) return loadedSource;
-    const source = img.getAttribute('data-src');
-    if (!source) return '';
-    img.setAttribute('src', source);
-    img.removeAttribute('data-src');
-    return source;
+    if (!img.hasAttribute('src') && img.dataset.src) {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    }
+    // The backdrop URL is used by an external stylesheet, so resolve it against the page first.
+    return img.src;
   }
 
   function preloadFeedAt(index) {
-    const targetKey = feedBtns[index]?.getAttribute('data-feed-target');
-    const img = feedImgs.find((image) => image.getAttribute('data-feed-img') === targetKey);
+    const img = feedImgs[index];
     if (!img || img.getAttribute('src')) return;
     const preload = () => {
       if (!document.hidden) loadFeedImage(img);
@@ -298,7 +264,6 @@
     if (withFlash && index !== activeFeedIndex) triggerShutterFlash();
 
     activeFeedIndex = index;
-    const targetKey = btn.getAttribute('data-feed-target');
     updateFeedButtonWindow(index);
 
     feedBtns.forEach((b, i) => {
@@ -307,8 +272,8 @@
       b.setAttribute('aria-selected', String(selected));
     });
 
-    feedImgs.forEach((img) => {
-      const isTarget = img.getAttribute('data-feed-img') === targetKey;
+    feedImgs.forEach((img, i) => {
+      const isTarget = i === index;
       img.classList.toggle('is-active', isTarget);
       if (isTarget && !motion.matches) {
         img.style.animation = 'none';
@@ -317,41 +282,69 @@
       }
     });
 
-    const activeImage = feedImgs.find((img) => img.getAttribute('data-feed-img') === targetKey);
-    const backdropEl = viewfinderEl && viewfinderEl.querySelector('.hero-stage__backdrop');
-    if (activeImage && backdropEl) {
+    const activeImage = feedImgs[index];
+    if (activeImage && heroBackdropEl) {
       const source = loadFeedImage(activeImage);
-      if (source) backdropEl.style.setProperty('--hero-backdrop-image', `url("${source}")`);
-      backdropEl.classList.toggle('has-backdrop-fill', targetKey !== 'cam-a' && targetKey !== 'cam-f');
+      if (source) heroBackdropEl.style.setProperty('--hero-backdrop-image', `url("${source}")`);
+      heroBackdropEl.classList.toggle('has-backdrop-fill', !activeImage.hasAttribute('data-no-blur'));
     }
 
     if (feedBtns.length > 1) preloadFeedAt((index + 1) % feedBtns.length);
 
-    if (camCodeEl) camCodeEl.textContent = btn.getAttribute('data-feed-code') || '';
-    if (vfHeadlineEl) vfHeadlineEl.textContent = btn.getAttribute('data-feed-headline') || '';
-    if (vfSubEl) vfSubEl.textContent = btn.getAttribute('data-feed-sub') || '';
+    if (camCodeEl) camCodeEl.textContent = btn.dataset.feedCode || '';
+    if (vfHeadlineEl) vfHeadlineEl.textContent = btn.dataset.feedHeadline || '';
+    if (vfSubEl) vfSubEl.textContent = btn.dataset.feedSub || '';
+    scheduleScrollUpdate();
   }
 
   function startFeedAutoCycle() {
     clearInterval(feedAutoTimer);
-    if (
-      motion.matches ||
-      feedBtns.length < 2 ||
-      document.hidden ||
-      !heroIsVisible ||
-      feedIsHovered ||
-      feedIsFocused
-    ) return;
+    setRotationLabel(feedRotation, mobilePaused, 'hero slideshow');
+    const paused = mobileHero.matches
+      ? mobilePaused || swipeStart !== null
+      : motion.matches || feedIsHovered || feedIsFocused;
+    if (paused || feedBtns.length < 2 || document.hidden || !heroIsVisible) return;
     feedAutoTimer = setInterval(() => {
       activateFeed((activeFeedIndex + 1) % feedBtns.length, true);
     }, 5200);
   }
 
+  function selectFeed(index) {
+    activateFeed(index);
+    if (mobileHero.matches) mobilePaused = true;
+    startFeedAutoCycle();
+  }
+
+  feedRotation?.addEventListener('click', () => {
+    mobilePaused = !mobilePaused;
+    startFeedAutoCycle();
+  });
+
+  // A horizontal swipe changes one photo. Leave scrolling and zooming to the browser.
+  heroBackdropEl?.addEventListener('pointerdown', (event) => {
+    if (!mobileHero.matches || !event.isPrimary || event.pointerType === 'mouse' || !feedBtns.length) return;
+    swipeStart = { x: event.clientX, y: event.clientY };
+    clearInterval(feedAutoTimer);
+  });
+  heroBackdropEl?.addEventListener('pointerup', (event) => {
+    if (!swipeStart || !event.isPrimary) return;
+    const dx = event.clientX - swipeStart.x;
+    const dy = event.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      const count = feedBtns.length;
+      selectFeed((activeFeedIndex + (dx < 0 ? 1 : -1) + count) % count);
+    } else {
+      startFeedAutoCycle();
+    }
+  });
+  heroBackdropEl?.addEventListener('pointercancel', () => {
+    swipeStart = null;
+    startFeedAutoCycle();
+  });
+
   feedBtns.forEach((btn, idx) => {
-    btn.addEventListener('click', () => {
-      activateFeed(idx, true);
-      clearInterval(feedAutoTimer);
-    });
+    btn.addEventListener('click', () => selectFeed(idx));
     btn.addEventListener('keydown', (event) => {
       const count = feedBtns.length;
       let next;
@@ -363,7 +356,7 @@
         default: return;
       }
       event.preventDefault();
-      activateFeed(next);
+      selectFeed(next);
       feedBtns[next].focus({ preventScroll: true });
     });
   });
@@ -371,30 +364,29 @@
   if (feedPagePrevBtn) {
     feedPagePrevBtn.addEventListener('click', () => {
       const previousPage = Math.floor((feedPageStart - 1) / feedPageSize);
-      activateFeed(previousPage * feedPageSize);
-      clearInterval(feedAutoTimer);
+      selectFeed(previousPage * feedPageSize);
     });
   }
 
   if (feedPageNextBtn) {
     feedPageNextBtn.addEventListener('click', () => {
-      activateFeed(feedPageStart + feedPageSize);
-      clearInterval(feedAutoTimer);
+      selectFeed(feedPageStart + feedPageSize);
     });
   }
 
   if (viewfinderEl) {
     viewfinderEl.addEventListener('mouseenter', () => {
       feedIsHovered = true;
-      clearInterval(feedAutoTimer);
+      if (!mobileHero.matches) clearInterval(feedAutoTimer);
     });
     viewfinderEl.addEventListener('mouseleave', () => {
       feedIsHovered = false;
       startFeedAutoCycle();
     });
-    viewfinderEl.addEventListener('focusin', () => {
+    viewfinderEl.addEventListener('focusin', (event) => {
       feedIsFocused = true;
-      clearInterval(feedAutoTimer);
+      if (mobileHero.matches && event.target !== feedRotation) mobilePaused = true;
+      startFeedAutoCycle();
     });
     viewfinderEl.addEventListener('focusout', () => {
       window.setTimeout(() => {
@@ -403,25 +395,20 @@
       }, 0);
     });
   }
-  if ('IntersectionObserver' in window && viewfinderEl) {
-    const heroFeedObserver = new IntersectionObserver((entries) => {
-      heroIsVisible = entries.some((entry) => entry.isIntersecting);
-      if (heroIsVisible) startFeedAutoCycle();
-      else clearInterval(feedAutoTimer);
-    }, { threshold: 0.05 });
-    heroFeedObserver.observe(viewfinderEl);
+  if (viewfinderEl) {
+    watchSlideshow(viewfinderEl, (visible) => {
+      heroIsVisible = visible;
+      startFeedAutoCycle();
+    }, 0.05);
   }
-  if (feedBtns.length > 1) preloadFeedAt(1);
-  motion.addEventListener('change', startFeedAutoCycle);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) clearInterval(feedAutoTimer);
-    else startFeedAutoCycle();
+  activateFeed(0, false);
+  mobileHero.addEventListener('change', startFeedAutoCycle);
+  motion.addEventListener('change', () => {
+    mobilePaused = motion.matches;
+    startFeedAutoCycle();
   });
-  startFeedAutoCycle();
 
-  /* --------------------------------------------------------------------------
-     4. In-Page YouTube Episode Player
-     -------------------------------------------------------------------------- */
+  // In-Page YouTube Episode Player
   const podcastVideoModal = document.getElementById('podcast-video-modal');
   const podcastVideoFrame = document.getElementById('podcast-video-frame');
   const podcastVideoTitle = document.getElementById('podcast-video-title');
@@ -461,12 +448,12 @@
     const videoId = getYouTubeVideoId(videoUrl);
     if (!videoId || !/^[\w-]{6,}$/.test(videoId)) return false;
 
-    const episodeTitle = card.getAttribute('data-video-title') || card.getAttribute('aria-label') || 'I TESTIFY! episode';
+    const episodeTitle = card.getAttribute('data-video-title') || card.getAttribute('aria-label') || `${podcastVideoModal.dataset.show} episode`;
     const episodePoster = card.dataset.videoPoster || card.querySelector('img')?.src;
     lastPodcastVideoTrigger = card;
     if (podcastVideoTitle) podcastVideoTitle.textContent = episodeTitle;
     if (podcastVideoYoutubeLink) podcastVideoYoutubeLink.href = videoUrl;
-    podcastVideoFrame.title = `${episodeTitle} — I TESTIFY! video`;
+    podcastVideoFrame.title = `${episodeTitle} — ${podcastVideoModal.dataset.show} video`;
     if (podcastVideoPoster && episodePoster) podcastVideoPoster.src = episodePoster;
     if (podcastVideoLoading) podcastVideoLoading.hidden = false;
     if (podcastVideoLoadingText) podcastVideoLoadingText.textContent = 'Loading video...';
@@ -512,114 +499,33 @@
     });
   }
 
-  // Each impact figure and the photo stack select the same field story.
+  // The gallery also includes posters without a corresponding impact figure.
   const impactStories = Array.from(document.querySelectorAll('[data-impact-story]'));
   const impactPhotos = document.querySelectorAll('.impact-print');
   const nextStory = document.querySelector('.impact-next');
-  if (impactStories.length && nextStory) {
+  if (impactPhotos.length && nextStory) {
     let current = 0;
     function showStory(index) {
       current = index;
-      impactStories.forEach((button, i) => {
-        const selected = i === index;
+      impactStories.forEach((button) => {
+        const selected = Number(button.dataset.impactStory) === index;
         button.setAttribute('aria-expanded', String(selected));
         button.setAttribute('aria-disabled', String(selected));
         document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
-        impactPhotos[i].dataset.depth = (i - index + impactStories.length) % impactStories.length;
-        impactPhotos[i].setAttribute('aria-hidden', String(!selected));
+      });
+      impactPhotos.forEach((photo, i) => {
+        photo.dataset.depth = (i - index + impactPhotos.length) % impactPhotos.length;
+        photo.setAttribute('aria-hidden', String(i !== index));
       });
       scheduleScrollUpdate();
     }
-    impactStories.forEach((button, i) => {
-      button.addEventListener('click', () => showStory(i));
+    impactStories.forEach((button) => {
+      button.addEventListener('click', () => showStory(Number(button.dataset.impactStory)));
     });
-    nextStory.addEventListener('click', () => showStory((current + 1) % impactStories.length));
+    nextStory.addEventListener('click', () => showStory((current + 1) % impactPhotos.length));
   }
 
-  /* --------------------------------------------------------------------------
-     5. Web Audio Reference Pad
-     -------------------------------------------------------------------------- */
-  const audioBtn = document.getElementById('audio-tone-toggle');
-  const audioBtnIcon = document.getElementById('audio-btn-icon');
-  const audioBtnLabel = document.getElementById('audio-btn-label');
-  const eqVisualizer = document.getElementById('eq-visualizer');
-
-  let isReferencePlaying = false;
-  let audioCtx = null;
-  let activeNodes = [];
-  let audioStopTimeout = null;
-
-  function stopStudioChord() {
-    clearTimeout(audioStopTimeout);
-    isReferencePlaying = false;
-    activeNodes.forEach((node) => {
-      try {
-        if (node.gain && audioCtx) {
-          node.gain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
-        }
-        setTimeout(() => {
-          try { node.osc.stop(); } catch {}
-        }, 250);
-      } catch {}
-    });
-    activeNodes = [];
-    if (audioBtn) audioBtn.setAttribute('aria-pressed', 'false');
-    if (audioBtnIcon) audioBtnIcon.textContent = '▶';
-    if (audioBtnLabel) audioBtnLabel.textContent = 'Play sound check';
-    if (eqVisualizer) eqVisualizer.classList.remove('is-playing');
-  }
-
-  if (audioBtn) {
-    audioBtn.addEventListener('click', () => {
-      if (isReferencePlaying) {
-        stopStudioChord();
-        return;
-      }
-
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) {
-          showToast('Web Audio is not supported in this browser.');
-          return;
-        }
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const freqs = [146.83, 220.0, 293.66, 369.99, 440.0];
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(920, audioCtx.currentTime);
-        filter.connect(audioCtx.destination);
-
-        freqs.forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.035 / (idx * 0.35 + 1), audioCtx.currentTime + 0.45);
-          osc.connect(gain);
-          gain.connect(filter);
-          osc.start();
-          activeNodes.push({ osc, gain });
-        });
-
-        isReferencePlaying = true;
-        audioBtn.setAttribute('aria-pressed', 'true');
-        if (audioBtnIcon) audioBtnIcon.textContent = '■';
-        if (audioBtnLabel) audioBtnLabel.textContent = 'Stop sound check';
-        if (eqVisualizer) eqVisualizer.classList.add('is-playing');
-
-        audioStopTimeout = setTimeout(stopStudioChord, 4800);
-      } catch {
-        showToast('Audio playback blocked by browser settings.');
-      }
-    });
-  }
-
-  /* --------------------------------------------------------------------------
-     6. Pointer tracking for cards and the featured podcast
-     -------------------------------------------------------------------------- */
+  // Pointer tracking for cards and the featured podcast.
   const tiltCards = Array.from(document.querySelectorAll('[data-tilt-card]'));
   const supportsFinePointer = window.matchMedia('(pointer: fine)').matches;
 
@@ -662,9 +568,7 @@
     });
   }
 
-  /* --------------------------------------------------------------------------
-     7. Stat counters and magnetic hero buttons
-     -------------------------------------------------------------------------- */
+  // Stat counters and magnetic hero buttons
   if (supportsFinePointer && !prefersReducedMotion) {
     // Subtle magnetic micro-follow on hero CTAs
     const magneticBtns = Array.from(document.querySelectorAll('.hero-btn'));
@@ -725,7 +629,7 @@
     const rotationButton = slider.querySelector(`[data-${name}-rotation]`);
     const controls = rotationButton.parentElement;
     let rotating = !motion.matches;
-    let visible = !('IntersectionObserver' in window);
+    let visible = false;
     let hovering = false;
     let timer;
 
@@ -741,18 +645,12 @@
 
     function scheduleRotation() {
       window.clearInterval(timer);
-      if (rotating && visible && !hovering && !document.hidden) {
+      if (rotating && visible && !hovering && !controls.hidden) {
         timer = window.setInterval(() => {
           if (!podcastVideoModal?.open) advance(1);
         }, 8000);
       }
-      const label = rotating ? 'Pause slideshow' : 'Play slideshow';
-      if (rotationButton.hasAttribute('aria-label')) {
-        rotationButton.setAttribute('aria-label', label);
-        rotationButton.classList.toggle('is-paused', !rotating);
-      } else {
-        rotationButton.textContent = label;
-      }
+      setRotationLabel(rotationButton, !rotating);
     }
 
     function pauseRotation() {
@@ -783,19 +681,22 @@
       hovering = false;
       scheduleRotation();
     });
-    document.addEventListener('visibilitychange', scheduleRotation);
     motion.addEventListener('change', () => {
       if (motion.matches) pauseRotation();
     });
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        scheduleRotation();
-      }, { threshold: 0.2 });
-      observer.observe(track);
-    }
-    controls.hidden = false;
-    scheduleRotation();
+    watchSlideshow(track, (inView) => {
+      visible = inView;
+      scheduleRotation();
+    }, 0.2);
+
+    // With only a few visible items the entire row may fit on a wide screen.
+    const updateControls = () => {
+      controls.hidden = track.scrollWidth <= track.clientWidth + 1;
+      scheduleRotation();
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(updateControls).observe(track);
+    else window.addEventListener('resize', updateControls);
+    updateControls();
   }
 
   setupCarousel('services-track', 'service');

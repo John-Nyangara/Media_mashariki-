@@ -1,0 +1,12 @@
+<%
+  const words = site.navigation[id].label.trim().split(/\s+/);
+  const lastWord = words.pop();
+%>
+<h2 class="section-title" id="<%= id %>-title">
+  <%= words.join(' ') %>
+  <% if (id === 'contact') { %>
+    <em><%= lastWord %></em>
+  <% } else { %>
+    <span class="text-vermilion"><%= lastWord %></span>
+  <% } %>
+</h2>

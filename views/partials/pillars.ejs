@@ -6,7 +6,7 @@
 
   <div class="container">
     <div class="section-header pillars-section-header reveal-up">
-      <span class="section-index">CORE PILLARS</span>
+      <span class="section-index"><%= (site.navigation.pillars.footerLabel || site.navigation.pillars.label).toUpperCase() %></span>
     </div>
 
     <div class="pillars-grid">
@@ -30,7 +30,7 @@
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
               <% } %>
             </div>
-            <span class="pillar-card__num"><%= pillar.number %></span>
+            <span class="pillar-card__num"><%= String(idx + 1).padStart(2, '0') %></span>
           </div>
 
           <span class="pillar-card__kicker"><%= pillar.kicker %></span>

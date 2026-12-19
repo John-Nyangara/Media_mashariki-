@@ -3,9 +3,9 @@
     <div class="site-footer__inner">
       <div class="site-footer__brand">
         <a href="#top" aria-label="<%= site.company.name %> home">
-          <img src="assets/images/logo-mashariki.png" alt="<%= site.company.name %>" class="site-footer__logo" width="168" height="56" />
+          <img src="<%= site.company.logo %>" alt="<%= site.company.name %>" class="site-footer__logo" width="168" height="56" />
         </a>
-        <p>We produce videos and podcasts, cover events and mentor young storytellers across East Africa.</p>
+        <p><%= site.company.footerSummary %></p>
         <div class="site-footer__actions">
           <% site.company.socials.forEach((social) => { %>
             <a href="<%= social.url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= social.platform %> (<%= social.handle %>)" title="<%= social.platform %>">
@@ -25,22 +25,24 @@
 
       <nav class="site-footer__links" aria-labelledby="footer-explore">
         <h2 id="footer-explore">Explore</h2>
-        <a href="#pillars">Core Pillars</a>
-        <a href="#impact">Our Impact</a>
-        <a href="#values">Our Approach</a>
-        <a href="#podcast">I TESTIFY! Podcast</a>
-        <a href="#clients">Partnerships</a>
-      </nav>
-
-      <nav class="site-footer__links" aria-labelledby="footer-services">
-        <h2 id="footer-services">Services</h2>
-        <% site.services.forEach((service) => { %>
-          <a href="#<%= service.id %>"><%= service.shortTitle %></a>
+        <% site.sections.forEach(({ id, label, footer, footerLabel }) => {
+          if (!footer && !footerLabel) return;
+        %>
+          <a href="#<%= id %>"><%= footerLabel || label %></a>
         <% }) %>
       </nav>
 
+      <% if (site.services.length) { %>
+      <nav class="site-footer__links" aria-labelledby="footer-services">
+        <h2 id="footer-services"><%= site.navigation.services.label %></h2>
+        <% site.services.forEach((service) => { %>
+          <a href="#<%= service.id %>"><%= service.shortTitle || service.title %></a>
+        <% }) %>
+      </nav>
+      <% } %>
+
       <div class="site-footer__links site-footer__contact">
-        <h2>Get in touch</h2>
+        <h2><%= site.contact.label %></h2>
         <a href="tel:+<%= site.company.phoneRaw %>">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 3h3l2 5-2.5 2.5a16 16 0 0 0 6 6L16 14l5 2v3a2 2 0 0 1-2.2 2A18 18 0 0 1 3 5.2 2 2 0 0 1 5 3Z"/>
@@ -61,7 +63,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 21 3.7 12.5C-1.5 6.7 6 0 11 5l1 1 1-1c5-5 12.5 1.7 7.3 7.5Z"/>
           </svg>
-          Support Mission
+          <%= site.company.supportLabel %>
         </a>
       </div>
     </div>

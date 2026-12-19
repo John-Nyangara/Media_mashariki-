@@ -8,28 +8,54 @@ Founded in **2006** as a communications consulting firm and registered on **4 Ju
 
 ---
 
-## Serverless EJS Website Architecture
+## Editing the website
 
-This project uses **modular EJS templates** (`views/`) compiled statically via `scripts/build.js` into a **100% serverless, zero-backend static website** (`index.html` + `assets/`):
+Make routine content changes in [src/data/siteData.js](src/data/siteData.js). The build generates [index.html](index.html) and replaces any manual edits to that file.
 
-- **Zero Runtime Server Needed:** Open [`index.html`](index.html) directly in any browser, launch with VS Code Live Server, or deploy straight to **Netlify**, **Cloudflare Pages**, **Vercel**, or **GitHub Pages**.
-- **Edit & Rebuild Templates:** Update structured content in [`src/data/siteData.js`](src/data/siteData.js) or EJS partials in [`views/partials/`](views/partials/), then run:
-  ```bash
-  node scripts/build.js
-  # or: npm run build
-  ```
+1. Run `npm ci` once in a new checkout to install EJS.
+2. Run `npm run dev` in the project folder and leave it running while editing. Saving a change to content, templates, assets or scripts rebuilds the page. This uses Node's directory watch mode, tested on Windows with Node 24.
+3. Open `index.html` in your browser and refresh after each successful build. VS Code Live Server can also refresh the page for you.
+4. Press Ctrl+C to stop watching. For a one-time build, run `npm run build`. Netlify already runs this command on deployment.
 
-### Highlighted UI/UX Features
-1. **Interactive Broadcast Switcher Hero:** Live `CAM A` (Cinema Rig), `CAM B` (4K & Dolby Suite), and `CAM C` (Podcast Stage) viewfinder switcher with real-time East Africa Time (`EAT`) telemetry and SMPTE frame counter.
-2. **Dolby & Digital Audio Mastering Console:** Interactive Web Audio API studio reference pad demo paired with live animated equalizer spectrum bars.
-3. **Our approach** presents the mission and vision alongside four values that guide each production.
-4. **Services** includes a Contact Us link on each of the five service cards.
-5. **I TESTIFY! podcast** keeps the Tukuza Awards story pinned through `podcast.featuredStory` in `src/data/siteData.js`. New entries in `podcast.episodes` appear under “More episodes” in descending episode order. Reduced motion disables the 3D effects and automatic scrolling.
-6. **Experience & Partnerships** shows partners in two rows that scroll in opposite directions. Visitors can pause both rows, and those who prefer reduced motion see a stationary list.
-7. **Contact Us** lets visitors describe an issue and open a draft in WhatsApp or their email app for review and sending. The Support Mission button leads here. Contact details come from `siteData.js`.
-8. **Footer** links directly to each service card using its ID in `siteData.js`. It also includes site navigation, social profiles and direct contact options.
+### Where to make a change
 
----
+All entries in this table are in [siteData.js](src/data/siteData.js).
+
+| What you want to change | Where to edit |
+| --- | --- |
+| Hero headline and introduction | `hero.opening`, `hero.emphasis`, `hero.closing` and `company.aboutSummary` |
+| Hero photos and captions | `hero.stories` in display order. Move an entire entry to move the photo and its caption together. |
+| A photo used in multiple sections | `photos` at the top of the file. To change only one use, set that entry's `image` to a separate file path. |
+| Desktop, mobile and footer navigation | `navigation`. The keys match section IDs. The order also controls page order. Use `footer: true` to reuse a label or `footerLabel` for different wording. |
+| Core pillars, impact and approach | `corePillars`, `impact.stories`, `impact.supporter`, `company.mission`, `company.vision`, `approach` and `values` |
+| Services and footer links | `servicesIntro` and `services`. Each card uses `id`, `title` and `summary`. The footer uses `shortTitle` or falls back to `title`. Keep existing IDs for bookmarked links. |
+| Featured video | `podcast.featuredStory`. Its `title` sets the caption, player title and accessible label. |
+| Podcast episodes | `podcast.episodes`. The highest episode number appears first. |
+| Partner logos and names | `clientsIntro` and `clients`. Both scrolling rows use the same list. |
+| Contact and social links | `company.phoneDisplay` including the country code, `company.email`, `company.postalAddress`, `company.socials` and `contact`. Telephone and WhatsApp links follow the display number. |
+
+### Adding or hiding content
+
+Place the new image inside `assets/images/` and add an entry to `hero.stories` like this one. Give replacement images new filenames so browsers pick up changes to cached photos.
+
+```js
+{
+  image: 'assets/images/work/new-event.jpg',
+  category: 'ON THE GROUND',
+  title: 'Community event',
+  description: 'Our team films the event.'
+}
+```
+
+The site generates slide numbers, thumbnails and captions. Keep existing story IDs when reordering to preserve photo framing. The blurred background is on by default. Set `blur: false` to turn it off for one photo.
+
+Add `visible: false,` inside a story, service, episode, featured video, partner or social entry to hide it. Remove the property to show it again. Setting it on `podcast` or `impact` hides that section and its links. An empty service or partner list also hides the section. An Impact image with `poster: true` needs only an image, alternative text and a caption. The existing three Impact figures are marked as placeholders pending verification.
+
+### Checking a change
+
+Run `npm test` to check links, assets, visibility, slide order and shared labels. If a build fails, fix the reported error and save again. Validation runs before the build replaces the last working page.
+
+The site is static. [scripts/build.js](scripts/build.js) renders the [EJS templates](views/partials/) using [prepareSite.js](src/data/prepareSite.js) to filter and order the content. CSS and JavaScript filenames in the page include content hashes for cache invalidation.
 
 ## Project Structure
 
@@ -42,7 +68,8 @@ media mashariki/
 │   └── build.js                               # Compiles views/index.ejs + siteData -> index.html
 ├── src/
 │   └── data/
-│       └── siteData.js                        # Canonical company profile, services & client data
+│       ├── siteData.js                        # Editable content
+│       └── prepareSite.js                     # Shared visibility, ordering and contact links
 ├── views/
 │   ├── index.ejs                              # Master one-pager EJS entry template
 │   └── partials/                              # Modular EJS UI sections (navbar, hero, about, etc.)
@@ -52,6 +79,7 @@ media mashariki/
 │   ├── images/                                # Vector SVGs & custom 16:9 studio visuals
 │   ├── brand/                                 # Rebrand reference banners (I TESTIFY! podcast)
 │   └── reference-profile/                     # Ordered scans of the 9-page printed booklet
+├── test/                                      # Site generation checks
 └── docs/
     ├── company-profile.md                     # Full company profile documentation
     └── brand-and-visual-guide.md              # Rebranded palette (#EA442A / #140E0B / #FFFFFF) & guide

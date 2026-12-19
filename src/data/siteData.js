@@ -1,11 +1,29 @@
 /**
  * Media Mashariki Africa — Canonical Site Content & Brand Data
- * Digitized from the official printed Company Profile & I TESTIFY! Podcast rebrand.
+ * Edit this file and run npm run build, or keep npm run dev running while you edit.
+ * Entries are visible by default. Add visible: false to temporarily hide an item.
  */
+
+const podcastName = 'I TESTIFY!';
+
+// Shared photos can be changed here for every section that uses them.
+const photos = {
+  cameraTraining: 'assets/images/work/hero-camera-training.jpg',
+  communityOutreach: 'assets/images/work/service-media-consultancy.jpg',
+  studentInterview: 'assets/images/work/service-documentary.jpg',
+  mentorship: 'assets/images/work/service-mentorship.jpg',
+  cinemaRig: 'assets/images/hero-cinema-rig.jpg'
+};
 
 module.exports = {
   company: {
     name: 'Media Mashariki Africa',
+    logo: 'assets/images/logo-mashariki.png',
+    pageTitle: 'Cinema, Broadcast, Podcast & Corporate Communications',
+    shareImage: photos.cinemaRig,
+    shareDescription: 'Event 4K Video & Photography, Documentary Production, Live & Online Content (' + podcastName + ' Podcast), Dolby Audio Mastering, and Media Consultancy.',
+    footerSummary: 'We produce videos and podcasts, cover events and mentor young storytellers across East Africa.',
+    supportLabel: 'Support Mission',
     brandPrefix: 'Zemirah Harrup',
     brandWordmark: 'MEDIA MASHARIKI',
     brandSuffix: 'Africa',
@@ -18,9 +36,8 @@ module.exports = {
     postalAddress: 'P.O. Box 7150-30100, Kenya',
     coordinates: '0.5143° N, 35.2698° E · North Rift Hub',
     phoneDisplay: '+254 723 340 413',
-    phoneRaw: '254723340413',
     email: 'hzemirah@gmail.com',
-    vision: 'To Be a Household Name in Media Services.',
+    vision: 'To be a household name in media services.',
     mission: 'To provide unmatched services to all our clients.',
     aboutSummary:
       'Media Mashariki Africa Foundation (MMAF) is a Kenya based not-for-profit foundation established in 2017 as the social arm of Media Mashariki Africa. It seeks to transform the lives and livelihoods of the people of Africa by advancing information literacy through journalism (ICT) to promote an alert and responsive society.',
@@ -48,9 +65,137 @@ module.exports = {
     ]
   },
 
+  // The order here is also the order of the sections on the page.
+  navigation: {
+    top: { label: 'Home' },
+    pillars: { label: 'Expertise', footerLabel: 'Core Pillars' },
+    impact: { label: 'Our Impact', footer: true },
+    values: { label: 'Our approach', footerLabel: 'Our Approach' },
+    services: { label: 'Services' },
+    podcast: { label: podcastName + ' Podcast', footer: true },
+    clients: { label: 'Clients', footerLabel: 'Partnerships' },
+    contact: { label: 'Contact Us' }
+  },
+
+  hero: {
+    opening: 'We believe in',
+    emphasis: 'MEDIA',
+    closing: 'for development',
+    // Reorder entries to change the sequence. Add visible: false to hide a story.
+    stories: [
+      {
+        id: 'cam-a',
+        image: 'assets/images/work/hero-camera-mentorship-right.png',
+        category: 'MEDIA MENTORSHIP',
+        title: 'Passing the camera forward',
+        description: 'A young storyteller learns behind the camera',
+        tooltip: 'Media mentorship',
+        blur: false
+      },
+      {
+        id: 'tukuza-award',
+        image: 'assets/images/work/hero-tukuza-2026-award.webp',
+        category: 'TUKUZA AWARDS 2026',
+        title: 'Podcast Station of the Year',
+        description: 'I TESTIFY! Podcast takes home the trophy',
+        tooltip: 'I TESTIFY! Podcast at the Tukuza Awards 2026'
+      },
+      {
+        id: 'tukuza-audience',
+        image: 'assets/images/work/hero-tukuza-2026-audience.webp',
+        category: 'TUKUZA AWARDS 2026',
+        title: 'A full house for the ceremony',
+        description: 'Guests gather to celebrate gospel artists and broadcasters',
+        tooltip: 'The audience at the Tukuza Awards 2026'
+      },
+      {
+        id: 'cam-b',
+        image: 'assets/images/work/hero-school-event.jpg',
+        category: 'COMMUNITY EVENT COVERAGE',
+        title: 'Stories from the school grounds',
+        description: 'A camera operator records a student gathering',
+        tooltip: 'Community event filming'
+      },
+      {
+        id: 'cam-c',
+        image: 'assets/images/work/hero-field-crew.jpg',
+        category: 'FIELD CREW',
+        title: 'A field crew, working as one',
+        description: 'People and cameras come together to tell the story',
+        tooltip: 'Online content production'
+      },
+      {
+        id: 'cam-d',
+        image: photos.cinemaRig,
+        category: 'FILM PRODUCTION',
+        title: 'Production begins with the right tools',
+        description: 'A cinema camera set up for the next shot',
+        tooltip: 'Documentary production'
+      },
+      {
+        id: 'hope-alive',
+        image: 'assets/images/work/hero-hope-alive-outreach.jpg',
+        category: 'ON THE GROUND',
+        title: 'Hope Alive Outreach',
+        description: 'Our camera operator films the stage from the crowd',
+        tooltip: 'Media Mashariki filming Hope Alive Outreach',
+        field: true
+      },
+      {
+        id: 'testify-tent',
+        image: 'assets/images/work/hero-i-testify-tent.jpg',
+        category: 'ON THE GROUND',
+        title: 'I TESTIFY! beyond the studio',
+        description: 'Look for our red flags by the big white tent',
+        tooltip: 'I TESTIFY! Podcast flags at the event tent',
+        field: true
+      },
+      {
+        id: 'cam-e',
+        image: photos.communityOutreach,
+        category: 'COMMUNITY OUTREACH',
+        title: 'Listening in the community',
+        description: 'Field conversations bring local perspectives forward',
+        tooltip: 'Community outreach'
+      },
+      {
+        id: 'cam-f',
+        image: photos.cameraTraining,
+        category: 'FIELD TRAINING',
+        title: 'Learning the camera together',
+        description: 'Hands-on guidance for emerging storytellers',
+        tooltip: 'Field camera training',
+        blur: false
+      },
+      {
+        id: 'cam-j',
+        image: photos.mentorship,
+        category: 'MEDIA MENTORSHIP',
+        title: 'Skills passed to the next generation',
+        description: 'A mentor guides a young learner on a camera',
+        tooltip: 'One-to-one camera mentorship'
+      },
+      {
+        id: 'cam-n',
+        image: 'assets/images/podcast/i-testify-couch-set.jpg',
+        category: 'I TESTIFY! PODCAST',
+        title: 'A seat for honest conversations',
+        description: 'The podcast set is ready to welcome its next guest',
+        tooltip: 'I TESTIFY! podcast set'
+      },
+      {
+        id: 'cam-o',
+        image: 'assets/images/work/hero-community-stories-collage.png',
+        category: 'COMMUNITY MEDIA TRAINING',
+        title: 'Media skills in the classroom and field',
+        description: 'Young people learn, ask questions, and share local stories on camera',
+        tooltip: 'Community media training'
+      }
+    ]
+  },
+
   corePillars: [
     {
-      number: '01',
       kicker: 'INSIGHT & MESSAGING',
       title: 'Research',
       icon: 'research',
@@ -58,7 +203,6 @@ module.exports = {
         'Identify information needs, attitudes, and perceptions on issues affecting society, followed by a systematic production of promotional messages.'
     },
     {
-      number: '02',
       kicker: 'SMS & PUBLIC OPINION',
       title: 'Mobile Phones for Development',
       icon: 'mobile',
@@ -66,7 +210,6 @@ module.exports = {
         'Utilize SMS campaigns to inform citizens on emerging issues and gauge public opinion on specific topics.'
     },
     {
-      number: '03',
       kicker: 'MOBILE CINEMA & FGDS',
       title: 'Community Outreach',
       icon: 'outreach',
@@ -74,7 +217,6 @@ module.exports = {
         'Conduct mobile film screenings followed by focus group discussions through audio-visual equipment among urban poor and rural locations.'
     },
     {
-      number: '04',
       kicker: 'CAPACITY BUILDING',
       title: 'Training',
       icon: 'training',
@@ -84,6 +226,7 @@ module.exports = {
   ],
 
   impact: {
+    label: 'Foundation in action',
     intro: 'Media Mashariki Africa Foundation helps Kenyans tell their own stories and brings communities together to discuss local issues through film.',
     supporter: {
       program: 'DYJ program',
@@ -97,7 +240,7 @@ module.exports = {
         figure: '250+',
         title: 'Mentees',
         description: 'Working alongside a mentor, Kenyans learn to frame a shot, record clear sound and edit their footage into a story they can share.',
-        image: 'assets/images/work/hero-camera-training.jpg',
+        image: photos.cameraTraining,
         alt: 'A mentor shows two young people how to use a camera outdoors',
         caption: 'Camera training'
       },
@@ -105,7 +248,7 @@ module.exports = {
         figure: '12',
         title: 'Journalism Clubs in Schools',
         description: 'The Digital Young Journalist (DYJ) program works with school journalism clubs to help students tell their own stories.',
-        image: 'assets/images/work/service-documentary.jpg',
+        image: photos.studentInterview,
         alt: 'A student operates a camera while a classmate speaks in front of it',
         caption: 'Student interviews'
       },
@@ -113,19 +256,23 @@ module.exports = {
         figure: '40+',
         title: 'Community Screenings',
         description: 'Our mobile cinema brings films to rural and urban neighbourhoods.',
-        image: 'assets/images/work/service-media-consultancy.jpg',
+        image: photos.communityOutreach,
         alt: 'A camera operator records a roadside conversation with local residents',
         caption: 'Community outreach'
       },
-       {
-        figure: '1+',
-        title: 'Community Screenings',
-        description: 'Our mobile cinema brings films to rural and urban neighbourhoods.',
-        image: 'assets/images/work/zemirah_tukuza',
-        alt: 'A camera operator records a roadside conversation with local residents',
-        caption: 'Community outreach'
+      {
+        poster: true,
+        image: 'assets/images/work/zemira_tukuza.jpeg',
+        alt: 'I TESTIFY! wins Podcast Station of the Year at the 2026 Tukuza Awards.',
+        caption: 'Tukuza Awards 2026'
       }
     ]
+  },
+
+  approach: {
+    missionLabel: 'Our Mission',
+    visionLabel: 'Our Vision',
+    valuesLabel: 'Our values'
   },
 
   values: [
@@ -151,10 +298,17 @@ module.exports = {
     }
   ],
 
+  servicesIntro: {
+    label: 'Services offered',
+    title: 'specialist',
+    emphasis: 'production divisions.',
+    singular: 'production division.',
+    description: 'Our producers, camera operators, editors and sound engineers work together from the first location shoot to the final cut.'
+  },
+
   services: [
     {
       id: 'event-coverage',
-      number: '01',
       title: 'Event Video Coverage & Photography',
       shortTitle: 'Events Photography',
       badge: 'MULTI-CAM 4K',
@@ -174,7 +328,7 @@ module.exports = {
     },
     {
       id: 'online-content-graphics',
-      number: '02',
+      visible: false,
       title: 'Online Content Production, Graphics & Print',
       shortTitle: 'Digital, Live & Print',
       badge: 'LIVE & DIGITAL',
@@ -194,13 +348,12 @@ module.exports = {
     },
     {
       id: 'documentary-production',
-      number: '03',
       title: 'Documentary Production',
       shortTitle: 'Impact Documentaries',
       badge: 'CINEMA STORYTELLING',
       featured: false,
       icon: 'film',
-      image: 'assets/images/work/service-documentary.jpg',
+      image: photos.studentInterview,
       imageAlt: 'A field video crew films a student interview outdoors',
       summary: 'We turn real stories into documentary films. We research the subject, film interviews on location and edit the footage into a story your audience can follow.',
       details:
@@ -214,13 +367,12 @@ module.exports = {
     },
     {
       id: 'media-liaison-consultancy',
-      number: '04',
       title: 'Media Liaison & Consultancy Services',
       shortTitle: 'Media Liaison & PR',
       badge: 'STRATEGIC COMMS',
       featured: false,
       icon: 'briefcase',
-      image: 'assets/images/work/service-media-consultancy.jpg',
+      image: photos.communityOutreach,
       imageAlt: 'A community discussion is recorded during field outreach',
       summary: 'We help your team explain its work to the public. We plan what to say, connect you with journalists and help you prepare for interviews and press briefings.',
       details:
@@ -234,13 +386,12 @@ module.exports = {
     },
     {
       id: 'mentorship',
-      number: '05',
       title: 'Media Mentorship',
       shortTitle: 'Talent Mentorship',
       badge: 'CAPACITY BUILDING',
       featured: false,
       icon: 'mentorship',
-      image: 'assets/images/work/service-mentorship.jpg',
+      image: photos.mentorship,
       imageAlt: 'A mentor guides a young trainee operating a video camera',
       summary: 'We teach new filmmakers and communications teams how to use cameras, set up lighting, record sound and edit footage. You practise each skill with guidance from a mentor.',
       details:
@@ -255,7 +406,12 @@ module.exports = {
   ],
 
   podcast: {
-    title: 'I TESTIFY! podcast',
+    name: podcastName,
+    title: podcastName + ' podcast',
+    presenter: 'Media Mashariki presents',
+    guestLabel: 'Be our guest',
+    featuredLabel: 'Featured story',
+    episodesLabel: 'More episodes',
     logo: 'assets/brand/logos/i-testify-podcast.png',
     tagline: 'Real Voices. Transformative Stories. Broadcast from East Africa.',
     description:
@@ -267,40 +423,40 @@ module.exports = {
     ],
     youtubeUrl: 'https://www.youtube.com/@testifypodcastmediamashariki',
     featuredStory: {
-      title: 'I TESTIFY! wins Podcast Station of the Year',
+      title: 'Testify wins podcast',
       image: 'assets/images/podcast/tukuza-awards-2026.jpg',
       youtubeUrl: 'https://youtu.be/aPedzr3gSNA'
     },
     episodes: [
-      { number: 1, guest: 'Ian Sigei', image: 'assets/images/podcast/episode-01-ian-sigei.jpeg',youtubeUrl:'https://youtu.be/Fdi2Ezt3cFQ' },
-      { number: 3, guest: 'Ibra and Christabel', image: 'assets/images/podcast/episode-03-ibra-and-christabel.jpeg',youtubeUrl:'https://youtu.be/NvhNNu_BGU0' },
-      { number: 4, guest: 'Cleophas Myelele', image: 'assets/images/podcast/episode-04-cleophas-myelele.jpeg',youtubeUrl:'https://youtu.be/SweS7oLo2lk' },
-      { number: 6, guest: 'Owino Oloo', image: 'assets/images/podcast/episode-06-owino-oloo.jpeg',youtubeUrl:'https://youtu.be/IDEcoXMVUqE' },
-      { number: 7, guest: 'Ethel Tanecia Harrup', image: 'assets/images/podcast/episode-07-ethel-tanecia-harrup.jpeg',youtubeUrl:'https://youtu.be/lvEL05R06Y0' },
-      { number: 8, guest: 'Mycall Amani', image: 'assets/images/podcast/episode-08-mycall-amani.jpeg',youtubeUrl:'https://youtu.be/slHRE-lkxAs' },
-      { number: 9, guest: 'Ochi Praize', image: 'assets/images/podcast/episode-09-ochi-praize.jpeg',youtubeUrl:'https://youtu.be/qTs7kjebgbA' },
-      { number: 10, guest: 'Pancras Ngira', image: 'assets/images/podcast/episode-10-pancras-ngira.jpeg',youtubeUrl:'https://youtu.be/-7cGc6xYOT4' },
-      { number: 11, guest: 'Olero Jebet', image: 'assets/images/podcast/episode-11-olero-jebet.jpeg',youtubeUrl:'https://youtu.be/zo_EIkNMPIs' },
-      { number: 12, guest: 'Irene Sambuli', image: 'assets/images/podcast/episode-12-irene-sambuli.jpeg',youtubeUrl:'https://youtu.be/ldHeodYDr28' },
-      { number: 14, guest: 'Heart Mukele', image: 'assets/images/podcast/episode-14-heart-mukele.jpeg',youtubeUrl:'https://youtu.be/auI9zzwU6PM' },
-      { number: 15, guest: 'Sera Muindi', image: 'assets/images/podcast/episode-15-sera-muindi.jpeg',youtubeUrl:'https://youtu.be/VYxH92_yDeU' },
-      { number: 16, guest: 'Jane Wafula', image: 'assets/images/podcast/episode-16-jane-wafula.jpeg',youtubeUrl:'https://youtu.be/6MJr_MKbsxM' },
-      { number: 17, guest: 'Jane Wafula', image: 'assets/images/podcast/episode-17-jane-wafula.jpeg',youtubeUrl:'https://youtu.be/9jAr80o2RtY' },
-      { number: 18, guest: 'Tom Okusi', image: 'assets/images/podcast/episode-18-tom-okusi.jpeg',youtubeUrl:'https://youtu.be/_UUpl8JYcoE' },
-      { number: 19, guest: 'Calvin Obura', image: 'assets/images/podcast/episode-19-calvin-obura.jpeg',youtubeUrl:'https://youtu.be/L36x7OIITdw' },
-      { number: 20, guest: 'Christabel Aduma', image: 'assets/images/podcast/episode-20-christabel-aduma.jpeg',youtubeUrl:'https://youtu.be/GY9dvHsZD6w' },
-      { number: 21, guest: 'Jesse Oliver', image: 'assets/images/podcast/episode-21-jesse-oliver.jpeg',youtubeUrl:'https://youtu.be/HGl1WQBkqC0' },
-      { number: 22, guest: 'Christabel Aduma', image: 'assets/images/podcast/episode-22-christabel-aduma.jpeg',youtubeUrl:'https://youtu.be/sGQvfLrTvOQ' },
-      { number: 23, guest: 'Enock Kirui', image: 'assets/images/podcast/episode-23-enock-kirui.jpeg',youtubeUrl:'https://youtu.be/SPo13PpzCBU' },
-      { number: 24, guest: 'Dorcas NN', image: 'assets/images/podcast/episode-24-dorcas-nn.jpg',youtubeUrl:'https://youtu.be/cDpCgGQKB1g' },
-      { number: 25, guest: 'Alex Fernandes', image: 'assets/images/podcast/episode-25-alex-fernandes.jpeg',youtubeUrl:'https://youtu.be/JktZJXFlmIU' },
-      { number: 27, guest: 'Jorim Okello', image: 'assets/images/podcast/episode-27-jorim-okello.jpeg',youtubeUrl:'https://youtu.be/UytYgvOipDo' },
-      { number: 28, guest: 'Bozvel', image: 'assets/images/podcast/episode-28-bozvel.jpeg',youtubeUrl:'https://youtu.be/HZw5nJfsX9s' },
-      { number: 29, guest: 'Jecinta Omondi', image: 'assets/images/podcast/episode-29-jecinta-omondi.jpeg',youtubeUrl:'https://youtu.be/UEtzEQsfzCM' },
-      { number: 30, guest: 'Alex Precious', image: 'assets/images/podcast/episode-30-alex-precious.jpeg',youtubeUrl:'https://youtu.be/7VrQKqG2Aww' },
-      { number: 31, guest: 'Elphas Imosi', image: 'assets/images/podcast/episode-31-elphas-imosi.jpeg',youtubeUrl:'https://youtu.be/m8iR2iEpr1w' },
-      { number: 32, guest: 'Nancy Karanja', image: 'assets/images/podcast/episode-32-nancy-karanja.jpeg',youtubeUrl:'https://youtu.be/6SRhi-QwKCc' },
-      { number: 33, guest: 'Gramford Mutuka', image: 'assets/images/podcast/episode-33-gramford-mutuka.jpg',youtubeUrl:'https://youtu.be/8EWQEsFF_YY' },
+      { number: 1, guest: 'Ian Sigei', image: 'assets/images/podcast/episode-01-ian-sigei.jpeg', youtubeUrl: 'https://youtu.be/Fdi2Ezt3cFQ' },
+      { number: 3, guest: 'Ibra and Christabel', image: 'assets/images/podcast/episode-03-ibra-and-christabel.jpeg', youtubeUrl: 'https://youtu.be/NvhNNu_BGU0' },
+      { number: 4, guest: 'Cleophas Myelele', image: 'assets/images/podcast/episode-04-cleophas-myelele.jpeg', youtubeUrl: 'https://youtu.be/SweS7oLo2lk' },
+      { number: 6, guest: 'Owino Oloo', image: 'assets/images/podcast/episode-06-owino-oloo.jpeg', youtubeUrl: 'https://youtu.be/IDEcoXMVUqE' },
+      { number: 7, guest: 'Ethel Tanecia Harrup', image: 'assets/images/podcast/episode-07-ethel-tanecia-harrup.jpeg', youtubeUrl: 'https://youtu.be/lvEL05R06Y0' },
+      { number: 8, guest: 'Mycall Amani', image: 'assets/images/podcast/episode-08-mycall-amani.jpeg', youtubeUrl: 'https://youtu.be/slHRE-lkxAs' },
+      { number: 9, guest: 'Ochi Praize', image: 'assets/images/podcast/episode-09-ochi-praize.jpeg', youtubeUrl: 'https://youtu.be/qTs7kjebgbA' },
+      { number: 10, guest: 'Pancras Ngira', image: 'assets/images/podcast/episode-10-pancras-ngira.jpeg', youtubeUrl: 'https://youtu.be/-7cGc6xYOT4' },
+      { number: 11, guest: 'Olero Jebet', image: 'assets/images/podcast/episode-11-olero-jebet.jpeg', youtubeUrl: 'https://youtu.be/zo_EIkNMPIs' },
+      { number: 12, guest: 'Irene Sambuli', image: 'assets/images/podcast/episode-12-irene-sambuli.jpeg', youtubeUrl: 'https://youtu.be/ldHeodYDr28' },
+      { number: 14, guest: 'Heart Mukele', image: 'assets/images/podcast/episode-14-heart-mukele.jpeg', youtubeUrl: 'https://youtu.be/auI9zzwU6PM' },
+      { number: 15, guest: 'Sera Muindi', image: 'assets/images/podcast/episode-15-sera-muindi.jpeg', youtubeUrl: 'https://youtu.be/VYxH92_yDeU' },
+      { number: 16, guest: 'Jane Wafula', image: 'assets/images/podcast/episode-16-jane-wafula.jpeg', youtubeUrl: 'https://youtu.be/6MJr_MKbsxM' },
+      { number: 17, guest: 'Jane Wafula', image: 'assets/images/podcast/episode-17-jane-wafula.jpeg', youtubeUrl: 'https://youtu.be/9jAr80o2RtY' },
+      { number: 18, guest: 'Tom Okusi', image: 'assets/images/podcast/episode-18-tom-okusi.jpeg', youtubeUrl: 'https://youtu.be/_UUpl8JYcoE' },
+      { number: 19, guest: 'Calvin Obura', image: 'assets/images/podcast/episode-19-calvin-obura.jpeg', youtubeUrl: 'https://youtu.be/L36x7OIITdw' },
+      { number: 20, guest: 'Christabel Aduma', image: 'assets/images/podcast/episode-20-christabel-aduma.jpeg', youtubeUrl: 'https://youtu.be/GY9dvHsZD6w' },
+      { number: 21, guest: 'Jesse Oliver', image: 'assets/images/podcast/episode-21-jesse-oliver.jpeg', youtubeUrl: 'https://youtu.be/HGl1WQBkqC0' },
+      { number: 22, guest: 'Christabel Aduma', image: 'assets/images/podcast/episode-22-christabel-aduma.jpeg', youtubeUrl: 'https://youtu.be/sGQvfLrTvOQ' },
+      { number: 23, guest: 'Enock Kirui', image: 'assets/images/podcast/episode-23-enock-kirui.jpeg', youtubeUrl: 'https://youtu.be/SPo13PpzCBU' },
+      { number: 24, guest: 'Dorcas NN', image: 'assets/images/podcast/episode-24-dorcas-nn.jpg', youtubeUrl: 'https://youtu.be/cDpCgGQKB1g' },
+      { number: 25, guest: 'Alex Fernandes', image: 'assets/images/podcast/episode-25-alex-fernandes.jpeg', youtubeUrl: 'https://youtu.be/JktZJXFlmIU' },
+      { number: 27, guest: 'Jorim Okello', image: 'assets/images/podcast/episode-27-jorim-okello.jpeg', youtubeUrl: 'https://youtu.be/UytYgvOipDo' },
+      { number: 28, guest: 'Bozvel', image: 'assets/images/podcast/episode-28-bozvel.jpeg', youtubeUrl: 'https://youtu.be/HZw5nJfsX9s' },
+      { number: 29, guest: 'Jecinta Omondi', image: 'assets/images/podcast/episode-29-jecinta-omondi.jpeg', youtubeUrl: 'https://youtu.be/UEtzEQsfzCM' },
+      { number: 30, guest: 'Alex Precious', image: 'assets/images/podcast/episode-30-alex-precious.jpeg', youtubeUrl: 'https://youtu.be/7VrQKqG2Aww' },
+      { number: 31, guest: 'Elphas Imosi', image: 'assets/images/podcast/episode-31-elphas-imosi.jpeg', youtubeUrl: 'https://youtu.be/m8iR2iEpr1w' },
+      { number: 32, guest: 'Nancy Karanja', image: 'assets/images/podcast/episode-32-nancy-karanja.jpeg', youtubeUrl: 'https://youtu.be/6SRhi-QwKCc' },
+      { number: 33, guest: 'Gramford Mutuka', image: 'assets/images/podcast/episode-33-gramford-mutuka.jpg', youtubeUrl: 'https://youtu.be/8EWQEsFF_YY' },
       { number: 34, guest: 'Zak Kariuki', image: 'assets/images/podcast/episode-34-zak-kariuki.jpeg', youtubeUrl: 'https://youtu.be/-jyCG-1804s' },
       { number: 35, guest: 'Mercy Omondi', image: 'assets/images/podcast/episode-35-mercy-omondi.jpeg', youtubeUrl: 'https://youtu.be/6q-V9tuyLMg' },
       { number: 36, guest: 'Sube Yuri', image: 'assets/images/podcast/episode-36-sube-yuri.jpeg', youtubeUrl: 'https://youtu.be/4Hj4aTJBDek' },
@@ -336,6 +492,21 @@ module.exports = {
     }
   ],
 
+  contact: {
+    label: 'Get in touch',
+    description: 'Ask a question, discuss a project or find out how to support our mission.',
+    prompt: 'How can we help?',
+    placeholder: 'Describe your issue or idea…',
+    hint: 'Review and send in your chosen app.'
+  },
+
+  clientsIntro: {
+    label: 'Experience & Partnerships',
+    title: 'Trusted across',
+    emphasis: 'East Africa.',
+    description: 'our team has produced documentaries, covered public events and advised organisations on working with the media.'
+  },
+
   clients: [
     {
       name: 'USAID',
@@ -356,7 +527,6 @@ module.exports = {
     {
       name: 'Tullow Oil plc',
       logo: 'assets/images/client-logos/tullow-oil.jpeg',
-      fullName: 'Tullow Oil plc',
       motto: 'Energy & Natural Resources',
       category: 'corporate',
       sectorLabel: 'Limited Company'
@@ -378,18 +548,17 @@ module.exports = {
       sectorLabel: 'Regional Economic Bloc'
     },
 
-    //not needed at the moment
-    // {
-    //   name: 'County Govt. of Nandi',
-    //   fullName: 'County Government of Nandi',
-    //   motto: 'The Source of Champions',
-    //   category: 'government',
-    //   sectorLabel: 'County Government'
-    // },
+    {
+      visible: false,
+      name: 'County Govt. of Nandi',
+      fullName: 'County Government of Nandi',
+      motto: 'The Source of Champions',
+      category: 'government',
+      sectorLabel: 'County Government'
+    },
     {
       name: 'Mercy Corps',
       logo: 'assets/images/client-logos/mercy-corps.jpeg',
-      fullName: 'Mercy Corps',
       motto: 'Global Humanitarian Agency',
       category: 'ngo',
       sectorLabel: 'International NGO'
@@ -397,7 +566,6 @@ module.exports = {
     {
       name: 'Moi University',
       logo: 'assets/images/client-logos/moi-university.jpeg',
-      fullName: 'Moi University',
       motto: 'Foundation of Knowledge',
       category: 'institutions',
       sectorLabel: 'Higher Education'
@@ -446,7 +614,6 @@ module.exports = {
     {
       name: 'International Vision Centre',
       logo: 'assets/images/client-logos/international-vision-centre.jpeg',
-      fullName: 'International Vision Centre',
       motto: 'Community & Ministry Impact',
       category: 'institutions',
       sectorLabel: 'Faith & Community'

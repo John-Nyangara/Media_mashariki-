@@ -1,6 +1,5 @@
 /**
- * Studio illustrations. Project the lens and sound surface onto transparent
- * canvases so the static site also works from disk and without WebGL.
+ * Project the studio lens onto a transparent canvas so the static site also works from disk and without WebGL.
  */
 (() => {
   'use strict';
@@ -266,34 +265,4 @@
       frontElement(ctx, yaw, 0.52 + focus * 0.86);
     });
   }
-
-  const wave = document.getElementById('dolby-waveform-canvas');
-  let phase = 0, amplitude = 0.34;
-  animate(wave, (ctx, time, delta) => {
-    const playing = wave.parentElement.classList.contains('is-playing');
-    amplitude += ((playing ? 1 : 0.34) - amplitude) * (1 - Math.exp(-delta * 6));
-    phase += delta * (playing ? 5 : 1.6);
-    const w = wave.width, h = wave.height;
-    ctx.translate(w / 2, h * 0.52);
-    const color = gradient(ctx.createLinearGradient(-w / 2, 0, w / 2, 0), [
-      [0, '#eb321600'], [0.15, '#ff4527'], [0.53, '#ffb79d'], [0.85, '#ff4527'], [1, '#eb321600']
-    ]);
-
-    // Draw from the far side of the surface. The more distant rows are narrower.
-    ctx.strokeStyle = color;
-    for (let row = 18; row >= 0; row--) {
-      const z = row / 18;
-      const scale = 1 / (1 + 0.35 * z);
-      ctx.globalAlpha = (1 - z * 0.85) * 0.92;
-      ctx.lineWidth = (row === 0 ? 1.8 : 0.85) * h / 112;
-      ctx.beginPath();
-      for (let column = 0; column <= 140; column++) {
-        const x = column / 140;
-        const signal = sin(x * 16 + phase - z * 4) + 0.48 * cos(x * 29 - phase * 1.4 + z * 2);
-        const height = amplitude * signal * sin(x * PI) * 0.17;
-        ctx.lineTo((x - 0.5) * w * scale, (0.19 - z * 0.39 - height) * h * scale);
-      }
-      ctx.stroke();
-    }
-  });
 })();

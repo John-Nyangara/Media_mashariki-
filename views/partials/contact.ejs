@@ -7,20 +7,20 @@
 
   <div class="container contact-us">
     <div class="contact-us__intro">
-      <span class="section-index">Get in touch</span>
-      <h2 class="section-title" id="contact-title">Contact <em>Us</em></h2>
-      <p class="section-subtitle">Ask a question, discuss a project or find out how to support our mission.</p>
+      <span class="section-index"><%= site.contact.label %></span>
+      <%- include('section-title', { id: 'contact' }) %>
+      <p class="section-subtitle"><%= site.contact.description %></p>
     </div>
 
     <div class="contact-us__compose">
       <div id="contact-draft" hidden>
         <label for="contact-message">
-          How can we help?
+          <%= site.contact.prompt %>
           <svg class="contact-us__waveform" viewBox="0 0 82 32" width="82" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
             <path d="M1 15v2m5 -5v8M11 9v14M16 13v6M21 6v20M26 2v28M31 9v14M36 12v8M41 7v18M46 11v10M51 4v24M56 9v14M61 13v6M66 10v12M71 12v8M76 14v4M81 15v2"/>
           </svg>
         </label>
-        <textarea id="contact-message" rows="4" placeholder="Describe your issue or idea…" aria-describedby="contact-hint"></textarea>
+        <textarea id="contact-message" rows="4" placeholder="<%= site.contact.placeholder %>" aria-describedby="contact-hint"></textarea>
       </div>
       <div class="contact-us__actions">
         <a href="https://wa.me/<%= site.company.phoneRaw %>" class="btn btn--primary btn--lg" data-message-param="text" target="_blank" rel="noopener noreferrer">
@@ -35,7 +35,7 @@
           Email
         </a>
       </div>
-      <p id="contact-hint">Review and send in your chosen app.</p>
+      <p id="contact-hint"><%= site.contact.hint %></p>
     </div>
 
     <address class="contact-us__details">

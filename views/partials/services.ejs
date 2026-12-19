@@ -2,13 +2,13 @@
   <div class="container">
     <div class="section-header services-intro reveal-up">
       <div>
-        <span class="section-index">Services offered</span>
+        <span class="section-index"><%= site.servicesIntro.label %></span>
         <h2 class="section-title" id="services-title">
-          Five specialist<br />
-          <span class="text-vermilion">production divisions.</span>
+          <%= site.serviceCount %> <%= site.servicesIntro.title %><br />
+          <span class="text-vermilion"><%= site.services.length === 1 ? site.servicesIntro.singular : site.servicesIntro.emphasis %></span>
         </h2>
         <p class="section-subtitle">
-          Our producers, camera operators, editors and sound engineers work together from the first location shoot to the final cut and Dolby audio mix.
+          <%= site.servicesIntro.description %>
         </p>
       </div>
       <canvas class="cinema-lens" width="480" height="360" aria-hidden="true"></canvas>
@@ -27,12 +27,12 @@
 
       <div class="services-slider__track" id="services-track" role="region" aria-labelledby="services-title" tabindex="0">
         <% site.services.forEach((srv) => { %>
-            <article id="<%= srv.id %>" class="service-card" tabindex="-1">
+          <article id="<%= srv.id %>" class="service-card" tabindex="-1">
             <h3 class="service-card__title"><%= srv.title %></h3>
             <p class="service-card__summary"><%= srv.summary %></p>
             <div class="service-card__footer">
-              <a href="#contact" class="service-select-btn arrow-link" aria-label="Contact us about <%= srv.title %>">
-                Contact Us <%- include('arrow', { direction: 'right' }) %>
+              <a href="#contact" class="service-select-btn arrow-link" aria-label="<%= site.navigation.contact.label %> about <%= srv.title %>">
+                <%= site.navigation.contact.label %> <%- include('arrow', { direction: 'right' }) %>
               </a>
             </div>
           </article>

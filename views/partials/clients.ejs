@@ -2,13 +2,13 @@
   <div class="container">
     <div class="section-header partners-intro reveal-up">
       <div>
-        <span class="section-index">Experience &amp; Partnerships</span>
+        <span class="section-index"><%= site.clientsIntro.label %></span>
         <h2 class="section-title" id="partners-heading">
-          Trusted across<br />
-          <span class="text-vermilion">East Africa.</span>
+          <%= site.clientsIntro.title %><br />
+          <span class="text-vermilion"><%= site.clientsIntro.emphasis %></span>
         </h2>
         <p class="section-subtitle">
-          <strong>Since <%= site.company.foundedYear %>,</strong> our team has produced documentaries, covered public events and advised organisations on working with the media.
+          <strong>Since <%= site.company.foundedYear %>,</strong> <%= site.clientsIntro.description %>
         </p>
       </div>
       <button class="partner-toggle" type="button" aria-controls="partner-logos" hidden>
@@ -22,11 +22,11 @@
   </div>
 
   <%
-    const midpoint = Math.ceil(site.clients.length / 2);
+    const midpoint = Math.max(1, Math.floor(site.clients.length / 2));
     const partnerRows = [
       { items: site.clients.slice(0, midpoint), direction: 'left' },
       { items: site.clients.slice(midpoint), direction: 'right' }
-    ];
+    ].filter(row => row.items.length);
   %>
   <div id="partner-logos" class="partner-marquee-stage reveal-up">
     <% partnerRows.forEach((row) => { %>
@@ -35,7 +35,7 @@
           <% for (let pass = 0; pass < 2; pass++) { %>
             <ul class="partner-marquee__group"<%- pass === 1 ? ' aria-hidden="true"' : '' %>>
               <% row.items.forEach((client) => { %>
-                <% const displayName = client.shortNameOnly ? client.name : client.fullName; %>
+                <% const displayName = client.shortNameOnly ? client.name : client.fullName || client.name; %>
                 <li class="partner-logo-pill" title="<%= displayName %>">
                   <div class="partner-logo-pill__media" aria-hidden="true">
                     <% if (client.logo) { %>

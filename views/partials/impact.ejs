@@ -3,16 +3,17 @@
   <div class="container">
     <div class="impact-grid">
       <div class="section-header reveal-up">
-        <span class="section-index">Foundation in action</span>
-        <h2 class="section-title" id="impact-title">Our <span class="text-vermilion">Impact</span></h2>
+        <span class="section-index"><%= site.impact.label %></span>
+        <%- include('section-title', { id: 'impact' }) %>
         <p class="section-subtitle"><%= site.impact.intro %></p>
       </div>
 
       <div class="impact-stories reveal-up">
-        <% site.impact.stories.forEach((story, i) => { %>
+        <% site.impact.stories.forEach((story, i) => {
+          if (story.poster) return; %>
           <article class="impact-story">
             <h3>
-              <button type="button" data-impact-story aria-expanded="<%= i === 0 %>"
+              <button type="button" data-impact-story="<%= i %>" aria-expanded="<%= i === 0 %>"
                 aria-disabled="<%= i === 0 %>" aria-controls="impact-description-<%= i %>"
                 aria-label="<%= story.figure %> <%= story.title %>">
                 <span class="impact-story__number" aria-hidden="true"><%= story.figure %></span>
@@ -38,7 +39,7 @@
       <div class="impact-gallery reveal-up" style="--delay: 120ms">
         <div class="impact-stack" data-tilt-card aria-live="polite">
           <% site.impact.stories.forEach((story, i) => { %>
-            <figure class="impact-print" data-depth="<%= i %>" aria-hidden="<%= i !== 0 %>">
+            <figure class="impact-print<%= story.poster ? ' impact-print--poster' : '' %>" data-depth="<%= i %>" aria-hidden="<%= i !== 0 %>">
               <img src="<%= story.image %>" alt="<%= story.alt %>" loading="lazy" decoding="async" />
               <figcaption>
                 <span><%= story.caption %></span>
@@ -47,9 +48,11 @@
             </figure>
           <% }) %>
         </div>
-        <button class="impact-next" type="button" aria-label="Show next impact story">
-          <%- include('arrow', { direction: 'right' }) %>
-        </button>
+        <% if (site.impact.stories.length > 1) { %>
+          <button class="impact-next" type="button" aria-label="Show next impact image">
+            <%- include('arrow', { direction: 'right' }) %>
+          </button>
+        <% } %>
       </div>
     </div>
   </div>

@@ -1,6 +1,6 @@
 <section class="section band--red section--values" id="values" aria-labelledby="approach-title">
   <div class="container approach">
-    <h2 id="approach-title" class="section-index">Our approach</h2>
+    <h2 id="approach-title" class="section-index"><%= site.navigation.values.label %></h2>
     <div class="approach__purpose">
       <div class="approach__statement" data-tilt-card>
         <div class="approach__mark" aria-hidden="true">
@@ -12,7 +12,7 @@
           </svg>
         </div>
         <div>
-          <h3>Our mission</h3>
+          <h3><%= site.approach.missionLabel %></h3>
           <p><%= site.company.mission %></p>
         </div>
       </div>
@@ -26,14 +26,14 @@
           </svg>
         </div>
         <div>
-          <h3>Our vision</h3>
+          <h3><%= site.approach.visionLabel %></h3>
           <p><%= site.company.vision %></p>
         </div>
       </div>
     </div>
 
     <div class="approach__values">
-      <h3>Our values</h3>
+      <h3><%= site.approach.valuesLabel %></h3>
       <ol>
         <%
           // Centre each waveform bar on the same baseline.

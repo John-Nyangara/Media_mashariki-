@@ -9,6 +9,8 @@ const fs = require('fs');
 const path = require('path');
 const ejs = require('ejs');
 const siteData = require('../src/data/siteData');
+const prepareSite = require('../src/data/prepareSite');
+const rootDir = path.resolve(__dirname, '..');
 
 function fileHash(filePath) {
   return crypto
@@ -18,21 +20,18 @@ function fileHash(filePath) {
     .slice(0, 10);
 }
 
-async function build() {
-  const rootDir = path.resolve(__dirname, '..');
+async function renderSite(data = siteData) {
   const entryTemplate = path.join(rootDir, 'views', 'index.ejs');
-  const outputHtml = path.join(rootDir, 'index.html');
 
   const cssVersion = fileHash(path.join(rootDir, 'assets', 'css', 'styles.css'));
   const jsVersion = fileHash(path.join(rootDir, 'assets', 'js', 'app.js'));
   const studioVersion = fileHash(path.join(rootDir, 'assets', 'js', 'studio.js'));
 
-  const html = (await ejs.renderFile(
+  return (await ejs.renderFile(
     entryTemplate,
     {
-      site: siteData,
+      site: prepareSite(data),
       currentYear: new Date().getFullYear(),
-      buildTimestamp: new Date().toISOString(),
       assetVersions: {
         css: cssVersion,
         js: jsVersion,
@@ -42,12 +41,19 @@ async function build() {
     {
       views: [path.join(rootDir, 'views')]
     }
-  )).replace(/[ \t]+$/gm, '');
+  )).replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n');
+}
 
-  fs.writeFileSync(outputHtml, html, 'utf8');
-
-  // Verify all local asset paths referenced in compiled index.html (ignoring query strings)
-  const assetMatches = [...html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g)].map((m) =>
+function validatePage(html) {
+  const ids = new Set();
+  for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) {
+    if (ids.has(id)) throw new Error(`Duplicate page ID: ${id}`);
+    ids.add(id);
+  }
+  for (const [, target] of html.matchAll(/\shref="#([^"]+)"/g)) {
+    if (!ids.has(target)) throw new Error(`Missing link target: #${target}`);
+  }
+  const assetMatches = [...html.matchAll(/(?:src|href|content)="(assets\/[^"]+)"/g)].map((m) =>
     m[1].split('?')[0]
   );
   const uniqueAssets = [...new Set(assetMatches)];
@@ -60,13 +66,22 @@ async function build() {
     throw new Error(`Missing or empty local assets: ${missing.join(', ')}`);
   }
 
-  console.log(
-    `[serverless-build] Compiled views/index.ejs -> index.html (${(Buffer.byteLength(html) / 1024).toFixed(1)} KB, css=${cssVersion}, js=${jsVersion})`
-  );
-  console.log(`[serverless-build] Verified ${uniqueAssets.length} local asset paths OK.`);
+  return uniqueAssets.length;
 }
 
-build().catch((err) => {
-  console.error('[serverless-build] Failed:', err);
-  process.exit(1);
-});
+async function build() {
+  const html = await renderSite();
+  // Keep the last working page intact if an edit breaks a template or link.
+  const count = validatePage(html);
+  fs.writeFileSync(path.join(rootDir, 'index.html'), html, 'utf8');
+  console.log(`Built index.html and verified ${count} local assets.`);
+}
+
+if (require.main === module) {
+  build().catch((err) => {
+    console.error('Build failed:', err);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { renderSite, validatePage };

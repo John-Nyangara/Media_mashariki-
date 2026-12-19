@@ -2,7 +2,7 @@
   <%
     const show = site.podcast;
     const featured = show.featuredStory;
-    const episodes = [...show.episodes].sort((a, b) => b.number - a.number);
+    const episodes = show.episodes;
     const videoTitle = (episode) => [`Episode ${episode.number}`, episode.guest, episode.title].filter(Boolean).join(' · ');
   %>
   <svg class="podcast-wave-bg" viewBox="0 0 1440 240" fill="none" preserveAspectRatio="none" aria-hidden="true">
@@ -14,19 +14,19 @@
   <div class="container">
     <div class="podcast-band__grid">
       <div class="podcast-band__content">
-        <span class="section-index">Media Mashariki presents</span>
+        <span class="section-index"><%= show.presenter %></span>
         <h2 class="podcast-lockup" id="podcast-title">
           <img src="<%= show.logo %>" alt="<%= show.title %>" width="1424" height="560" loading="lazy" decoding="async" />
         </h2>
         <p class="podcast-band__desc"><%= show.description %></p>
         <div class="podcast-band__actions">
-          <a href="<%= show.youtubeUrl %>" target="_blank" rel="noopener noreferrer" class="btn btn--obsidian btn--lg" aria-label="Watch I TESTIFY! on YouTube">
+          <a href="<%= show.youtubeUrl %>" target="_blank" rel="noopener noreferrer" class="btn btn--obsidian btn--lg" aria-label="Watch <%= show.name %> on YouTube">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/>
             </svg>
             YouTube
           </a>
-          <a href="#contact" class="podcast-contact arrow-link">Be our guest <%- include('arrow', { direction: 'right' }) %></a>
+          <a href="#contact" class="podcast-contact arrow-link"><%= show.guestLabel %> <%- include('arrow', { direction: 'right' }) %></a>
         </div>
       </div>
 
@@ -39,7 +39,7 @@
             <span class="podcast-feature__caption">
               <span class="podcast-play" aria-hidden="true"></span>
               <span>
-                <span class="podcast-episode-number">Featured story</span>
+                <span class="podcast-episode-number"><%= show.featuredLabel %></span>
                 <strong><%= featured.title %></strong>
               </span>
               <svg viewBox="0 0 144 40" width="144" height="40" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-width="2.5">
@@ -56,16 +56,13 @@
     <% if (episodes.length) { %>
       <div class="podcast-episodes">
         <div class="podcast-episodes__header">
-          <h3 id="episodes-title">More episodes</h3>
+          <h3 id="episodes-title"><%= show.episodesLabel %></h3>
           <div class="podcast-episodes__controls" hidden>
             <button type="button" class="carousel-control" data-podcast-prev aria-controls="podcast-episodes-rail" aria-label="Previous episodes">
               <%- include('arrow', { direction: 'left' }) %>
             </button>
             <button type="button" class="carousel-control" data-podcast-rotation aria-controls="podcast-episodes-rail" aria-label="Pause slideshow">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path class="podcast-pause-icon" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
-                <path class="podcast-play-icon" d="M4 1.5 14 8 4 14.5Z"/>
-              </svg>
+              <%- include('rotation-icon', { size: 16 }) %>
             </button>
             <button type="button" class="carousel-control" data-podcast-next aria-controls="podcast-episodes-rail" aria-label="Next episodes">
               <%- include('arrow', { direction: 'right' }) %>

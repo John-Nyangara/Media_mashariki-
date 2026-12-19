@@ -1,113 +1,39 @@
+<%
+  const { stories } = site.hero;
+  const first = stories[0];
+  const pageSize = 5;
+%>
 <section class="hero-stage" id="top">
-  <!-- Full-Bleed Edge-to-Edge Cinema Backdrop Slider -->
-  <div class="hero-stage__backdrop" id="hero-viewfinder" aria-hidden="true" style="--hero-backdrop-image: url('assets/images/work/hero-camera-mentorship-right.png')">
-    <img
-      src="assets/images/work/hero-camera-mentorship-right.png"
-      alt=""
-      class="hero-stage__bg is-active"
-      data-feed-img="cam-a"
-      fetchpriority="high"
-    />
-    <img
-      data-src="assets/images/work/hero-tukuza-2026-award.webp"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="tukuza-award"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      data-src="assets/images/work/hero-tukuza-2026-audience.webp"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="tukuza-audience"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      data-src="assets/images/work/hero-school-event.jpg"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="cam-b"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      data-src="assets/images/work/hero-field-crew.jpg"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="cam-c"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      data-src="assets/images/hero-cinema-rig.jpg"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="cam-d"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      data-src="assets/images/work/service-media-consultancy.jpg"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="cam-e"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      data-src="assets/images/work/hero-camera-training.jpg"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="cam-f"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      data-src="assets/images/work/service-mentorship.jpg"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="cam-j"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      data-src="assets/images/podcast/i-testify-couch-set.jpg"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="cam-n"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      data-src="assets/images/work/hero-community-stories-collage.jpeg"
-      alt=""
-      class="hero-stage__bg"
-      data-feed-img="cam-o"
-      loading="lazy"
-      decoding="async"
-    />
-
-    <!-- Shutter Flash on Scene Switch -->
+  <% if (first) { %>
+  <div class="hero-stage__backdrop" id="hero-viewfinder" aria-hidden="true">
+    <% stories.forEach((story, i) => { %>
+      <img
+        <% if (i === 0) { %>
+          src="<%= story.image %>" fetchpriority="high"
+        <% } else { %>
+          data-src="<%= story.image %>" loading="lazy" decoding="async"
+        <% } %>
+        alt=""
+        class="hero-stage__bg<%= story.field ? ' hero-stage__bg--field' : '' %><%= i === 0 ? ' is-active' : '' %>"
+        data-feed-img="<%= story.id %>"<% if (story.blur === false) { %> data-no-blur<% } %>
+      />
+    <% }) %>
     <div class="vf-shutter-flash" id="vf-shutter-flash"></div>
-
-    <!-- Pure Black Linear Gradient Mask + Subtle Vignette -->
     <div class="hero-stage__scrim"></div>
   </div>
+  <% } %>
 
-  <!-- Main Stage Content Container -->
   <div class="container hero-stage__container">
     <!-- Left Editorial Narrative Column -->
     <div class="hero-stage__narrative reveal-up">
       <div class="hero-eyebrow">
         <span class="hero-eyebrow__line" aria-hidden="true"></span>
-        <span class="hero-eyebrow__label">MEDIA MASHARIKI AFRICA · EST. <%= site.company.foundedYear %></span>
+        <span class="hero-eyebrow__label"><%= site.company.name.toUpperCase() %> · EST. <%= site.company.foundedYear %></span>
       </div>
 
       <h1 class="hero-editorial-title">
-        <span class="hero-editorial-title__white">We believe in</span>
-        <span class="hero-editorial-title__continuation"><span class="hero-editorial-title__accent">MEDIA</span> for development</span>
+        <span class="hero-editorial-title__white"><%= site.hero.opening %></span>
+        <span class="hero-editorial-title__continuation"><span class="hero-editorial-title__accent"><%= site.hero.emphasis %></span> <%= site.hero.closing %></span>
       </h1>
 
       <p class="hero-stage__lead">
@@ -116,162 +42,58 @@
 
       <div class="hero-stage__ctas">
         <a href="#contact" class="hero-btn hero-btn--solid">
-          <span>Support Mission</span>
+          <span><%= site.company.supportLabel %></span>
         </a>
-        <a href="#pillars" class="hero-btn hero-btn--outline">
-          <span>Core Pillars</span>
-        </a>
+        <% if (site.corePillars.length) { %>
+          <a href="#pillars" class="hero-btn hero-btn--outline">
+            <span><%= site.navigation.pillars.footerLabel || site.navigation.pillars.label %></span>
+          </a>
+        <% } %>
       </div>
     </div>
 
-    <!-- A strip of five frames from the current page of stories -->
+    <% if (first) { %>
     <aside class="hero-spotlight-card reveal-up" style="--delay: 140ms" aria-label="Hero image story and scene switcher">
-        <div class="hero-scene-picker" role="group" aria-label="Hero story navigation">
-          <button type="button" class="carousel-control hero-scene-page" data-feed-page-prev aria-label="Show previous five stories" title="Previous five stories" disabled>
+      <div class="hero-scene-picker" role="group"<% if (stories.length === 1) { %> hidden<% } %> aria-label="Hero story navigation" data-page-size="<%= pageSize %>">
+        <% if (stories.length > pageSize) { %>
+          <button type="button" class="carousel-control hero-scene-page" data-feed-page-prev aria-label="Show previous <%= pageSize %> stories" title="Previous <%= pageSize %> stories" disabled>
             <%- include('arrow', { direction: 'left' }) %>
           </button>
-          <div class="hero-scene-tabs" role="tablist" aria-label="Select a hero story">
-          <button
-            type="button"
-            role="tab"
-            aria-selected="true"
-            class="hero-scene-dot is-active"
-            data-feed-target="cam-a"
-            data-feed-code="MEDIA MENTORSHIP"
-            data-feed-headline="Passing the camera forward"
-            data-feed-sub="A young storyteller learns behind the camera"
-            title="Media mentorship"
-          >01</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            data-feed-target="tukuza-award"
-            data-feed-code="TUKUZA AWARDS 2026"
-            data-feed-headline="Podcast Station of the Year"
-            data-feed-sub="I TESTIFY! Podcast takes home the trophy"
-            title="I TESTIFY! Podcast at the Tukuza Awards 2026"
-          >02</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            data-feed-target="tukuza-audience"
-            data-feed-code="TUKUZA AWARDS 2026"
-            data-feed-headline="A full house for the ceremony"
-            data-feed-sub="Guests gather to celebrate gospel artists and broadcasters"
-            title="The audience at the Tukuza Awards 2026"
-          >03</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            data-feed-target="cam-b"
-            data-feed-code="COMMUNITY EVENT COVERAGE"
-            data-feed-headline="Stories from the school grounds"
-            data-feed-sub="A camera operator records a student gathering"
-            title="Community event filming"
-          >04</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            data-feed-target="cam-c"
-            data-feed-code="FIELD CREW"
-            data-feed-headline="A field crew, working as one"
-            data-feed-sub="People and cameras come together to tell the story"
-            title="Online content production"
-          >05</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            hidden
-            data-feed-target="cam-d"
-            data-feed-code="FILM PRODUCTION"
-            data-feed-headline="Production begins with the right tools"
-            data-feed-sub="A cinema camera set up for the next shot"
-            title="Documentary production"
-          >06</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            hidden
-            data-feed-target="cam-e"
-            data-feed-code="COMMUNITY OUTREACH"
-            data-feed-headline="Listening in the community"
-            data-feed-sub="Field conversations bring local perspectives forward"
-            title="Community outreach"
-          >07</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            hidden
-            data-feed-target="cam-f"
-            data-feed-code="FIELD TRAINING"
-            data-feed-headline="Learning the camera together"
-            data-feed-sub="Hands-on guidance for emerging storytellers"
-            title="Field camera training"
-          >08</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            hidden
-            data-feed-target="cam-j"
-            data-feed-code="MEDIA MENTORSHIP"
-            data-feed-headline="Skills passed to the next generation"
-            data-feed-sub="A mentor guides a young learner on a camera"
-            title="One-to-one camera mentorship"
-          >09</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            hidden
-            data-feed-target="cam-n"
-            data-feed-code="I TESTIFY! PODCAST"
-            data-feed-headline="A seat for honest conversations"
-            data-feed-sub="The podcast set is ready to welcome its next guest"
-            title="I TESTIFY! podcast set"
-          >10</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="hero-scene-dot"
-            hidden
-            data-feed-target="cam-o"
-            data-feed-code="COMMUNITY MEDIA TRAINING"
-            data-feed-headline="Media skills in the classroom and field"
-            data-feed-sub="Young people learn, ask questions, and share local stories on camera"
-            title="Community media training"
-          >11</button>
-          </div>
-          <button type="button" class="carousel-control hero-scene-page" data-feed-page-next aria-label="Show next five stories" title="Next five stories">
+        <% } %>
+        <div class="hero-scene-tabs" role="tablist" aria-label="Select a hero story" style="--frame-count: <%= pageSize %>">
+          <% stories.forEach((story, i) => { %>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="<%= i === 0 %>"
+              class="hero-scene-dot<%= i === 0 ? ' is-active' : '' %>"
+              <% if (i >= pageSize) { %>hidden<% } %>
+              data-feed-target="<%= story.id %>"
+              data-feed-code="<%= story.category %>"
+              data-feed-headline="<%= story.title %>"
+              data-feed-sub="<%= story.description %>"
+              title="<%= story.tooltip || story.title %>"
+            ><%= String(i + 1).padStart(2, '0') %></button>
+          <% }) %>
+        </div>
+        <% if (stories.length > pageSize) { %>
+          <button type="button" class="carousel-control hero-scene-page" data-feed-page-next aria-label="Show next <%= pageSize %> stories" title="Next <%= pageSize %> stories">
             <%- include('arrow', { direction: 'right' }) %>
           </button>
-        </div>
+        <% } %>
+      </div>
 
-      <p class="hero-spotlight-card__kicker" id="vf-cam-code">MEDIA MENTORSHIP</p>
-      <h2 class="hero-spotlight-card__headline" id="vf-headline">Passing the camera forward</h2>
-      <p class="hero-spotlight-card__meta" id="vf-sub">
-        A young storyteller learns behind the camera
-      </p>
+      <div class="hero-caption">
+        <% if (stories.length > 1) { %>
+          <button class="hero-rotation carousel-control" type="button" aria-label="Pause hero slideshow">
+            <%- include('rotation-icon', { size: 14 }) %>
+          </button>
+        <% } %>
+        <p class="hero-spotlight-card__kicker" id="vf-cam-code"><%= first.category %></p>
+        <h2 class="hero-spotlight-card__headline" id="vf-headline"><%= first.title %></h2>
+        <p class="hero-spotlight-card__meta" id="vf-sub"><%= first.description %></p>
+      </div>
     </aside>
+    <% } %>
   </div>
-
-  <!-- Signature Angled Bottom Clip-Path Laser Edge -->
-  <div class="hero__diagonal-edge" aria-hidden="true"></div>
 </section>

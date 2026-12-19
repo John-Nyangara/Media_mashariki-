@@ -2,28 +2,28 @@
 <header class="site-header" id="site-header">
   <div class="container site-header__inner">
     <a href="#top" class="brand-logo" aria-label="<%= site.company.name %> Home">
-      <img src="assets/images/logo-mashariki.png" alt="<%= site.company.name %>" width="162" height="54" />
+      <img src="<%= site.company.logo %>" alt="<%= site.company.name %>" width="162" height="54" />
     </a>
 
     <div class="site-header__nav-group">
       <nav class="primary-nav" aria-label="Primary Navigation">
         <ul class="primary-nav__list">
-          <li><a href="#top" class="primary-nav__link is-active" data-nav-link aria-current="location">Home</a></li>
-          <li><a href="#pillars" class="primary-nav__link" data-nav-link>Expertise</a></li>
-          <li><a href="#impact" class="primary-nav__link" data-nav-link>Our Impact</a></li>
-          <li><a href="#values" class="primary-nav__link" data-nav-link>Our approach</a></li>
-          <li><a href="#services" class="primary-nav__link" data-nav-link>Services</a></li>
-          <li><a href="#clients" class="primary-nav__link" data-nav-link>Clients</a></li>
-          <li><a href="#contact" class="primary-nav__link" data-nav-link>Contact Us</a></li>
+          <% site.sections.forEach(({ id, label }) => {
+            if (id === 'podcast') return;
+          %>
+            <li><a href="#<%= id %>" class="primary-nav__link<%= id === 'top' ? ' is-active' : '' %>" data-nav-link<% if (id === 'top') { %> aria-current="location"<% } %>><%= label %></a></li>
+          <% }) %>
         </ul>
       </nav>
 
       <div class="site-header__actions">
-        <a href="#podcast" class="header-feature-btn" data-nav-link aria-label="I TESTIFY! Podcast">
-          <span class="header-feature-btn__full" aria-hidden="true">I TESTIFY! Podcast</span>
-          <span class="header-feature-btn__compact" aria-hidden="true">Podcast</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg>
-        </a>
+        <% if (site.podcast) { %>
+          <a href="#podcast" class="header-feature-btn" data-nav-link aria-label="<%= site.navigation.podcast.label %>">
+            <span class="header-feature-btn__full" aria-hidden="true"><%= site.navigation.podcast.label %></span>
+            <span class="header-feature-btn__compact" aria-hidden="true">Podcast</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg>
+          </a>
+        <% } %>
 
         <button
           type="button"
@@ -43,16 +43,15 @@
   <!-- Mobile Slide-Down Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <nav class="container mobile-drawer__inner" aria-label="Mobile Navigation">
-      <a href="#top" class="mobile-drawer__link" data-mobile-link>Home</a>
-      <a href="#pillars" class="mobile-drawer__link" data-mobile-link>Expertise</a>
-      <a href="#impact" class="mobile-drawer__link" data-mobile-link>Our Impact</a>
-      <a href="#values" class="mobile-drawer__link" data-mobile-link>Our approach</a>
-      <a href="#services" class="mobile-drawer__link" data-mobile-link>Services</a>
-      <a href="#podcast" class="mobile-drawer__link" data-mobile-link>I TESTIFY! Podcast</a>
-      <a href="#clients" class="mobile-drawer__link" data-mobile-link>Clients</a>
-      <a href="#contact" class="btn btn--primary btn--full arrow-link" data-mobile-link>
-        Contact Us <%- include('arrow', { direction: 'right' }) %>
-      </a>
+      <% site.sections.forEach(({ id, label }) => { %>
+        <% if (id === 'contact') { %>
+          <a href="#contact" class="btn btn--primary btn--full arrow-link" data-mobile-link>
+            <%= label %> <%- include('arrow', { direction: 'right' }) %>
+          </a>
+        <% } else { %>
+          <a href="#<%= id %>" class="mobile-drawer__link" data-mobile-link><%= label %></a>
+        <% } %>
+      <% }) %>
     </nav>
   </div>
 
