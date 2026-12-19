@@ -101,7 +101,7 @@ module.exports = {
         image: 'assets/images/work/hero-tukuza-2026-award.webp',
         category: 'TUKUZA AWARDS 2026',
         title: 'Podcast Station of the Year',
-        description: 'I TESTIFY! Podcast takes home the trophy',
+        description: 'TESTIFY Podcast takes home the trophy',
         tooltip: 'TESTIFY Podcast at the Tukuza Awards 2026'
       },
       {
