@@ -431,7 +431,7 @@ module.exports = {
     ],
     youtubeUrl: 'https://www.youtube.com/@testifypodcastmediamashariki',
     featuredStory: {
-      title: 'Testify wins podcast',
+      title: 'Testify Podcast wins award',
       image: 'assets/images/podcast/tukuza-awards-2026.jpg',
       youtubeUrl: 'https://youtu.be/aPedzr3gSNA'
     },
