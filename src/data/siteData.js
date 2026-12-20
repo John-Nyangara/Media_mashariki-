@@ -167,7 +167,7 @@ module.exports = {
         id: 'cam-f',
         image: photos.cameraTraining,
         category: 'FIELD TRAINING',
-        title: 'Learning the Camera Together',
+        title: 'Level up your Camera Skills with us',
         description: 'Hands-on guidance for emerging storytellers',
         tooltip: 'Field camera training',
         blur: false
