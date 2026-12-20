@@ -49,13 +49,13 @@ module.exports = {
       {
         platform: 'YouTube',
         handle: '@mediamashariki',
-        url: 'https://www.youtube.com/@mediamashariki',
+        url: 'https://www.youtube.com/@testifypodcastmediamashariki',
         icon: 'youtube'
       },
       {
         platform: 'Facebook',
         handle: 'mediamasharikiafricazem',
-        url: 'https://www.facebook.com/mediamasharikiafricazem',
+        url: 'https://www.facebook.com/mediamasharikiafricazem/',
         icon: 'facebook'
       },
       {
@@ -151,7 +151,7 @@ module.exports = {
         image: photos.testifyTent,
         category: 'ON THE GROUND',
         title: 'I TESTIFY! Beyond the Studio',
-        description: 'Look for our red flags by the big white tent',
+        description: 'Link up with our reporters at the events. Be part of our feature stories and news bulletins.',
         tooltip: 'TESTIFY Podcast flags at the event tent',
         field: true
       },
