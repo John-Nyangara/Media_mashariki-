@@ -92,7 +92,7 @@ module.exports = {
         id: 'cam-a',
         image: 'assets/images/work/hero-camera-mentorship-right.png',
         category: 'MEDIA MENTORSHIP',
-        title: 'Passing the camera skills forward',
+        title: 'Passing the Camera Skills Forward',
         description: 'A young storyteller learns behind the camera',
         tooltip: 'Media mentorship',
         blur: false
@@ -103,13 +103,13 @@ module.exports = {
         category: 'TUKUZA AWARDS',
         title: 'Podcast Station of the Year',
         description: 'TESTIFY Podcast takes home the trophy',
-        tooltip: 'TESTIFY Podcast at the Tukuza Awards 2026'
+        tooltip: 'TESTIFY Podcast at the Tukuza Awards'
       },
       {
         id: 'tukuza-audience',
         image: 'assets/images/work/hero-tukuza-2026-audience.webp',
         category: 'TUKUZA AWARDS',
-        title: 'Celebrating Excellence ',
+        title: 'Celebrating Excellence',
         description: 'TESTIFY Podcast feted among gospel artists and broadcasters at the Tsavo Ballroom at Kenyatta International Convention Centre',
         tooltip: 'The audience at the Tukuza Awards'
       },
@@ -117,7 +117,7 @@ module.exports = {
         id: 'cam-b',
         image: 'assets/images/work/hero-school-event.jpg',
         category: 'JOURNALISM CLUBS',
-        title: 'Stories from the school grounds',
+        title: 'Stories from the School Grounds',
         description: 'The Digital Young Journalist (DYJ) program is linking talent to skills in schools',
         tooltip: 'Community event filming'
       },
@@ -133,7 +133,7 @@ module.exports = {
         id: 'cam-d',
         image: photos.cinemaRig,
         category: 'FILM PRODUCTION',
-        title: 'Beyond the equipment',
+        title: 'Beyond the Equipment',
         description: 'Success of production is the impact the story has on our audience',
         tooltip: 'Documentary production'
       },
@@ -150,7 +150,7 @@ module.exports = {
         id: 'testify-tent',
         image: photos.testifyTent,
         category: 'ON THE GROUND',
-        title: 'I TESTIFY! beyond the studio',
+        title: 'I TESTIFY! Beyond the Studio',
         description: 'Look for our red flags by the big white tent',
         tooltip: 'TESTIFY Podcast flags at the event tent',
         field: true
@@ -159,7 +159,7 @@ module.exports = {
         id: 'cam-e',
         image: photos.communityOutreach,
         category: 'COMMUNITY OUTREACH',
-        title: 'Listening in the community',
+        title: 'Listening in the Community',
         description: 'Field conversations bring local perspectives forward',
         tooltip: 'Community outreach'
       },
@@ -167,7 +167,7 @@ module.exports = {
         id: 'cam-f',
         image: photos.cameraTraining,
         category: 'FIELD TRAINING',
-        title: 'Learning the camera together',
+        title: 'Learning the Camera Together',
         description: 'Hands-on guidance for emerging storytellers',
         tooltip: 'Field camera training',
         blur: false
@@ -176,7 +176,7 @@ module.exports = {
         id: 'cam-j',
         image: photos.mentorship,
         category: 'MEDIA MENTORSHIP',
-        title: 'Skills passed to the next generation',
+        title: 'Skills Passed to the Next Generation',
         description: 'A mentor guides a young learner on a camera',
         tooltip: 'One-to-one camera mentorship'
       },
@@ -184,7 +184,7 @@ module.exports = {
         id: 'cam-n',
         image: 'assets/images/podcast/i-testify-couch-set.jpg',
         category: 'I TESTIFY! PODCAST',
-        title: 'A seat for honest conversations',
+        title: 'A Seat for Honest Conversations',
         description: 'The podcast set is ready to welcome its next guest',
         tooltip: 'I TESTIFY! podcast set'
       },
@@ -192,9 +192,9 @@ module.exports = {
         id: 'cam-o',
         image: 'assets/images/work/hero-community-stories-collage.png',
         category: 'COMMUNITY MEDIA TRAINING',
-        title: 'Media skills in the classroom and field',
+        title: 'Media Skills in the Classroom and Field',
         description: 'Young people learn, ask questions, and share local stories on camera',
-        tooltip: 'Community media training'
+        tooltip: 'Community media training',
       }
     ]
   },
