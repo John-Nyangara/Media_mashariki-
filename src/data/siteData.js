@@ -84,14 +84,15 @@ module.exports = {
     mentorshipLabel: 'Get Mentorship',
     opening: 'We believe in',
     emphasis: 'MEDIA',
-    closing: 'for development',
+    closing: 'for',
+    emphasis2: 'DEVELOPMENT',
     // Reorder entries to change the sequence. Add visible: false to hide a story.
     stories: [
       {
         id: 'cam-a',
         image: 'assets/images/work/hero-camera-mentorship-right.png',
         category: 'MEDIA MENTORSHIP',
-        title: 'Passing the camera forward',
+        title: 'Passing the camera skills forward',
         description: 'A young storyteller learns behind the camera',
         tooltip: 'Media mentorship',
         blur: false
@@ -99,7 +100,7 @@ module.exports = {
       {
         id: 'tukuza-award',
         image: 'assets/images/work/hero-tukuza-2026-award.webp',
-        category: 'TUKUZA AWARDS 2026',
+        category: 'TUKUZA AWARDS',
         title: 'Podcast Station of the Year',
         description: 'TESTIFY Podcast takes home the trophy',
         tooltip: 'TESTIFY Podcast at the Tukuza Awards 2026'
@@ -107,24 +108,24 @@ module.exports = {
       {
         id: 'tukuza-audience',
         image: 'assets/images/work/hero-tukuza-2026-audience.webp',
-        category: 'TUKUZA AWARDS 2026',
-        title: 'A full house for the ceremony',
-        description: 'Guests gather to celebrate gospel artists and broadcasters',
-        tooltip: 'The audience at the Tukuza Awards 2026'
+        category: 'TUKUZA AWARDS',
+        title: 'Celebrating Excellence ',
+        description: 'TESTIFY Podcast feted among gospel artists and broadcasters at the Tsavo Ballroom at Kenyatta International Convention Centre',
+        tooltip: 'The audience at the Tukuza Awards'
       },
       {
         id: 'cam-b',
         image: 'assets/images/work/hero-school-event.jpg',
-        category: 'COMMUNITY EVENT COVERAGE',
+        category: 'JOURNALISM CLUBS',
         title: 'Stories from the school grounds',
-        description: 'A camera operator records a student gathering',
+        description: 'The Digital Young Journalist (DYJ) program is linking talent to skills in schools',
         tooltip: 'Community event filming'
       },
       {
         id: 'cam-c',
         image: 'assets/images/work/hero-field-crew.jpg',
         category: 'FIELD CREW',
-        title: 'A field crew, working as one',
+        title: 'Faces, Microphones and Lenses',
         description: 'People and cameras come together to tell the story',
         tooltip: 'Online content production'
       },
@@ -132,8 +133,8 @@ module.exports = {
         id: 'cam-d',
         image: photos.cinemaRig,
         category: 'FILM PRODUCTION',
-        title: 'Production begins with the right tools',
-        description: 'A cinema camera set up for the next shot',
+        title: 'Beyond the equipment',
+        description: 'Success of production is the impact the story has on our audience',
         tooltip: 'Documentary production'
       },
       {
@@ -151,7 +152,7 @@ module.exports = {
         category: 'ON THE GROUND',
         title: 'I TESTIFY! beyond the studio',
         description: 'Look for our red flags by the big white tent',
-        tooltip: 'I TESTIFY! Podcast flags at the event tent',
+        tooltip: 'TESTIFY Podcast flags at the event tent',
         field: true
       },
       {
@@ -269,7 +270,7 @@ module.exports = {
         poster: true,
         image: 'assets/images/work/zemira_tukuza.jpeg',
         alt: 'I TESTIFY! wins Podcast Station of the Year at the 2026 Tukuza Awards.',
-        caption: 'Tukuza Awards 2026'
+        caption: 'Tukuza Awards'
       }
     ]
   },
