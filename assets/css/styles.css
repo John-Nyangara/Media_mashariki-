@@ -1805,11 +1805,11 @@ textarea {
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: clamp(16px, 1.65vw, 24px);
+  gap: clamp(16px, 1.4vw, 20px);
 }
 
 .services-grid .service-card {
-  --inset: clamp(18px, 1.6vw, 24px);
+  --inset: clamp(16px, 1.3vw, 18px);
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -1825,7 +1825,7 @@ textarea {
 .service-card__photo {
   display: block;
   width: 100%;
-  aspect-ratio: 1.57;
+  aspect-ratio: 1.9;
   /* Leave room for the camera operator and the phone in wider cards. */
   max-height: clamp(220px, 24vw, 280px);
   object-fit: cover;
@@ -1833,15 +1833,16 @@ textarea {
 }
 
 .service-card__title {
-  margin: var(--inset) var(--inset) 12px;
+  margin: var(--inset) var(--inset) 8px;
   font-size: clamp(1.3rem, 1.65vw, 1.6rem);
+  line-height: 1.2;
 }
 
 .service-card__summary {
-  margin: 0 var(--inset) 22px;
+  margin: 0 var(--inset) 16px;
   color: #e4dbd7;
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
@@ -1850,7 +1851,7 @@ textarea {
   align-items: center;
   justify-content: space-between;
   margin: auto var(--inset) 0;
-  padding: 6px 6px 6px 16px;
+  padding: 4px 4px 4px 16px;
   border: 1px solid #ffffff26;
   background: #ffffff10;
   font: 700 0.9rem/1.4 var(--font-sans);
@@ -1874,7 +1875,7 @@ textarea {
 
 @media (max-width: 649px) {
   .service-card__photo {
-    aspect-ratio: 2;
+    aspect-ratio: 2.1;
     max-height: none;
   }
 

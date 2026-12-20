@@ -382,7 +382,7 @@ module.exports = {
       icon: 'briefcase',
       image: 'assets/images/work/service-media-liaison.jpeg',
       imageAlt: 'A speaker addresses community members and a media crew at an outdoor gathering',
-      imageFocusY: 65,
+      imageFocusY: 50,
       summary: 'We help your team explain its work to the public. We plan what to say, connect you with journalists and help you prepare for interviews and press briefings.',
       details:
         'Trusted corporate communications consulting since 2006—guiding leadership teams on press relations, media mobilization, public messaging, and stakeholder visibility.',
@@ -402,6 +402,7 @@ module.exports = {
       icon: 'mentorship',
       image: photos.mentorship,
       imageAlt: 'A mentor guides a young trainee operating a video camera',
+      imageFocusY: 28,
       summary: 'We teach new filmmakers and communications teams how to use cameras, set up lighting, record sound and edit footage. You practise each skill with guidance from a mentor.',
       details:
         'Hands-on industry mentorship and technical capacity building equipping emerging filmmakers, editors, camera operators, and institutional comms teams across Africa.',
