@@ -61,7 +61,7 @@ module.exports = {
       {
         platform: 'LinkedIn',
         handle: 'Zemirah Harrup',
-        url: 'https://www.linkedin.com/in/zemirah-harrup-b8b261145',
+        url: 'https://www.linkedin.com/in/zemirah-harrup-b8b261145?utm_source=share_via&utm_content=profile&utm_medium=member_android',
         icon: 'linkedin'
       }
     ]
@@ -141,8 +141,8 @@ module.exports = {
         id: 'hope-alive',
         image: photos.hopeAliveOutreach,
         category: 'ON THE GROUND',
-        title: 'Hope Alive Outreach',
-        description: 'Our camera operator films the stage from the crowd',
+        title: 'Being a Household name in Media',
+        description: 'Distinguished by our story telling style',
         tooltip: 'Media Mashariki filming Hope Alive Outreach',
         field: true
       },
@@ -159,7 +159,7 @@ module.exports = {
         id: 'cam-e',
         image: photos.communityOutreach,
         category: 'COMMUNITY OUTREACH',
-        title: 'Listening in the Community',
+        title: 'Tuned into our Community',
         description: 'Field conversations bring local perspectives forward',
         tooltip: 'Community outreach'
       },
