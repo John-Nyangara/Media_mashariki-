@@ -47,7 +47,26 @@ async function renderSite(data = siteData) {
   )).replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n');
 }
 
-function validatePage(html) {
+function getPageAssets(html, publicUrl = '') {
+  const assets = new Set();
+  function add(url) {
+    const file = url.split(/[?#]/)[0];
+    if (!file.startsWith('assets/') || file.includes('\\') || path.posix.normalize(file) !== file) {
+      throw new Error(`Invalid local asset path: ${file}`);
+    }
+    assets.add(file);
+  }
+  for (const [, url] of html.matchAll(/\s(?:src|data-src|href|content|data-preview|data-video-poster)="([^"]+)"/g)) {
+    const local = url.startsWith(publicUrl) ? url.slice(publicUrl.length) : url;
+    if (local.startsWith('assets/')) add(local);
+  }
+  for (const [, sources] of html.matchAll(/\s(?:data-)?srcset="([^"]+)"/g)) {
+    for (const source of sources.split(',')) add(source.trim().split(/\s+/)[0]);
+  }
+  return [...assets];
+}
+
+function validatePage(html, assets = getPageAssets(html)) {
   const ids = new Set();
   for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) {
     if (ids.has(id)) throw new Error(`Duplicate page ID: ${id}`);
@@ -56,23 +75,17 @@ function validatePage(html) {
   for (const [, target] of html.matchAll(/\shref="#([^"]+)"/g)) {
     if (!ids.has(target)) throw new Error(`Missing link target: #${target}`);
   }
-  const assetMatches = [...html.matchAll(/(?:src|href|content|data-preview)="(assets\/[^"]+)"/g)].map((m) =>
-    m[1].split('?')[0]
-  );
-  for (const [, sources] of html.matchAll(/srcset="([^"]+)"/g)) {
-    for (const source of sources.split(',')) assetMatches.push(source.trim().split(/\s+/)[0]);
-  }
-  const uniqueAssets = [...new Set(assetMatches)];
-  const missing = uniqueAssets.filter((relPath) => {
+  const missing = assets.filter((relPath) => {
     const full = path.join(rootDir, relPath);
-    return !fs.existsSync(full) || fs.statSync(full).size === 0;
+    const stat = fs.statSync(full, { throwIfNoEntry: false });
+    return !stat?.isFile() || !stat.size;
   });
 
   if (missing.length > 0) {
     throw new Error(`Missing or empty local assets: ${missing.join(', ')}`);
   }
 
-  return uniqueAssets.length;
+  return assets.length;
 }
 
 async function build() {
@@ -90,4 +103,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { renderSite, validatePage };
+module.exports = { renderSite, validatePage, getPageAssets };

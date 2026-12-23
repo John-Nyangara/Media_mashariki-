@@ -12,7 +12,11 @@
   <meta property="og:title" content="<%= site.company.name %> — <%= site.company.tagline %>" />
   <meta property="og:description" content="Founded in <%= site.company.foundedYear %> in <%= site.company.city %>. <%= site.company.shareDescription %>" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="<%= site.company.shareImage %>" />
+  <%_ if (site.publicUrl) { -%>
+  <link rel="canonical" href="<%= site.publicUrl %>" />
+  <meta property="og:url" content="<%= site.publicUrl %>" />
+  <%_ } -%>
+  <meta property="og:image" content="<%= (site.publicUrl || '') + site.company.shareImage %>" />
 
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
 
